@@ -10,7 +10,7 @@
 
 回放和画图演示都在浏览器中运行，无需登录或 API 密钥，不调用模型。
 
-<a href="https://molly554.github.io/whiteboard-ai-tutor/player/index.html?run=main-or-gemini-4-argon-low-r1-pythagoras-3&amp;sc=r1-pythagoras&amp;lang=zh"><img src="docs/assets/hero.png" alt="勾股定理的几何证明，四个直角三角形围出一个正方形。点击播放完整讲解。" width="800"></a>
+<a href="https://molly554.github.io/whiteboard-ai-tutor/player/index.html?run=main-or-gemini-4-argon-low-r1-pythagoras-3&amp;sc=r1-pythagoras&amp;lang=zh"><img src="https://molly554.github.io/whiteboard-ai-tutor/docs/assets/hero.png" alt="勾股定理的几何证明，四个直角三角形围出一个正方形。点击播放完整讲解。" width="800"></a>
 
 <sub>Gemini 4 Argon 输出绘图指令，播放器逐笔画出证明。动画为 3 倍速，点击看完整步骤。</sub>
 
@@ -22,7 +22,7 @@
 
 [看这张供需图](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh&sc=r1-supply-demand)。GPT-6.3 Astra 讲对了需求增加时价格如何变化，标出的新均衡点却离两条曲线的交点约 **80 像素**。回放时留意它在哪一步画偏了。
 
-最初的 [LLM 评测](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html#benchmark)覆盖 Claude、Gemini 和 DeepSeek 三个系列的 **6 个模型、288 次生成、64 份盲评板书**。20 份未通过的板书中，有 **12 份**的图和文字互相矛盾。[并排看六个模型怎么证明勾股定理](#同一个问题六个模型)。
+最初的 [LLM 评测](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html#benchmark)覆盖 Claude、Gemini 和 DeepSeek 三个系列的 **6 个模型、288 次生成、64 份盲评板书**。按主要错误分类，20 份未通过的板书里，**6 份**把季节或方向画反，另有 **6 份**把交点标偏。[并排看六个模型怎么证明勾股定理](#同一个问题六个模型)。
 
 ## GPT-6.3 Astra 在八道原题上的表现
 
@@ -69,7 +69,7 @@ Astra 用 Codex 高推理档生成首稿，Sol 和 Flash 取自低推理档存�
 
 ## 将完整讲解保存为 PDF
 
-打开任意一份录制讲解，点击播放器中的 **PDF 预览**，检查页面后点击 **打印 / 另存为 PDF**。[试用课件预览](https://molly554.github.io/whiteboard-ai-tutor/lesson-pdf.html?run=main-or-haiku-5.5-low-r1-photosynthesis-3&sc=r1-photosynthesis&lang=zh)。
+在[画廊](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html#boards)中打开一节原版 v1 课程，点击 **PDF 预览** → **打印 / 另存为 PDF**。互动板件和手绘练习暂不支持导出 PDF。[试用课件预览](https://molly554.github.io/whiteboard-ai-tutor/lesson-pdf.html?run=main-or-haiku-5.5-low-r1-photosynthesis-3&sc=r1-photosynthesis&lang=zh)。
 
 课件以 **A4 横向** 展示单节课的全部步骤：每步结束时的板书、完整原始讲解，长文本自动续页。打断续讲会先展示打断时的白板与学生追问，每页附有回放来源链接。
 
@@ -80,8 +80,8 @@ Astra 用 Codex 高推理档生成首稿，Sol 和 Flash 取自低推理档存�
 首轮大模型评测覆盖 6 个模型、288 次生成和 64 份盲评板书。主测试花费 3.84 美元，另有 0.99 美元用于冒烟测试，合计 4.83 美元。[浏览得分和原始记录](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html#benchmark) · [阅读完整报告](docs/REPORT.zh-CN.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/leaderboard-dark.svg">
-  <img src="docs/assets/leaderboard-light.svg" alt="排行榜：盲评通过比例、第一笔耗时、单个知识点成本" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="https://molly554.github.io/whiteboard-ai-tutor/docs/assets/leaderboard-dark.svg">
+  <img src="https://molly554.github.io/whiteboard-ai-tutor/docs/assets/leaderboard-light.svg" alt="排行榜：盲评通过比例、第一笔耗时、单个知识点成本" width="900">
 </picture>
 
 | 模型 | 盲评通过 | 严口径 | 第一笔（讲解，p50） | 单个知识点成本 | 主要问题 |
@@ -102,14 +102,14 @@ Astra 用 Codex 高推理档生成首稿，Sol 和 Flash 取自低推理档存�
 
 <table>
 <tr>
-<td width="33%"><img src="results/review/boards/B62.png" alt="Gemini 4 Argon"><br><sub><b>Gemini 4 Argon</b> · 通过 · 两种摆法，几何精确</sub></td>
-<td width="33%"><img src="results/review/boards/B54.png" alt="Gemini 3.8 Flash"><br><sub><b>Gemini 3.8 Flash</b> · 通过 · 同一个证明，高亮框放偏</sub></td>
-<td width="33%"><img src="results/review/boards/B01.png" alt="Claude Haiku 5.5"><br><sub><b>Claude Haiku 5.5</b> · 通过 · 代数推导版</sub></td>
+<td width="33%"><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B62.png" alt="Gemini 4 Argon"><br><sub><b>Gemini 4 Argon</b> · 通过 · 两种摆法，几何精确</sub></td>
+<td width="33%"><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B54.png" alt="Gemini 3.8 Flash"><br><sub><b>Gemini 3.8 Flash</b> · 通过 · 同一个证明，高亮框放偏</sub></td>
+<td width="33%"><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B01.png" alt="Claude Haiku 5.5"><br><sub><b>Claude Haiku 5.5</b> · 通过 · 代数推导版</sub></td>
 </tr>
 <tr>
-<td><img src="results/review/boards/B48.png" alt="Claude Sonnet 5.5"><br><sub><b>Claude Sonnet 5.5</b> · 通过 · 写完推导又擦掉</sub></td>
-<td><img src="results/review/boards/B16.png" alt="DeepSeek V4 Pro"><br><sub><b>DeepSeek V4 Pro</b> · 不通过 · c² 正方形没有画在斜边上，大小也不对</sub></td>
-<td><img src="results/review/boards/B61.png" alt="DeepSeek V4.1 Flash"><br><sub><b>DeepSeek V4.1 Flash</b> · 不通过 · 板上没有形成论证</sub></td>
+<td><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B48.png" alt="Claude Sonnet 5.5"><br><sub><b>Claude Sonnet 5.5</b> · 通过 · 写完推导又擦掉</sub></td>
+<td><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B16.png" alt="DeepSeek V4 Pro"><br><sub><b>DeepSeek V4 Pro</b> · 不通过 · c² 正方形没有画在斜边上，大小也不对</sub></td>
+<td><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B61.png" alt="DeepSeek V4.1 Flash"><br><sub><b>DeepSeek V4.1 Flash</b> · 不通过 · 板上没有形成论证</sub></td>
 </tr>
 </table>
 
@@ -117,7 +117,7 @@ Astra 用 Codex 高推理档生成首稿，Sol 和 Flash 取自低推理档存�
 
 ## 发现了什么
 
-1. **字是对的，图是错的。** 20 块不通过的板里，12 块是因为图和文字对不上：季节标在错的地球旁，均衡点画在交点旁边而不是交点上。写在板上的文字结论几乎没有错。
+1. **讲解正确，图也可能画错。** [按主要错误分类](docs/REPORT.zh-CN.md)，最常见的两类问题是季节或方向画反、交点标偏。下方可以看到这两种错例。
 2. **没有全能冠军。** Gemini 4 Argon 画得最准（11 / 11）。Claude Sonnet 5.5 起笔用时 2.8 秒，版面最干净。Claude Haiku 5.5 的单课成本约为前两者的 1/8 到 1/15，通过了 9 / 11。
 3. **又快又便宜的模型，关掉思考后可能根本不按协议写。** DeepSeek V4.1 Flash 在 24 次调用里有 7 次，指令里没有 `op` 字段：JSON 能解析，但什么都画不出来。
 4. **自动检查脚本是个糟糕的裁判。** 它给 64 块板里的 41 块判了「硬错误」，盲评认为其中 26 块合格。它惩罚内容丰富的图（标注贴着线），却看不出最主要的问题：图和自己的标注矛盾。
@@ -126,9 +126,9 @@ Astra 用 Codex 高推理档生成首稿，Sol 和 Flash 取自低推理档存�
 
 <table>
 <tr>
-<td width="33%"><img src="results/review/boards/B09.png" alt="季节标注对调"><br><sub><b>标注对调。</b>北端朝向太阳的地球旁写着「北半球冬天」。（Claude Sonnet 5.5）</sub></td>
-<td width="33%"><img src="results/review/boards/B40.png" alt="均衡点不在交点上"><br><sub><b>点不在交点上。</b>E₂ 画在供给线上、D₂ 与 S 交点的上方，P₂ 和 Q₂ 因此读错。（Gemini 3.8 Flash）</sub></td>
-<td width="33%"><img src="results/review/boards/B39.png" alt="标题叠字"><br><sub><b>叠字。</b>每一步的小标题都写在同一个位置。（DeepSeek V4 Pro）</sub></td>
+<td width="33%"><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B09.png" alt="季节标注对调"><br><sub><b>标注对调。</b>北端朝向太阳的地球旁写着「北半球冬天」。（Claude Sonnet 5.5）</sub></td>
+<td width="33%"><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B40.png" alt="均衡点不在交点上"><br><sub><b>点不在交点上。</b>E₂ 画在供给线上、D₂ 与 S 交点的上方，P₂ 和 Q₂ 因此读错。（Gemini 3.8 Flash）</sub></td>
+<td width="33%"><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B39.png" alt="标题叠字"><br><sub><b>叠字。</b>每一步的小标题都写在同一个位置。（DeepSeek V4 Pro）</sub></td>
 </tr>
 </table>
 
@@ -162,7 +162,7 @@ flowchart LR
 ### 打断
 
 <div align="center">
-<img src="docs/assets/interrupt.png" alt="学生打断供需曲线的讲解，模型在同一块板上接着讲" width="800">
+<img src="https://molly554.github.io/whiteboard-ai-tutor/docs/assets/interrupt.png" alt="学生打断供需曲线的讲解，模型在同一块板上接着讲" width="800">
 </div>
 
 学生插话时，应用中断当前的流，把问题和白板上的内容（每个对象的 id、类型、位置、文字）一起发给模型。
@@ -178,23 +178,23 @@ flowchart LR
   X --> Z[随机编号,<br>隐藏模型名]
   Z --> V[按固定评分表盲评]
   V --> U[揭盲,<br>汇总]
-  U --> H[人工抽核]
+  U --> H[选出 18 份备查板书]
 ```
 
 - **抽样。** 低思考档每个「模型 × 场景」取 1 块（48 块），中思考档取三个场景（16 块）。三次重复里取检查脚本结果居中的那次，不取最好的。
 - **盲评。** 成品板渲染成图片并换成随机编号；打分全部落盘后才打开对应表（[`bench/blind_view.py`](bench/blind_view.py) 从不输出模型名）。
-- **评分表。** 内容无科学或数学错误；图和文字一致；版面 0–2 分；讲解完整。打断场景另看：是否回答了问题；有没有压住原图或擦掉整板。通过 = 内容无错、图文一致、版面不低于 1 分。
+- **通过标准。** 内容正确、图文一致、版面评分至少 1 分（满分 2 分）。遇到学生追问，还必须回答问题。评审另行记录讲解是否完整、是否保留了原有板书。
 - **评审者。** Claude Fable 5.2，不在被测模型之列。它按图上的像素位置核对几何关系（点是不是在交点上，地轴朝哪边倾）。
-- **人工抽核。** `audit.html` 列出 18 块板（所有把握低或边界的，加每个模型随机一块通过板和一块不通过板）。
+- **评审状态。** 已公布的分数来自 AI 盲评。[18 份备查板书](https://molly554.github.io/whiteboard-ai-tutor/audit.html)可供查看，成绩中未计入人工复核结果。
 
 细节和复现步骤见 [`docs/METHOD.md`](docs/METHOD.md)，完整报告见 [`docs/REPORT.zh-CN.md`](docs/REPORT.zh-CN.md)（[English](docs/REPORT.md)）。
 
 ## 互动板件（实验）
 
-以上都是冻结的 v1 评测。另有一个单独、手工搭建的实验，问的是另一个问题：如果图形是由播放器计算的「板件」，学生又能拖动它，会怎样？
+这个独立实验让播放器根据几个参数算出图形，学生可以拖动图形来验证自己的预测。
 
 - `widget` 操作（协议 v1.1 草稿）只写图形的种类和参数，例如
-  `{"op": "widget", "kind": "supply-demand", "params": {"demandShift": 2}}`，每个坐标、标注和读数都由播放器算出。它会展开成普通的 v1 操作，
+  `{"op": "widget", "id": "sd", "kind": "supply-demand", "params": {"demandShift": 2}}`，每个坐标、标注和读数都由播放器算出。它会展开成普通的 v1 操作，
   所以播放、检查脚本和已有录制都不受影响。
 - 播放空闲时，可以拖动曲线或地球，也可以拖动圆点作答。播放器在本地检查落点，轻点或取消拖动会保留原来的作答状态。
 - 目前有两个板件（供需、四季），都是手写的，配 4 节示例课：
@@ -229,9 +229,11 @@ flowchart LR
 其余字段看出来（有 `text` 是写字，`x1 y1 x2 y2` 是画线，`x y w h` 是画框，`cx cy rx ry` 是画圆），「加兜底规则后」那一列就是
 这么补的。模型干脆用文字回答、不画板的情况，这条规则救不了，Haiku 5.5 关思考后有 11 次是这样。
 
-怎么读这张表：「第一步出完」是第一步完整到达的时间。「停下来等」指按估计的语速，这一步的旁白念完超过一秒，下一步还没到。
-时间、停顿和费用都按加了规则后画得出来的板算，费用是五道整课题的平均。全部调用从同一台机器一次跑完（请求从洛杉矶出去），DeepSeek
-直连，其余走 OpenRouter 并固定到各家自己的接口。每个模型只有 24 次，差一两块板说明不了什么。
+「第一步出完」指收到完整第一步所用的时间。「停下来等」指按估计语速，读完这一步的旁白一秒后，下一步仍未到达。费用取五道整课题的平均值。
+
+**为什么 Sonnet 能画出 23 份板书，停顿一栏却是 0/22？** 一节四季课中，模型先写了两步初稿，又给出七步修正版。计时对应初稿，绘图用的是修正版，只有其余 22 份能逐步匹配时间、计算停顿。
+
+全部请求从洛杉矶的同一台机器发出。DeepSeek 直连，其余模型通过 OpenRouter 固定到各自的官方服务商。每个模型只有 24 次，差一两份板书很难分出高下。
 
 原始调用（含每一段输出到达的时间）：[`results/runs/wb2.jsonl`](results/runs/wb2.jsonl)。
 
@@ -244,48 +246,58 @@ flowchart LR
 ```bash
 git clone https://github.com/molly554/whiteboard-ai-tutor.git
 cd whiteboard-ai-tutor
-python serve.py            # 然后打开 http://localhost:8811/
+python serve.py            # 中文画廊 http://localhost:8811/gallery.zh.html
 ```
 
-打开的是画廊，点任意一块板可以看它被写出来的过程。`player/` 还可以播放八个场景并显示检查结果。
+打开[本机中文画廊](http://localhost:8811/gallery.zh.html)，点击板书即可回放。[播放器](http://localhost:8811/player/?lang=zh)也能显示八个场景的绘图检查结果。
 
 ### 使用自己的 API 密钥生成新课
 
-下方的 smoke 小样本测试和 main 完整评测都会发起付费请求。请按需选择命令。
+让本地服务保持运行。在另一个终端进入项目目录，设置环境变量 `OPENROUTER_API_KEY`。下面只检查一个模型是否可用，不会生成课程。
 
 ```bash
-pip install -r requirements.txt
-# 一个 OpenRouter 密钥覆盖 Claude 和 Gemini；DeepSeek 用它自己的密钥
-export OPENROUTER_API_KEY=...        # Windows: powershell -File bench/set_key.ps1 -Name OPENROUTER_API_KEY
-export DEEPSEEK_API_KEY=...
-
-python bench/run.py preflight --via openrouter                     # 免费：检查密钥、模型 ID、固定的服务商
-python bench/run.py smoke --via openrouter --models sonnet-5.5     # 4 次调用，几美分
-python bench/run.py main --confirm --via openrouter                # 完整评测，按服务商计费
-python bench/aggregate.py                                          # 结果表在 results/summary.md
+python -m pip install -r requirements.txt
+python bench/run.py preflight --via openrouter --models sonnet-5.5
 ```
 
-运行器把每个 OpenRouter 模型固定到官方服务商并禁止回退；有单模型和总额两道预算上限；每次调用逐条追加写入 `results/runs/*.jsonl`，中断后可以续跑。
-`bench/mock_server.py` 在本机模拟三家接口，可以不花钱测试运行器。
+**可选的付费试跑**。下面这条命令会安排两次低推理档请求，分别生成一节课和一次学生追问。结果单独保存在 `my-smoke` 下。用同一条命令重试时，`--resume` 会跳过已成功的请求。
+
+```bash
+python bench/run.py smoke --via openrouter --models sonnet-5.5 --conds low --phase my-smoke --resume
+```
+
+一元二次方程示例解析成功后，可以[在本机回放](http://localhost:8811/player/?run=my-smoke-sonnet-5.5-low-r1-quadratic-1&sc=r1-quadratic&lang=zh)。请求记录见 `results/runs/my-smoke.jsonl`，课程文件在 `results/scripts/`。
+
+<details>
+<summary>复现完整评测与本机模拟</summary>
+
+- 复现六模型评测时，按[完整步骤](docs/METHOD.md#5-reproduce)操作，另备 DeepSeek 密钥。建议用单独的工作副本，将新输出与仓库中的存档分开。汇总脚本读取 `main-or`、`main-ds` 两组记录及其检查结果，不会汇总 `my-smoke` 或默认的 `main.jsonl`。
+- 本机模拟时，启动 `python bench/mock_server.py`，再在运行评测的终端设置 `WB_MOCK_BASE=http://127.0.0.1:8899`，并使用独立名称，例如 `--phase mock-smoke`。仅启动模拟服务时，运行器仍会请求真实模型。
+
+</details>
 
 ## 仓库结构
 
 ```
 protocol/      冻结的提示词（实测用的中文原文 + 英文译本）和 v1.1 板件草稿
-scenarios/     8 个场景：5 个讲解，3 个打断（含固定的前文板书和白板状态）；
-               scenarios/widgets/ 是手写的板件课程
-player/        白板播放器、检查脚本、动图捕获工具（单个 HTML，无需构建）；
-               player/widgets/ 是板件运行时和两个板件
+scenarios/     5 节课、3 次追问，另含 widgets/ 互动示例与 drawing/ 手绘练习
+player/        网页播放器与绘图检查工具，无需构建
+  lab/         使用本地规则的手绘练习
+  ink/         笔迹处理
+  tutor/       可选的教学模型适配器
+  widgets/     互动图形与运行环境
+tutor_server.py  可选的本地模型转接服务
 bench/         运行器、各家接口适配、汇总、盲评辅助脚本、图表和动图生成
 results/
   runs/        每一次 API 调用：耗时、token 用量、费用、原始输出
   scripts/     263 份解析成功的输出，可直接重放
   lint/        每次调用的检查结果
-  review/      64 块渲染好的板、盲评打分、编号对应表、逐板评语
+  review/      64 份渲染板书、盲评分数、编号对应表和评语
+  astra/       三模型试评、AI 评语、课程脚本与回放页
   widgets/     板件实验：原始调用、输出和汇总（与 v1 结果分开存放）
 docs/          报告、方法、图表和动图
 index.html     全部评审板的画廊（也是 GitHub Pages 的入口）
-audit.html     人工抽核清单
+audit.html     18 份备查板书
 ```
 
 ## 局限

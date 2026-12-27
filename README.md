@@ -10,7 +10,7 @@ English · [简体中文](README.zh-CN.md)
 
 Replays and drawing demos run in your browser. No sign-up, API key or live model calls.
 
-<a href="https://molly554.github.io/whiteboard-ai-tutor/player/index.html?run=main-or-gemini-4-argon-low-r1-pythagoras-3&amp;sc=r1-pythagoras&amp;lang=en"><img src="docs/assets/hero.png" alt="Four right triangles form a square in a proof of the Pythagorean theorem. Click to replay the lesson." width="800"></a>
+<a href="https://molly554.github.io/whiteboard-ai-tutor/player/index.html?run=main-or-gemini-4-argon-low-r1-pythagoras-3&amp;sc=r1-pythagoras&amp;lang=en"><img src="https://molly554.github.io/whiteboard-ai-tutor/docs/assets/hero.png" alt="Four right triangles form a square in a proof of the Pythagorean theorem. Click to replay the lesson." width="800"></a>
 
 <sub>Gemini 4 Argon wrote the drawing instructions. This preview plays at 3× speed. Click for the full lesson.</sub>
 
@@ -22,7 +22,7 @@ Replays and drawing demos run in your browser. No sign-up, API key or live model
 
 [Look at this supply and demand graph](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?sc=r1-supply-demand). GPT-6.3 Astra correctly explains why the price rises, then marks the new equilibrium about **80 pixels away** from where the curves cross. Replay the steps to see when the dot lands.
 
-The [original LLM benchmark](https://molly554.github.io/whiteboard-ai-tutor/#benchmark) covers **288 runs** across **6 models** in the Claude, Gemini and DeepSeek families. We blind-reviewed **64 boards**. On **12 of the 20** boards that failed, the diagram contradicted the explanation. [See how all six drew the same proof](#same-question-six-models).
+The [original LLM benchmark](https://molly554.github.io/whiteboard-ai-tutor/#benchmark) covers **288 runs** across **6 models** in the Claude, Gemini and DeepSeek families. We blind-reviewed **64 boards**. Two problems accounted for **12 of the 20 failures**. Six boards reversed a season or direction, and six marked a point away from the intersection. [See how all six drew the same proof](#same-question-six-models).
 
 ## GPT-6.3 Astra on the original eight questions
 
@@ -69,7 +69,7 @@ The medium-thinking review covers only three scenarios. Missing usable outputs a
 
 ## Save a complete lesson as PDF
 
-Open any recorded lesson and choose **PDF preview** in the player, then **Print / Save as PDF**. [Try a lesson preview](https://molly554.github.io/whiteboard-ai-tutor/lesson-pdf.html?run=main-or-gemini-4-argon-low-r1-pythagoras-3&sc=r1-pythagoras&lang=en).
+Open an original v1 lesson in the [gallery](https://molly554.github.io/whiteboard-ai-tutor/#boards). Choose **PDF preview** in the player, then **Print / Save as PDF**. Interactive widgets and drawing exercises do not support PDF export. [Try a lesson preview](https://molly554.github.io/whiteboard-ai-tutor/lesson-pdf.html?run=main-or-gemini-4-argon-low-r1-pythagoras-3&sc=r1-pythagoras&lang=en).
 
 The preview includes every step-end board and the full original explanation on **A4 landscape** pages; long explanations continue onto extra pages. Interrupted lessons start with the board at interruption and the student's question. Each page links back to the replay.
 
@@ -80,8 +80,8 @@ Use desktop **Chrome or Edge**, select **Save as PDF**, and keep A4 landscape at
 The original six-model LLM benchmark covered 288 runs and 64 blind-reviewed boards. The main runs cost $3.84 and smoke tests cost $0.99, for a total of $4.83. [Browse the scores and recorded runs](https://molly554.github.io/whiteboard-ai-tutor/#benchmark) or [read the full report](docs/REPORT.md).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/leaderboard-dark.svg">
-  <img src="docs/assets/leaderboard-light.svg" alt="Leaderboard: blind-review pass share, time to first stroke, cost per lesson" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="https://molly554.github.io/whiteboard-ai-tutor/docs/assets/leaderboard-dark.svg">
+  <img src="https://molly554.github.io/whiteboard-ai-tutor/docs/assets/leaderboard-light.svg" alt="Leaderboard: blind-review pass share, time to first stroke, cost per lesson" width="900">
 </picture>
 
 | Model | Blind review: boards passed | Strict | First stroke (lesson, p50) | Cost per lesson | Main weakness |
@@ -102,14 +102,14 @@ the true intersection. With only 10 or 11 reviewed boards per model, small diffe
 
 <table>
 <tr>
-<td width="33%"><img src="results/review/boards/B62.png" alt="Gemini 4 Argon"><br><sub><b>Gemini 4 Argon</b> · pass · two arrangements, exact geometry</sub></td>
-<td width="33%"><img src="results/review/boards/B54.png" alt="Gemini 3.8 Flash"><br><sub><b>Gemini 3.8 Flash</b> · pass · same proof, one misplaced highlight box</sub></td>
-<td width="33%"><img src="results/review/boards/B01.png" alt="Claude Haiku 5.5"><br><sub><b>Claude Haiku 5.5</b> · pass · algebraic version</sub></td>
+<td width="33%"><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B62.png" alt="Gemini 4 Argon"><br><sub><b>Gemini 4 Argon</b> · pass · two arrangements, exact geometry</sub></td>
+<td width="33%"><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B54.png" alt="Gemini 3.8 Flash"><br><sub><b>Gemini 3.8 Flash</b> · pass · same proof, one misplaced highlight box</sub></td>
+<td width="33%"><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B01.png" alt="Claude Haiku 5.5"><br><sub><b>Claude Haiku 5.5</b> · pass · algebraic version</sub></td>
 </tr>
 <tr>
-<td><img src="results/review/boards/B48.png" alt="Claude Sonnet 5.5"><br><sub><b>Claude Sonnet 5.5</b> · pass · wrote the algebra, then erased it</sub></td>
-<td><img src="results/review/boards/B16.png" alt="DeepSeek V4 Pro"><br><sub><b>DeepSeek V4 Pro</b> · fail · the c² square is not on the hypotenuse and has the wrong size</sub></td>
-<td><img src="results/review/boards/B61.png" alt="DeepSeek V4.1 Flash"><br><sub><b>DeepSeek V4.1 Flash</b> · fail · no actual argument on the board</sub></td>
+<td><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B48.png" alt="Claude Sonnet 5.5"><br><sub><b>Claude Sonnet 5.5</b> · pass · wrote the algebra, then erased it</sub></td>
+<td><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B16.png" alt="DeepSeek V4 Pro"><br><sub><b>DeepSeek V4 Pro</b> · fail · the c² square is not on the hypotenuse and has the wrong size</sub></td>
+<td><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B61.png" alt="DeepSeek V4.1 Flash"><br><sub><b>DeepSeek V4.1 Flash</b> · fail · no actual argument on the board</sub></td>
 </tr>
 </table>
 
@@ -118,9 +118,7 @@ All 64 reviewed boards, with verdicts and notes, are in the
 
 ## What we found
 
-1. **The words are right; the pictures are wrong.** Of the 20 boards that failed, 12 failed because the figure
-   contradicted the text: a season label on the wrong Earth, an equilibrium point drawn beside the intersection instead
-   of on it. Written statements were almost never wrong.
+1. **A correct explanation can hide a drawing error.** In the [breakdown by primary cause](docs/REPORT.md#4-where-the-failed-boards-went-wrong), the two most common errors were reversed seasons or directions and misplaced intersections. The examples below show both.
 2. **There is no single winner.** Gemini 4 Argon drew the most accurate boards (11 / 11). Claude Sonnet 5.5 had the cleanest layout
    and took 2.8 seconds to start drawing. Claude Haiku 5.5 was 8–15× cheaper than either and still
    passed 9 / 11.
@@ -136,9 +134,9 @@ All 64 reviewed boards, with verdicts and notes, are in the
 
 <table>
 <tr>
-<td width="33%"><img src="results/review/boards/B09.png" alt="season labels swapped"><br><sub><b>Labels swapped.</b> The Earth leaning toward the Sun is labelled "North: winter". (Claude Sonnet 5.5)</sub></td>
-<td width="33%"><img src="results/review/boards/B40.png" alt="equilibrium point off the intersection"><br><sub><b>Point off the crossing.</b> E₂ sits on the supply line, above where D₂ meets S, so P₂ and Q₂ are read wrong. (Gemini 3.8 Flash)</sub></td>
-<td width="33%"><img src="results/review/boards/B39.png" alt="overprinted titles"><br><sub><b>Overprint.</b> Every step title written on the same spot. (DeepSeek V4 Pro)</sub></td>
+<td width="33%"><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B09.png" alt="season labels swapped"><br><sub><b>Labels swapped.</b> The Earth leaning toward the Sun is labelled "North: winter". (Claude Sonnet 5.5)</sub></td>
+<td width="33%"><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B40.png" alt="equilibrium point off the intersection"><br><sub><b>Point off the crossing.</b> E₂ sits on the supply line, above where D₂ meets S, so P₂ and Q₂ are read wrong. (Gemini 3.8 Flash)</sub></td>
+<td width="33%"><img src="https://molly554.github.io/whiteboard-ai-tutor/results/review/boards/B39.png" alt="overprinted titles"><br><sub><b>Overprint.</b> Every step title written on the same spot. (DeepSeek V4 Pro)</sub></td>
 </tr>
 </table>
 
@@ -174,7 +172,7 @@ generating.
 ### Interruptions
 
 <div align="center">
-<img src="docs/assets/interrupt.png" alt="A student interrupts a supply-and-demand lesson; the model continues on the same board" width="800">
+<img src="https://molly554.github.io/whiteboard-ai-tutor/docs/assets/interrupt.png" alt="A student interrupts a supply-and-demand lesson; the model continues on the same board" width="800">
 </div>
 
 When the student cuts in, the app stops the stream and sends the model the question together with what is on the
@@ -191,31 +189,27 @@ flowchart LR
   X --> Z[Random ids,<br>model names hidden]
   Z --> V[Blind review<br>with a fixed rubric]
   V --> U[Unblind,<br>aggregate]
-  U --> H[Human audit sample]
+  U --> H[18 boards set aside for optional audit]
 ```
 
 - **Sample.** One board per model and scenario at low thinking (48), plus three scenarios at medium thinking (16).
   Of the three repeats, the one with the median linter score was taken, not the best one.
 - **Blind.** Boards were rendered to images under random ids. Scores were written to disk before the id mapping was
   opened ([`bench/blind_view.py`](bench/blind_view.py) never prints a model name).
-- **Rubric.** No scientific or mathematical error; the figure agrees with the text; layout 0–2; the lesson is
-  complete. Interruptions add: the question is answered; the existing board is not overwritten or wiped.
-  Pass = no error, figure agrees, layout ≥ 1.
+- **Pass criteria.** A board must be factually correct, match the explanation and score at least 1 out of 2 for layout. An interruption must also answer the student's question. Reviewers recorded completeness and whether the tutor preserved the existing drawing separately.
 - **Reviewer.** Claude Fable 5.2, which was not one of the tested models. It checked geometry from pixel positions
   (is the dot on the intersection? which way does the axis lean?).
-- **Human audit.** `audit.html` lists 18 boards (every low-confidence or borderline call plus a random pass and fail
-  per model) for a human to confirm or overturn.
+- **Review status.** The published verdicts come from AI review. The [18-board audit sample](https://molly554.github.io/whiteboard-ai-tutor/audit.html) is available for inspection. No human audit is included in the scores.
 
 Details and the exact reproduction steps are in [`docs/METHOD.md`](docs/METHOD.md). The full write-up is
 [`docs/REPORT.md`](docs/REPORT.md) ([中文](docs/REPORT.zh-CN.md)).
 
 ## Interactive widgets (experiment)
 
-Everything above is the frozen v1 benchmark. A separate, hand-built experiment asks a different question: what if a
-figure is a *widget* that the player computes, and the student can drag?
+In this separate experiment, the player computes the diagram from a few parameters. Students can then drag the diagram to test a prediction.
 
 - A `widget` operation (a protocol v1.1 draft) names a figure and its parameters, for example
-  `{"op": "widget", "kind": "supply-demand", "params": {"demandShift": 2}}`. The player works out every coordinate, label
+  `{"op": "widget", "id": "sd", "kind": "supply-demand", "params": {"demandShift": 2}}`. The player works out every coordinate, label
   and readout. It lowers to ordinary v1 operations, so playback, the linter and the recordings are unchanged.
 - When playback is idle, drag a curve, move the Earth or answer a question by dragging a dot. The player checks
   the drop locally. A tap or cancelled drag leaves the previous answer in place.
@@ -254,11 +248,11 @@ could not tell a line from a label. The type can be read off the other fields (`
 `x y w h` is a rect, `cx cy rx ry` is an ellipse), and the "with the fallback" column applies that rule. It does not help
 when a model answers in prose instead of drawing, which is what Haiku 5.5 did 11 times with reasoning off.
 
-How to read the table: "first step ready" is the time until the first step has fully arrived. A lesson "pauses midway"
-if, at an estimated speaking pace, a step's narration ends more than a second before the next step has arrived. Times,
-pauses and costs cover the boards that draw with the fallback; cost is the average over the five full lessons. All calls
-ran in one session from one machine (requests left from Los Angeles), DeepSeek on its own API and the rest through OpenRouter pinned to
-each vendor's own endpoint. With 24 runs per model, a difference of one or two boards means little.
+“First step ready” measures how long the first complete step takes to arrive. A pause means the next step arrived more than a second after the estimated end of the previous narration. Cost is averaged over the five full lessons.
+
+**Why does Sonnet show 0/22 pauses for 23 playable boards?** In one seasons lesson the model returned a two-step draft followed by a seven-step revision. The timer read the draft and the player drew the revision. Only the other 22 boards had matching step timings for the pause calculation.
+
+We ran all requests from one machine in Los Angeles, using DeepSeek directly and OpenRouter with pinned providers for the others. With 24 runs per model, a difference of one or two boards means little.
 
 Raw calls, including per-chunk arrival times: [`results/runs/wb2.jsonl`](results/runs/wb2.jsonl).
 
@@ -274,47 +268,55 @@ cd whiteboard-ai-tutor
 python serve.py            # then open http://localhost:8811/
 ```
 
-The gallery opens; click any board to watch it being written. `player/` also plays the eight scenarios and shows the
-linter output.
+Open [the local gallery](http://localhost:8811/) to replay a board. The [player](http://localhost:8811/player/) also shows the drawing checks for the eight scenarios.
 
-### Generate new lessons with your own API key
+### Generate a lesson with your own API key
 
-The smoke test and full benchmark below make paid requests. Run only the commands you need.
+Leave the local server running. In a second terminal, open the project folder and set `OPENROUTER_API_KEY` in your environment. This example uses only one model. The preflight checks availability without generating a lesson.
 
 ```bash
-pip install -r requirements.txt
-# one key covers Claude and Gemini via OpenRouter; DeepSeek uses its own key
-export OPENROUTER_API_KEY=...        # Windows: powershell -File bench/set_key.ps1 -Name OPENROUTER_API_KEY
-export DEEPSEEK_API_KEY=...
-
-python bench/run.py preflight --via openrouter                     # free: checks keys, model ids, pinned providers
-python bench/run.py smoke --via openrouter --models sonnet-5.5     # 4 calls, a few cents
-python bench/run.py main --confirm --via openrouter                # full matrix, billed by provider
-python bench/aggregate.py                                          # tables in results/summary.md
+python -m pip install -r requirements.txt
+python bench/run.py preflight --via openrouter --models sonnet-5.5
 ```
 
-The runner pins every OpenRouter model to its first-party provider and disables fallback, stops at a per-model and
-a total budget cap, and appends each call to `results/runs/*.jsonl` so an interrupted run can be resumed.
-`bench/mock_server.py` imitates the three APIs locally if you want to test the runner for free.
+**Optional paid test.** The following command schedules two requests at low reasoning, one lesson and one interruption. It stores them under `my-smoke`. Repeating it with `--resume` skips previously successful requests.
+
+```bash
+python bench/run.py smoke --via openrouter --models sonnet-5.5 --conds low --phase my-smoke --resume
+```
+
+Once the quadratic lesson parses, [replay it locally](http://localhost:8811/player/?run=my-smoke-sonnet-5.5-low-r1-quadratic-1&sc=r1-quadratic). Check `results/runs/my-smoke.jsonl` for errors and `results/scripts/` for saved lessons.
+
+<details>
+<summary>Full benchmark and local simulation</summary>
+
+- To reproduce the six-model study, follow [the full procedure](docs/METHOD.md#5-reproduce) in a separate working copy with fresh output files. The full run needs a DeepSeek key as well. The aggregator reads `main-or` and `main-ds` plus their lint results. It ignores `my-smoke` and the default `main.jsonl`.
+- For local simulation, start `python bench/mock_server.py` and set `WB_MOCK_BASE=http://127.0.0.1:8899` in the terminal running the benchmark. Use a separate phase such as `--phase mock-smoke`. Starting the mock server alone leaves the runner connected to the real providers.
+
+</details>
 
 ## Repository layout
 
 ```
 protocol/      the frozen prompt (tested version in Chinese, plus an English translation) and the v1.1 widget draft
-scenarios/     8 scenarios: 5 lessons, 3 interruptions with their fixed prior board and board state;
-               scenarios/widgets/ has the hand-written widget lessons
-player/        the whiteboard player, the linter and the frame-capture tool (one HTML file, no build step);
-               player/widgets/ holds the widget runtime and the two widgets
+scenarios/     5 lessons, 3 interruptions, plus separate widgets/ and drawing/ exercises
+player/        browser player and drawing checks, no build step
+  lab/         drawing exercises using local rules
+  ink/         stroke handling
+  tutor/       optional tutor adapter
+  widgets/     interactive diagrams and runtime
+tutor_server.py  optional local model relay
 bench/         runner, provider adapters, aggregation, blind-review helpers, chart and animation builders
 results/
   runs/        every API call: timings, token usage, cost, raw output
   scripts/     the 263 outputs that parsed, ready to replay
   lint/        linter output per run
-  review/      64 rendered boards, the blind scores, the id mapping, per-board notes
+  review/      64 rendered boards, blind scores, ID mapping and notes
+  astra/       three-model pilot, AI reviews, scripts and replay page
   widgets/     the widget experiment: raw calls, outputs and summary (separate from the v1 results)
 docs/          report, method, chart and animation assets
 index.html     gallery of all reviewed boards (also the GitHub Pages entry point)
-audit.html     the human-audit sheet
+audit.html     18 boards selected for optional review
 ```
 
 ## Limitations

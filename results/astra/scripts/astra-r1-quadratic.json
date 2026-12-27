@@ -1,0 +1,273 @@
+{
+  "title": "Solving x² − 5x + 6 = 0",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Identify the coefficients",
+      "say": "Let's start with the quadratic formula. The coefficient of x is negative five, so keep that minus sign with b.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "title",
+          "x": 85,
+          "y": 52,
+          "text": "Solve  x² − 5x + 6 = 0",
+          "size": 56
+        },
+        {
+          "op": "write",
+          "id": "formulaName",
+          "x": 88,
+          "y": 184,
+          "text": "Quadratic formula",
+          "size": 40,
+          "color": "blue",
+          "underline": true
+        },
+        {
+          "op": "write",
+          "id": "coeff",
+          "x": 88,
+          "y": 275,
+          "text": "a = 1,   b = −5,   c = 6",
+          "size": 42
+        }
+      ]
+    },
+    {
+      "title": "Substitute",
+      "say": "Substituting gives five plus or minus the square root of twenty-five minus twenty-four, all over two. Before calculating, look again at the small whole numbers in the equation.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "formula",
+          "x": 88,
+          "y": 377,
+          "text": "x = (−b ± √(b² − 4ac)) / (2a)",
+          "size": 40
+        },
+        {
+          "op": "write",
+          "id": "sub",
+          "x": 88,
+          "y": 477,
+          "text": "x = (5 ± √(25 − 24)) / 2",
+          "size": 40
+        }
+      ]
+    },
+    {
+      "title": "Switch to factoring",
+      "say": "We can skip the square root by factoring. Since the leading coefficient is one, we need two numbers that multiply to six and add to negative five.",
+      "ops": [
+        {
+          "op": "erase",
+          "ids": [
+            "formulaName",
+            "coeff",
+            "formula",
+            "sub"
+          ]
+        },
+        {
+          "op": "write",
+          "id": "factorName",
+          "x": 88,
+          "y": 184,
+          "text": "Factor instead",
+          "size": 40,
+          "color": "blue",
+          "underline": true
+        },
+        {
+          "op": "write",
+          "id": "model",
+          "x": 88,
+          "y": 271,
+          "text": "(x + p)(x + q)",
+          "size": 42
+        },
+        {
+          "op": "write",
+          "id": "expand",
+          "x": 88,
+          "y": 354,
+          "text": "= x² + (p + q)x + pq",
+          "size": 42
+        },
+        {
+          "op": "write",
+          "id": "product",
+          "x": 88,
+          "y": 471,
+          "text": "pq = 6",
+          "size": 42,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "sum",
+          "x": 88,
+          "y": 555,
+          "text": "p + q = −5",
+          "size": 42,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "Find the pair",
+      "say": "Try negative two and negative three. Their product is positive six and their sum is negative five, so both conditions work.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "choose",
+          "x": 88,
+          "y": 687,
+          "text": "p = −2,   q = −3",
+          "size": 42,
+          "color": "green",
+          "underline": true
+        },
+        {
+          "op": "write",
+          "id": "testProduct",
+          "x": 380,
+          "y": 471,
+          "text": "(−2)(−3) = 6",
+          "size": 38,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "testSum",
+          "x": 380,
+          "y": 555,
+          "text": "−2 + (−3) = −5",
+          "size": 38,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "title": "Set each factor to zero",
+      "say": "That gives us x minus two times x minus three. The product can only be zero if at least one factor is zero.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "divider",
+          "x1": 770,
+          "y1": 184,
+          "x2": 770,
+          "y2": 790,
+          "width": 3,
+          "color": "gray"
+        },
+        {
+          "op": "write",
+          "id": "solve",
+          "x": 840,
+          "y": 184,
+          "text": "Use the zero product rule",
+          "size": 40,
+          "color": "blue",
+          "underline": true
+        },
+        {
+          "op": "write",
+          "id": "factored",
+          "x": 1160,
+          "y": 283,
+          "text": "(x − 2)(x − 3) = 0",
+          "size": 44,
+          "anchor": "middle"
+        },
+        {
+          "op": "line",
+          "id": "left",
+          "x1": 1060,
+          "y1": 365,
+          "x2": 986,
+          "y2": 437,
+          "arrow": true,
+          "color": "blue"
+        },
+        {
+          "op": "line",
+          "id": "right",
+          "x1": 1220,
+          "y1": 365,
+          "x2": 1326,
+          "y2": 437,
+          "arrow": true,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "leftEq",
+          "x": 977,
+          "y": 464,
+          "text": "x − 2 = 0",
+          "anchor": "middle",
+          "size": 40
+        },
+        {
+          "op": "write",
+          "id": "or",
+          "x": 1156,
+          "y": 469,
+          "text": "or",
+          "size": 32,
+          "color": "gray",
+          "anchor": "middle"
+        },
+        {
+          "op": "write",
+          "id": "rightEq",
+          "x": 1335,
+          "y": 464,
+          "text": "x − 3 = 0",
+          "anchor": "middle",
+          "size": 40
+        }
+      ]
+    },
+    {
+      "title": "Read both solutions",
+      "say": "The first factor vanishes at two and the second at three. Both values also give zero in the original equation.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "resultA",
+          "x": 977,
+          "y": 558,
+          "text": "x = 2",
+          "size": 44,
+          "color": "green",
+          "anchor": "middle",
+          "underline": true
+        },
+        {
+          "op": "write",
+          "id": "resultB",
+          "x": 1335,
+          "y": 558,
+          "text": "x = 3",
+          "size": 44,
+          "color": "green",
+          "anchor": "middle",
+          "underline": true
+        },
+        {
+          "op": "write",
+          "id": "check",
+          "x": 867,
+          "y": 685,
+          "text": "Check   4 − 10 + 6 = 0\n        9 − 15 + 6 = 0",
+          "size": 36,
+          "color": "gray"
+        }
+      ]
+    }
+  ]
+}

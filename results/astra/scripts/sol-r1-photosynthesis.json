@@ -1,0 +1,136 @@
+{
+  "title": "光合作用在哪里发生？",
+  "lang": "zh",
+  "steps": [
+    {
+      "title": "先给答案",
+      "say": "在植物细胞中，光合作用发生在叶绿体里。",
+      "ops": [
+        {
+          "op": "write",
+          "id": "title",
+          "x": 60,
+          "y": 55,
+          "text": "光合作用在哪里发生？",
+          "size": 56
+        },
+        {
+          "op": "write",
+          "id": "answer",
+          "x": 60,
+          "y": 145,
+          "text": "植物细胞 → 叶绿体",
+          "size": 42,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "title": "画出植物细胞",
+      "say": "左边的大框代表一个植物细胞，我们以叶片里的细胞为例。",
+      "ops": [
+        {
+          "op": "write",
+          "id": "celllabel",
+          "x": 80,
+          "y": 256,
+          "text": "植物细胞示意图",
+          "size": 34
+        },
+        {
+          "op": "rect",
+          "id": "cell",
+          "x": 80,
+          "y": 320,
+          "w": 610,
+          "h": 350,
+          "color": "ink"
+        }
+      ]
+    },
+    {
+      "title": "找出叶绿体",
+      "say": "绿色椭圆代表叶绿体。一个叶片细胞里可以有许多个叶绿体。",
+      "ops": [
+        {
+          "op": "ellipse",
+          "id": "chlone",
+          "cx": 225,
+          "cy": 425,
+          "rx": 70,
+          "ry": 34,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "ellipse",
+          "id": "chltwo",
+          "cx": 525,
+          "cy": 500,
+          "rx": 70,
+          "ry": 34,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "ellipse",
+          "id": "chlthree",
+          "cx": 340,
+          "cy": 580,
+          "rx": 70,
+          "ry": 34,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "line",
+          "id": "pointer",
+          "x1": 770,
+          "y1": 500,
+          "x2": 605,
+          "y2": 500,
+          "arrow": true,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "chllabel",
+          "x": 795,
+          "y": 480,
+          "text": "叶绿体",
+          "size": 40,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "title": "为什么是叶绿体",
+      "say": "叶绿体里的叶绿素能吸收光能，为光合作用提供能量。",
+      "ops": [
+        {
+          "op": "write",
+          "id": "light",
+          "x": 795,
+          "y": 560,
+          "text": "叶绿素吸收光能",
+          "size": 40,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "区分器官和细胞结构",
+      "say": "如果问植物主要在哪个器官进行光合作用，答叶片；如果问植物细胞里的哪个部分，答叶绿体。",
+      "ops": [
+        {
+          "op": "write",
+          "id": "recap",
+          "x": 80,
+          "y": 750,
+          "text": "问器官：主要是叶片　　问细胞结构：叶绿体",
+          "size": 40
+        }
+      ]
+    }
+  ]
+}

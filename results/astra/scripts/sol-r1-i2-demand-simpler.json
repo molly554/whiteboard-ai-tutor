@@ -1,0 +1,140 @@
+{
+  "title": "Same price, more buyers",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Hold the price fixed",
+      "say": "Imagine a pizza costs $10. Keep that price fixed while we compare what buyers want before and after.",
+      "ops": [
+        {
+          "op": "erase",
+          "ids": [
+            "note1",
+            "note2",
+            "note3"
+          ]
+        },
+        {
+          "op": "write",
+          "id": "pizza_fixed",
+          "x": 1170,
+          "y": 190,
+          "text": "Pizza: $10 each",
+          "size": 36
+        }
+      ]
+    },
+    {
+      "title": "Before",
+      "say": "Before, buyers want 20 pizzas at $10 each. The green dot on D1 shows that starting point.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "pizza_before",
+          "x": 1170,
+          "y": 275,
+          "text": "Before: 20 pizzas",
+          "size": 34,
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "title": "After",
+      "say": "Now more people want pizza. At the very same $10 price, buyers want 30 pizzas instead of 20.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "pizza_after",
+          "x": 1170,
+          "y": 342,
+          "text": "After: 30 pizzas",
+          "size": 34,
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "title": "See the shift",
+      "say": "Follow the arrow straight right from D1 to D2. Going right means more pizzas; staying at the same height means the price hasn’t changed in this comparison.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "pizza_same_price_arrow",
+          "x1": 595,
+          "y1": 470,
+          "x2": 730,
+          "y2": 470,
+          "arrow": true,
+          "color": "green",
+          "width": 4
+        },
+        {
+          "op": "ellipse",
+          "id": "pizza_d2_point",
+          "cx": 740,
+          "cy": 470,
+          "rx": 8,
+          "ry": 8,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "write",
+          "id": "pizza_shift_summary",
+          "x": 1170,
+          "y": 440,
+          "text": "Same price,\nmore pizzas wanted",
+          "size": 34,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "title": "Find the new market price",
+      "say": "The arrow shows the change in demand, not the new market price. For that, look where D2 meets the unchanged blue supply curve: the new dot is higher, so the market price rises.",
+      "ops": [
+        {
+          "op": "ellipse",
+          "id": "pizza_new_eq",
+          "cx": 660,
+          "cy": 427.5,
+          "rx": 9,
+          "ry": 9,
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "line",
+          "id": "pizza_new_price_guide",
+          "x1": 200,
+          "y1": 427.5,
+          "x2": 648,
+          "y2": 427.5,
+          "color": "gray",
+          "width": 2,
+          "dash": true
+        },
+        {
+          "op": "write",
+          "id": "pizza_p2",
+          "x": 130,
+          "y": 406,
+          "text": "P2",
+          "size": 32,
+          "anchor": "middle",
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "pizza_conclusion",
+          "x": 1170,
+          "y": 580,
+          "text": "Same supply curve,\nhigher market price",
+          "size": 34,
+          "color": "blue"
+        }
+      ]
+    }
+  ]
+}

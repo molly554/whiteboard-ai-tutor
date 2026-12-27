@@ -20,7 +20,7 @@ def gallery_header(lang):
 <h1 id="hero-title">{title}</h1><p class="hero-intro">{intro}</p>
 <div class="hero-actions"><a class="button primary" href="player/lab/?s=water{'&amp;lang=zh' if zh else ''}">{'动手连线 · 规则演示' if zh else 'Draw a line · Rule demo'}</a><a class="button secondary" href="{play}">{'▶ 观看完整讲解' if zh else '▶ Watch the explanation'}</a><a class="button secondary" href="{'compare.zh.html' if zh else 'compare.html'}">{'对比两个模型 →' if zh else 'Compare two models →'}</a></div>
 <p class="demo-note">{'录制结果回放 · 无需 API 密钥 · 生成新课程需自行运行' if zh else 'Recorded demos · No API key required · Run locally to generate new lessons'}</p>
-<a class="text-link" href="{SOURCE}#quickstart" target="_blank" rel="noopener">{'自己运行 ↗' if zh else 'Run it yourself ↗'}</a>
+<a class="text-link" href="results/astra/?lang={lang}">{'GPT-6.3 Astra · 查看评测结果 →' if zh else 'GPT-6.3 Astra · View results →'}</a><br><a class="text-link" href="{SOURCE}#quickstart" target="_blank" rel="noopener">{'自己运行 ↗' if zh else 'Run it yourself ↗'}</a>
 <dl class="stats"><div><dt>6</dt><dd>{'个模型' if zh else 'models'}</dd></div><div><dt>288</dt><dd>{'次生成测试' if zh else 'generation runs'}</dd></div><div><dt>64</dt><dd>{'块盲评白板' if zh else 'blind-reviewed boards'}</dd></div></dl>
 </div>
 <figure class="hero-preview"><div class="preview-bar"><span class="preview-dot" aria-hidden="true"></span><span>{'勾股定理 · Gemini 4 Argon' if zh else 'The Pythagorean theorem · Gemini 4 Argon'}</span><span class="preview-tag">{'3 倍速' if zh else '3× speed'}</span></div>

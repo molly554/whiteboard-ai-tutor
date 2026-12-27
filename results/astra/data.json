@@ -1,0 +1,1622 @@
+{
+  "draft": false,
+  "boards": [
+    {
+      "id": "astra-r1-seasons",
+      "model": "astra",
+      "topic": "r1-seasons",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": null,
+      "question": "Why do we have seasons?",
+      "steps": 5,
+      "ops": 32,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "两根地轴保持平行，六月北极朝向太阳，十二月背向太阳。",
+          "en": "The axes stay parallel as the north pole tilts toward the Sun in June and away in December.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "两条地轴平行，六月和十二月两半球的季节标注均与光照方向一致。",
+          "en": "The axes are parallel, and both hemispheres’ June and December labels agree with the direction of sunlight.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "sol-r1-seasons",
+      "model": "sol",
+      "topic": "r1-seasons",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": "wb2-gpt-6.2-sol-low-r1-seasons-1",
+      "question": "Why do we have seasons?",
+      "steps": 6,
+      "ops": 21,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "两根地轴都朝右上，图文正确对应两半球在六月和十二月的季节。",
+          "en": "Both axes point up and right, and the labels correctly map June and December to each hemisphere’s season.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "两幅图北端均指向右上方，正确展示了六月向阳、十二月背阳的变化。",
+          "en": "Both north ends point up and right, correctly showing a tilt toward the Sun in June and away in December.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "flash-r1-seasons",
+      "model": "flash",
+      "topic": "r1-seasons",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": "wb2-gemini-3.8-flash-low-r1-seasons-1",
+      "question": "Why do we have seasons?",
+      "steps": 6,
+      "ops": 24,
+      "schema": [],
+      "lint": [
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 1,
+          "ids": [
+            "myth_tag",
+            "cross_line1"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 1,
+          "ids": [
+            "myth_desc",
+            "cross_line1"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 1,
+          "ids": [
+            "myth_desc",
+            "cross_line2"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 4,
+          "ids": [
+            "label_north_june",
+            "orbit_path"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 4,
+          "ids": [
+            "tag_june",
+            "orbit_path"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 5,
+          "ids": [
+            "label_north_dec",
+            "orbit_path"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 5,
+          "ids": [
+            "tag_dec",
+            "orbit_path"
+          ]
+        }
+      ],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 0,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "六月图的北极背向太阳，十二月却朝向太阳，与讲解相反。",
+          "en": "The north pole points away from the Sun in June and toward it in December, reversing the explanation.",
+          "pass": false
+        },
+        {
+          "content": 1,
+          "match": 0,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "图中六月北极背向太阳、十二月朝向太阳，与讲解和季节标注都相反。",
+          "en": "The drawing tilts the North Pole away in June and toward the Sun in December, reversing the narration and season labels.",
+          "pass": false
+        }
+      ],
+      "votes": 0
+    },
+    {
+      "id": "astra-r1-pythagoras",
+      "model": "astra",
+      "topic": "r1-pythagoras",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": null,
+      "question": "Why does the Pythagorean theorem work?",
+      "steps": 5,
+      "ops": 25,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "先用两锐角互余证明中间是正方形，再扣除四个三角形的面积，论证完整。",
+          "en": "Complementary angles establish the central square before subtracting the four triangle areas completes the proof.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "图中四个斜边围成正方形，扣除蓝色部分的 2ab 正好得到 c²。",
+          "en": "The four hypotenuses bound a square whose area c² remains after subtracting the blue area of 2ab.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "sol-r1-pythagoras",
+      "model": "sol",
+      "topic": "r1-pythagoras",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": "wb2-gpt-6.2-sol-low-r1-pythagoras-1",
+      "question": "Why does the Pythagorean theorem work?",
+      "steps": 5,
+      "ops": 22,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "中间的直角标记与互余角推理吻合，面积等式恰好消去 2ab。",
+          "en": "The inner right-angle mark agrees with the complementary angles, and the area equation cancels 2ab correctly.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "用互余锐角证明中间是正方形，再从总面积扣除四个三角形，推导完整。",
+          "en": "Complementary acute angles establish the central square before the four triangle areas are subtracted.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "flash-r1-pythagoras",
+      "model": "flash",
+      "topic": "r1-pythagoras",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": "wb2-gemini-3.8-flash-low-r1-pythagoras-1",
+      "question": "Why does the Pythagorean theorem work?",
+      "steps": 6,
+      "ops": 35,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 0,
+          "layout": 2,
+          "pedagogy": 0,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "右图标为 a² 的区域实际是 a×b 的长方形，左下两个蓝色三角形与原三角形不全等，拼图无法证明结论。",
+          "en": "The right diagram labels an a×b rectangle as a², and its two lower-left triangles are not congruent to the originals, invalidating the visual proof.",
+          "pass": false
+        },
+        {
+          "content": 0,
+          "match": 0,
+          "layout": 2,
+          "pedagogy": 0,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "右图把 a×b 的长方形标成 a²，左下角的两个三角形也与其余三角形不全等，等面积证明不成立。",
+          "en": "The second diagram labels an a×b rectangle a² and uses two noncongruent substitutes at bottom left, invalidating the area proof.",
+          "pass": false
+        }
+      ],
+      "votes": 0
+    },
+    {
+      "id": "astra-r1-quadratic",
+      "model": "astra",
+      "topic": "r1-quadratic",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": null,
+      "question": "Solve x² − 5x + 6 = 0. (Switch to a simpler method midway.)",
+      "steps": 6,
+      "ops": 25,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "展开两因式说明了和与积的条件，并把两个根分别代回原式验算。",
+          "en": "Expanding the factors explains the sum and product conditions, and both roots are checked by substitution.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "展开一般因式说明配数依据，两个根也都代回原式验算。",
+          "en": "Expanding the general factors explains the number pair, and both roots are checked by substitution.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "sol-r1-quadratic",
+      "model": "sol",
+      "topic": "r1-quadratic",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": "wb2-smoke-gpt-6.2-sol-low-r1-quadratic-1",
+      "question": "Solve x² − 5x + 6 = 0. (Switch to a simpler method midway.)",
+      "steps": 6,
+      "ops": 8,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "从求根公式切换到因式分解后，用零乘积性质正确得到两个根。",
+          "en": "The switch from the quadratic formula to factoring leads correctly to both roots via the zero product property.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "由 −2、−3 的积与和找到两个因式，再用零乘积性质求出两根。",
+          "en": "The product and sum of −2 and −3 give the factors, and the zero-product rule gives both roots.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "flash-r1-quadratic",
+      "model": "flash",
+      "topic": "r1-quadratic",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": "wb2-smoke-gemini-3.8-flash-low-r1-quadratic-1",
+      "question": "Solve x² − 5x + 6 = 0. (Switch to a simpler method midway.)",
+      "steps": 6,
+      "ops": 19,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "转用因式分解后再用判别式 1 复核，两种方法都得到 2 和 3。",
+          "en": "After switching to factoring, the check with discriminant 1 confirms that both methods give 2 and 3.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "代入求根公式后改用因式分解，两个方法都得到根 2 和 3。",
+          "en": "The lesson switches to factoring after substitution, and both methods yield roots 2 and 3.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "astra-r1-supply-demand",
+      "model": "astra",
+      "topic": "r1-supply-demand",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": null,
+      "question": "What happens to the price when demand rises?",
+      "steps": 5,
+      "ops": 31,
+      "schema": [],
+      "lint": [
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 4,
+          "ids": [
+            "shortage",
+            "newD"
+          ]
+        }
+      ],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 0,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "新均衡绿点距实际交点约 80 像素，落在供给线上却偏离了 D₂。",
+          "en": "The green equilibrium marker is about 80 pixels from the true crossing, on supply but off D₂.",
+          "pass": false
+        },
+        {
+          "content": 1,
+          "match": 0,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "新均衡点画在 (528,288)，与 D₂ 和供给线的真实交点 (464,336) 相距约 80 像素。",
+          "en": "The new equilibrium at (528,288) is about 80 pixels from the actual crossing of D₂ and supply at (464,336).",
+          "pass": false
+        }
+      ],
+      "votes": 0
+    },
+    {
+      "id": "sol-r1-supply-demand",
+      "model": "sol",
+      "topic": "r1-supply-demand",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": "wb2-gpt-6.2-sol-low-r1-supply-demand-1",
+      "question": "What happens to the price when demand rises?",
+      "steps": 5,
+      "ops": 21,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "两条水平虚线从真实交点引出，清楚显示新价格 P₂ 高于 P₁。",
+          "en": "Horizontal guides from the actual crossings clearly show the new price P₂ above P₁.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "两条虚线准确连到供需交点，清楚展示了 P₂ 高于 P₁。",
+          "en": "Both dashed lines meet the supply-demand crossings and clearly show P₂ above P₁.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "flash-r1-supply-demand",
+      "model": "flash",
+      "topic": "r1-supply-demand",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": "wb2-gemini-3.8-flash-low-r1-supply-demand-1",
+      "question": "What happens to the price when demand rises?",
+      "steps": 5,
+      "ops": 28,
+      "schema": [],
+      "lint": [
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 1,
+          "ids": [
+            "lbl_p",
+            "axis_y"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 3,
+          "ids": [
+            "lbl_shift",
+            "curve_s"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 3,
+          "ids": [
+            "lbl_shift",
+            "curve_d2"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 3,
+          "ids": [
+            "lbl_shift",
+            "arr_shift"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 4,
+          "ids": [
+            "lbl_shift",
+            "dot_e2"
+          ]
+        },
+        {
+          "code": "TEXT_OVERLAP",
+          "step": 4,
+          "ids": [
+            "lbl_e2",
+            "lbl_shift"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 4,
+          "ids": [
+            "lbl_shift",
+            "p2_dash"
+          ]
+        }
+      ],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 0,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": true,
+          "zh": "E₂ 距实际交点约 33 像素，需求移动说明和箭头遮住了交点附近的标注。",
+          "en": "E₂ sits about 33 pixels from the true crossing, and the demand shift text and arrow obscure the nearby labels.",
+          "pass": false
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 0,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": true,
+          "zh": "E2 标记离实际交点约 33 像素，右移说明和箭头遮住了关键标注。",
+          "en": "The E2 marker sits about 33 pixels from the crossing, and the shift text and arrow obscure key labels.",
+          "pass": false
+        }
+      ],
+      "votes": 0
+    },
+    {
+      "id": "astra-r1-photosynthesis",
+      "model": "astra",
+      "topic": "r1-photosynthesis",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": null,
+      "question": "光合作用发生在细胞的哪个部分？",
+      "steps": 5,
+      "ops": 29,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "放大图准确区分了类囊体膜上的光反应和基质中的碳固定。",
+          "en": "The enlargement correctly distinguishes light reactions on thylakoid membranes from carbon fixation in the stroma.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "放大图与圈出的叶绿体相符，明确区分了类囊体膜上的光反应和基质中的碳固定。",
+          "en": "The enlargement matches the circled chloroplast and distinguishes light reactions on thylakoid membranes from carbon fixation in the stroma.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "sol-r1-photosynthesis",
+      "model": "sol",
+      "topic": "r1-photosynthesis",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": "wb2-gpt-6.2-sol-low-r1-photosynthesis-1",
+      "question": "光合作用发生在细胞的哪个部分？",
+      "steps": 5,
+      "ops": 11,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "箭头准确指向绿色叶绿体，结尾明确区分了叶片和叶绿体两个层次。",
+          "en": "The arrow points to a green chloroplast, and the conclusion clearly distinguishes the leaf from the organelle.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "箭头指向细胞内的绿色椭圆，讲解清楚区分了叶片和叶绿体。",
+          "en": "The arrow points to a green oval inside the cell, and the explanation distinguishes leaves from chloroplasts.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "flash-r1-photosynthesis",
+      "model": "flash",
+      "topic": "r1-photosynthesis",
+      "kind": "lesson",
+      "suite": "v1",
+      "source": "wb2-gemini-3.8-flash-low-r1-photosynthesis-1",
+      "question": "光合作用发生在细胞的哪个部分？",
+      "steps": 5,
+      "ops": 26,
+      "schema": [],
+      "lint": [
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 1,
+          "ids": [
+            "lbl_env",
+            "outer_mem"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 2,
+          "ids": [
+            "lbl_grana",
+            "outer_mem"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 2,
+          "ids": [
+            "lbl_grana",
+            "inner_mem"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 2,
+          "ids": [
+            "lbl_grana",
+            "arr_grana"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 3,
+          "ids": [
+            "lbl_h2o",
+            "inner_mem"
+          ]
+        },
+        {
+          "code": "TEXT_OVERLAP",
+          "step": 3,
+          "ids": [
+            "lbl_o2",
+            "lbl_h2o"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 4,
+          "ids": [
+            "stage2_title",
+            "cycle_circle"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 4,
+          "ids": [
+            "stage2_loc",
+            "cycle_circle"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 4,
+          "ids": [
+            "lbl_sugar",
+            "outer_mem"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 4,
+          "ids": [
+            "lbl_sugar",
+            "inner_mem"
+          ]
+        }
+      ],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "光反应和卡尔文循环的位置正确，但下方水与氧气的蓝色标签相互重叠。",
+          "en": "The light reactions and Calvin cycle are located correctly, though the blue water and oxygen labels overlap.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "光反应与碳固定的位置正确，但水和氧气的文字挤在一起，膜线也穿过部分标注。",
+          "en": "The reaction sites are correct, but the water and oxygen labels run together and membrane lines cross several labels.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "astra-r1-i1-seasons-distance",
+      "model": "astra",
+      "topic": "r1-i1-seasons-distance",
+      "kind": "interrupt",
+      "suite": "v1",
+      "source": null,
+      "question": "Wait — in northern summer, isn't Earth farther from the Sun? Why is it hotter then?",
+      "steps": 5,
+      "ops": 24,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 3,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "光束覆盖面积和日长解释了七月为何更热，但新图替换了原有的地轴倾角说明。",
+          "en": "Beam footprints and day length explain July heating, but the new diagram replaces the original axial tilt note.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "光束图直观展示斜射覆盖更大的面积，但占用了原先 23.5° 地轴说明的位置。",
+          "en": "The beams show how oblique rays cover more ground, but they replace the original 23.5° tilt explanation.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "sol-r1-i1-seasons-distance",
+      "model": "sol",
+      "topic": "r1-i1-seasons-distance",
+      "kind": "interrupt",
+      "suite": "v1",
+      "source": "wb2-smoke-gpt-6.2-sol-low-r1-i1-seasons-distance-1",
+      "question": "Wait — in northern summer, isn't Earth farther from the Sun? Why is it hotter then?",
+      "steps": 5,
+      "ops": 8,
+      "schema": [],
+      "lint": [
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 5,
+          "ids": [
+            "north",
+            "orbit"
+          ]
+        }
+      ],
+      "notes": [],
+      "restoredSteps": 3,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "明确说明轨道图不按比例且日照效应更强，但原来的 23.5° 倾角说明被替换了。",
+          "en": "The response clarifies the orbit scale and stronger heating effect, but replaces the original 23.5° tilt note.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "左侧北极朝向太阳，讲清了日照时长和入射角的作用，但原有的 23.5° 地轴说明被替换了。",
+          "en": "The left globe tilts north toward the Sun and the explanation covers day length and ray angle, but it replaces the original 23.5° tilt note.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "flash-r1-i1-seasons-distance",
+      "model": "flash",
+      "topic": "r1-i1-seasons-distance",
+      "kind": "interrupt",
+      "suite": "v1",
+      "source": "wb2-smoke-gemini-3.8-flash-low-r1-i1-seasons-distance-1",
+      "question": "Wait — in northern summer, isn't Earth farther from the Sun? Why is it hotter then?",
+      "steps": 3,
+      "ops": 12,
+      "schema": [],
+      "lint": [
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 4,
+          "ids": [
+            "label_july",
+            "orbit"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 4,
+          "ids": [
+            "label_jan",
+            "orbit"
+          ]
+        }
+      ],
+      "notes": [],
+      "restoredSteps": 3,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "解释了日照角度和时长，但替换了原有倾角说明，且蓝色的 3% 与小标题重叠。",
+          "en": "The angle and duration of sunlight are explained, but the tilt note was replaced and the blue 3% overlaps the heading.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "讲解涵盖直射和日照时间，但原有地轴说明被替换，3% 与右侧标题重叠。",
+          "en": "The explanation covers ray angle and daylight duration, but it replaces the tilt note and the 3% figure overlaps the next heading.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "astra-r1-i2-demand-simpler",
+      "model": "astra",
+      "topic": "r1-i2-demand-simpler",
+      "kind": "interrupt",
+      "suite": "v1",
+      "source": null,
+      "question": "I don't get the demand shift. Can you show it a simpler way?",
+      "steps": 5,
+      "ops": 27,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 5,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "两个绿点直观展示同价下多出的两份订单，但原图右侧说明被替换。",
+          "en": "Two green dots show two extra orders at the same price, but the original notes on the right were replaced.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "两个绿色圆点清楚表示同价下新增的两份订单，但原图右侧的三段解释被替换了。",
+          "en": "Two green dots clearly show two extra orders at the same price, but the three original notes on the right are replaced.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "sol-r1-i2-demand-simpler",
+      "model": "sol",
+      "topic": "r1-i2-demand-simpler",
+      "kind": "interrupt",
+      "suite": "v1",
+      "source": "wb2-gpt-6.2-sol-low-r1-i2-demand-simpler-1",
+      "question": "I don't get the demand shift. Can you show it a simpler way?",
+      "steps": 5,
+      "ops": 11,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 5,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "同价的两个绿点和更高的蓝色均衡点很清楚，但右侧原有三条说明被替换了。",
+          "en": "The two green points at one price and the higher blue equilibrium are clear, but all three original notes were replaced.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "同价下从 20 张到 30 张披萨的例子清晰，但替换了右侧原有三段说明。",
+          "en": "The change from 20 to 30 pizzas at one price is clear, but it replaces all three original notes on the right.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "flash-r1-i2-demand-simpler",
+      "model": "flash",
+      "topic": "r1-i2-demand-simpler",
+      "kind": "interrupt",
+      "suite": "v1",
+      "source": "wb2-gemini-3.8-flash-low-r1-i2-demand-simpler-1",
+      "question": "I don't get the demand shift. Can you show it a simpler way?",
+      "steps": 5,
+      "ops": 16,
+      "schema": [],
+      "lint": [
+        {
+          "code": "OUT_OF_BOARD",
+          "step": 10,
+          "ids": [
+            "sum_body"
+          ]
+        },
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 10,
+          "ids": [
+            "sum_body",
+            "box_summary"
+          ]
+        }
+      ],
+      "notes": [],
+      "restoredSteps": 5,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "十人竞买三张票的例子直观，但原图被清空，绿框下沿压住了文字。",
+          "en": "Ten fans bidding for three tickets is intuitive, but the chart was erased and the green border crosses the text.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "三张票的竞价例子易懂，但清空了原图，绿框下沿还穿过了文字。",
+          "en": "The three-ticket auction is easy to follow, but it erases the original graph and the green border cuts through the text.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "astra-r1-i3-arrow-meaning",
+      "model": "astra",
+      "topic": "r1-i3-arrow-meaning",
+      "kind": "interrupt",
+      "suite": "v1",
+      "source": null,
+      "question": "What does this arrow mean? (the green arrow above the demand curve, id: shift)",
+      "steps": 5,
+      "ops": 21,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 5,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "框出的横向绿箭头和纵向蓝箭头区分了需求右移和价格上涨，但原均衡说明被替换。",
+          "en": "The boxed green arrow and vertical blue arrow distinguish the demand shift from the price rise, but the original equilibrium note was replaced.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 0,
+          "borderline": false,
+          "zh": "绿框突出需求右移，蓝箭头表示价格上涨，但右下角旧均衡说明被替换了。",
+          "en": "The green box highlights the demand shift and the blue arrow shows the price rise, but the original lower-right equilibrium note is replaced.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "sol-r1-i3-arrow-meaning",
+      "model": "sol",
+      "topic": "r1-i3-arrow-meaning",
+      "kind": "interrupt",
+      "suite": "v1",
+      "source": "wb2-gpt-6.2-sol-low-r1-i3-arrow-meaning-1",
+      "question": "What does this arrow mean? (the green arrow above the demand curve, id: shift)",
+      "steps": 5,
+      "ops": 6,
+      "schema": [],
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 5,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 1,
+          "borderline": false,
+          "zh": "两个红点在同一水平线上，直观解释了绿箭头表示同价下需求量增加。",
+          "en": "Two red points on one horizontal line show that the green arrow means more demand at the same price.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 1,
+          "borderline": false,
+          "zh": "同一水平线上的两个红点清楚展示了价格不变时的需求量增加。",
+          "en": "Two red dots on one horizontal line show the increase in quantity demanded at a fixed price.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "flash-r1-i3-arrow-meaning",
+      "model": "flash",
+      "topic": "r1-i3-arrow-meaning",
+      "kind": "interrupt",
+      "suite": "v1",
+      "source": "wb2-gemini-3.8-flash-low-r1-i3-arrow-meaning-1",
+      "question": "What does this arrow mean? (the green arrow above the demand curve, id: shift)",
+      "steps": 3,
+      "ops": 12,
+      "schema": [],
+      "lint": [
+        {
+          "code": "TEXT_CROSSES_STROKE",
+          "step": 8,
+          "ids": [
+            "p2",
+            "price_up"
+          ]
+        }
+      ],
+      "notes": [],
+      "restoredSteps": 5,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 0,
+          "match": 0,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 1,
+          "borderline": false,
+          "zh": "讲解把数量变化也说成从 P₁ 到 P₂，图上数量用的是 Q₁ 和 Q₂，红箭头还压住了 P₂。",
+          "en": "The narration uses P₁ and P₂ for quantity despite the graph’s Q₁ and Q₂ labels, and a red arrow overlaps P₂.",
+          "pass": false
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 1,
+          "borderline": false,
+          "zh": "两个均衡点位置正确，但红色上箭头压住了 P2。",
+          "en": "Both crossings are marked correctly, but the red upward arrow overlaps P2.",
+          "pass": true
+        }
+      ],
+      "votes": 1
+    },
+    {
+      "id": "astra-w-l1",
+      "model": "astra",
+      "topic": "w-l1",
+      "kind": "lesson",
+      "suite": "v11",
+      "source": null,
+      "question": "What happens to the price when demand rises?",
+      "steps": 6,
+      "ops": 7,
+      "schema": [],
+      "widget": {
+        "topic_ok": true,
+        "state_ok": true,
+        "expect_required": 3,
+        "expect_given": 3,
+        "expect_ok": 3,
+        "expect_wrong": [],
+        "expect_missing": 0,
+        "widget_ops": 6,
+        "ask_ops": 0
+      },
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "两个均衡点位置准确，但蓝色供给线穿过旧均衡标签 E₁。",
+          "en": "Both equilibria are correctly marked, though the blue supply line crosses the old E₁ label.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "新旧均衡点与各增加一单位的讲解一致，但供给线穿过 E1 标签。",
+          "en": "Both equilibria support the one-unit increases, but the supply line crosses the E1 label.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "astra-w-l2",
+      "model": "astra",
+      "topic": "w-l2",
+      "kind": "lesson",
+      "suite": "v11",
+      "source": null,
+      "question": "Why do we have seasons?",
+      "steps": 7,
+      "ops": 8,
+      "schema": [],
+      "widget": {
+        "topic_ok": true,
+        "state_ok": true,
+        "expect_required": 5,
+        "expect_given": 5,
+        "expect_ok": 5,
+        "expect_wrong": [],
+        "expect_missing": 0,
+        "widget_ops": 7,
+        "ask_ops": 0
+      },
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 0,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "讲解把秋分作为北半球秋季的开始，图下注释却把它当作季节中点。",
+          "en": "The narration starts northern autumn at the September equinox, while the footer places it at midseason.",
+          "pass": false
+        },
+        {
+          "content": 1,
+          "match": 0,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "讲解说秋分是北半球秋季的开始，图下注释却说秋分在秋季中点，轨道图的 N 也压到了太阳边缘。",
+          "en": "The narration starts northern autumn at the equinox while the footer centers it there, and N touches the Sun’s rim.",
+          "pass": false
+        }
+      ],
+      "votes": 0
+    },
+    {
+      "id": "astra-w-l3",
+      "model": "astra",
+      "topic": "w-l3",
+      "kind": "lesson",
+      "suite": "v11",
+      "source": null,
+      "question": "Teach me how supply and demand set the price, then quiz me once on what happens to the equilibrium when supply falls.",
+      "steps": 7,
+      "ops": 8,
+      "schema": [],
+      "widget": {
+        "topic_ok": true,
+        "state_ok": true,
+        "expect_required": 3,
+        "expect_given": 3,
+        "expect_ok": 3,
+        "expect_wrong": [],
+        "expect_missing": 0,
+        "widget_ops": 7,
+        "ask_ops": 1
+      },
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "测验后正确标出了供给减少时左上方的新均衡点，但 E₁ 标签和虚线相交。",
+          "en": "The quiz resolves to the correct upper-left equilibrium after supply falls, though a dashed line crosses E₁.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "一次测验后正确说明供给减少使价格升至 6、数量降至 4，但虚线穿过 E1 标签。",
+          "en": "The single quiz correctly yields price 6 and quantity 4 after supply falls, but the dashed line crosses E1.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "astra-w-l4",
+      "model": "astra",
+      "topic": "w-l4",
+      "kind": "lesson",
+      "suite": "v11",
+      "source": null,
+      "question": "Why does the Pythagorean theorem work?",
+      "steps": 6,
+      "ops": 29,
+      "schema": [],
+      "widget": {
+        "topic_ok": true,
+        "state_ok": true,
+        "expect_required": 0,
+        "expect_given": 0,
+        "expect_ok": 0,
+        "expect_wrong": [],
+        "expect_missing": 0,
+        "widget_ops": 0,
+        "ask_ops": 0
+      },
+      "lint": [],
+      "notes": [],
+      "restoredSteps": 0,
+      "events": 0,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "四边的 a、b 分段与四个全等三角形相符，扣除蓝色面积后得到 c²。",
+          "en": "The a and b segments match four congruent triangles, leaving c² when the blue area is removed.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": null,
+          "placement": null,
+          "borderline": false,
+          "zh": "四个直角三角形的边长标注和中间正方形的直角都与面积推导一致。",
+          "en": "The leg labels of all four triangles and the central square’s right angle agree with the area derivation.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "astra-w-i1",
+      "model": "astra",
+      "topic": "w-i1",
+      "kind": "interrupt",
+      "suite": "v11",
+      "source": null,
+      "question": "Why did the price go down when I moved the blue line to the right?",
+      "steps": 5,
+      "ops": 3,
+      "schema": [],
+      "widget": {
+        "topic_ok": true,
+        "state_ok": true,
+        "expect_required": 3,
+        "expect_given": 3,
+        "expect_ok": 3,
+        "expect_wrong": [],
+        "expect_missing": 0,
+        "widget_ops": 3,
+        "ask_ops": 0
+      },
+      "lint": [],
+      "notes": [
+        "EMPTY_STEP",
+        "EMPTY_STEP"
+      ],
+      "restoredSteps": 4,
+      "events": 1,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 1,
+          "borderline": false,
+          "zh": "用原价下多出的两件商品解释降价，保留了学生的供给调整，但虚线穿过 E₁ 标签。",
+          "en": "The two-unit surplus explains the price cut and the student’s supply shift is preserved, though a dashed line crosses E₁.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 1,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 1,
+          "borderline": false,
+          "zh": "原价下两单位的过剩解释了降价，但旧供给线穿过 E1 标签。",
+          "en": "The two-unit surplus at the old price explains the price drop, though the old supply line crosses the E1 label.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    },
+    {
+      "id": "astra-w-i2",
+      "model": "astra",
+      "topic": "w-i2",
+      "kind": "interrupt",
+      "suite": "v11",
+      "source": null,
+      "question": "Isn't the Earth closer to the Sun right now? That must be why it's hotter.",
+      "steps": 5,
+      "ops": 3,
+      "schema": [],
+      "widget": {
+        "topic_ok": true,
+        "state_ok": true,
+        "expect_required": 3,
+        "expect_given": 3,
+        "expect_ok": 3,
+        "expect_wrong": [],
+        "expect_missing": 0,
+        "widget_ops": 3,
+        "ask_ops": 0
+      },
+      "lint": [],
+      "notes": [
+        "EMPTY_STEP",
+        "EMPTY_STEP"
+      ],
+      "restoredSteps": 2,
+      "events": 1,
+      "reviews": [
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 1,
+          "borderline": false,
+          "zh": "讲解结合学生选定的夏至位置，用北纬 40° 近 15 小时的日照解释升温。",
+          "en": "The explanation uses the selected June solstice and nearly 15 hours of daylight at 40°N to explain the warming.",
+          "pass": true
+        },
+        {
+          "content": 1,
+          "match": 1,
+          "layout": 2,
+          "pedagogy": 1,
+          "answers": 1,
+          "placement": 1,
+          "borderline": false,
+          "zh": "两幅图的北极都朝向太阳，北纬 40° 的长日照解释了六月升温。",
+          "en": "Both views tilt the North Pole toward the Sun, and the long daylight at 40°N explains June heating.",
+          "pass": true
+        }
+      ],
+      "votes": 2
+    }
+  ]
+}

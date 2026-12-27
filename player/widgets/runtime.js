@@ -198,7 +198,10 @@ async function onDragEnd(ev){
     if(WD?.pointer===ev.pointerId){contacts.delete(ev.pointerId);cancelDrag();}
   });
   window.addEventListener('blur',()=>{contacts.clear();cancelDrag();});
-  setInterval(()=>document.body.classList.toggle('canDrag',canInteract()),150);
+  // The player declares its playback state after both widget scripts load.
+  document.addEventListener('DOMContentLoaded',()=>{
+    setInterval(()=>document.body.classList.toggle('canDrag',canInteract()),150);
+  },{once:true});
 }
 function renderEvents(){
   const p=document.getElementById('evlog');if(!p)return;

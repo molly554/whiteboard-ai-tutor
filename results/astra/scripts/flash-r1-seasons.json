@@ -1,0 +1,273 @@
+{
+  "title": "Why Do We Have Seasons?",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Common Myth",
+      "say": "Many people think seasons happen because Earth gets closer or farther from the Sun. That is actually false!",
+      "ops": [
+        {
+          "op": "write",
+          "id": "main_title",
+          "x": 800,
+          "y": 60,
+          "text": "Why Do We Have Seasons?",
+          "size": 56,
+          "color": "ink",
+          "anchor": "middle"
+        },
+        {
+          "op": "rect",
+          "id": "myth_box",
+          "x": 100,
+          "y": 160,
+          "w": 650,
+          "h": 220,
+          "color": "red",
+          "width": 4
+        },
+        {
+          "op": "write",
+          "id": "myth_tag",
+          "x": 130,
+          "y": 185,
+          "text": "Common Myth: Distance to Sun",
+          "size": 34,
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "myth_desc",
+          "x": 130,
+          "y": 240,
+          "text": "• Orbit is nearly circular (only ~3% difference)\n• Earth is closest in January (Northern Winter!)",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "op": "path",
+          "id": "cross_line1",
+          "d": "M 100 160 L 750 380",
+          "color": "red",
+          "width": 5
+        },
+        {
+          "op": "path",
+          "id": "cross_line2",
+          "d": "M 100 380 L 750 160",
+          "color": "red",
+          "width": 5
+        }
+      ]
+    },
+    {
+      "title": "The Real Cause",
+      "say": "The real cause is Earth's axial tilt of 23.5 degrees, which stays fixed in space as Earth orbits.",
+      "ops": [
+        {
+          "op": "rect",
+          "id": "fact_box",
+          "x": 850,
+          "y": 160,
+          "w": 650,
+          "h": 220,
+          "color": "green",
+          "width": 4
+        },
+        {
+          "op": "write",
+          "id": "fact_title",
+          "x": 880,
+          "y": 185,
+          "text": "The Real Cause: Axial Tilt (23.5°)",
+          "size": 34,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "fact_desc",
+          "x": 880,
+          "y": 240,
+          "text": "Earth points toward the North Star all year.\nTilt changes the ANGLE and DURATION\nof sunlight striking each hemisphere.",
+          "size": 30,
+          "color": "ink"
+        }
+      ]
+    },
+    {
+      "title": "Sun and Orbit",
+      "say": "Let's draw the Sun in the center and Earth's orbit, looking from the side.",
+      "ops": [
+        {
+          "op": "ellipse",
+          "id": "orbit_path",
+          "cx": 800,
+          "cy": 640,
+          "rx": 580,
+          "ry": 170,
+          "color": "gray",
+          "width": 3,
+          "dash": true
+        },
+        {
+          "op": "ellipse",
+          "id": "sun_body",
+          "cx": 800,
+          "cy": 640,
+          "rx": 65,
+          "ry": 65,
+          "color": "red",
+          "fill": "red"
+        },
+        {
+          "op": "write",
+          "id": "sun_label",
+          "x": 800,
+          "y": 625,
+          "text": "SUN",
+          "size": 32,
+          "color": "ink",
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "title": "June Solstice",
+      "say": "In June, the Northern Hemisphere tilts toward the Sun, receiving direct rays, while the South tilts away.",
+      "ops": [
+        {
+          "op": "ellipse",
+          "id": "earth_june",
+          "cx": 320,
+          "cy": 640,
+          "rx": 55,
+          "ry": 55,
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "line",
+          "id": "axis_june",
+          "x1": 290,
+          "y1": 540,
+          "x2": 350,
+          "y2": 740,
+          "color": "ink",
+          "width": 4
+        },
+        {
+          "op": "write",
+          "id": "label_north_june",
+          "x": 280,
+          "y": 510,
+          "text": "North (23.5°)",
+          "size": 26,
+          "color": "ink",
+          "anchor": "middle"
+        },
+        {
+          "op": "line",
+          "id": "ray_june",
+          "x1": 710,
+          "y1": 640,
+          "x2": 395,
+          "y2": 640,
+          "color": "red",
+          "width": 4,
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "tag_june",
+          "x": 240,
+          "y": 755,
+          "text": "JUNE SOLSTICE\nNorth: Summer (Direct rays)\nSouth: Winter (Spread out)",
+          "size": 28,
+          "color": "ink"
+        }
+      ]
+    },
+    {
+      "title": "December Solstice",
+      "say": "Six months later in December, the axis still tilts the same way, so now the Southern Hemisphere faces the Sun.",
+      "ops": [
+        {
+          "op": "ellipse",
+          "id": "earth_dec",
+          "cx": 1280,
+          "cy": 640,
+          "rx": 55,
+          "ry": 55,
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "line",
+          "id": "axis_dec",
+          "x1": 1250,
+          "y1": 540,
+          "x2": 1310,
+          "y2": 740,
+          "color": "ink",
+          "width": 4
+        },
+        {
+          "op": "write",
+          "id": "label_north_dec",
+          "x": 1240,
+          "y": 510,
+          "text": "North",
+          "size": 26,
+          "color": "ink",
+          "anchor": "middle"
+        },
+        {
+          "op": "line",
+          "id": "ray_dec",
+          "x1": 890,
+          "y1": 640,
+          "x2": 1205,
+          "y2": 640,
+          "color": "red",
+          "width": 4,
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "tag_dec",
+          "x": 1180,
+          "y": 755,
+          "text": "DECEMBER SOLSTICE\nNorth: Winter (Slanted rays)\nSouth: Summer (Direct rays)",
+          "size": 28,
+          "color": "ink"
+        }
+      ]
+    },
+    {
+      "title": "Summary",
+      "say": "So seasons are caused by the 23.5° tilt, which changes the angle of sunlight and day length throughout the year.",
+      "ops": [
+        {
+          "op": "rect",
+          "id": "summary_bar",
+          "x": 350,
+          "y": 420,
+          "w": 900,
+          "h": 70,
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "write",
+          "id": "summary_text",
+          "x": 800,
+          "y": 440,
+          "text": "Key: Tilt alters Sun's ray angle + daylight hours, NOT distance!",
+          "size": 30,
+          "color": "blue",
+          "anchor": "middle"
+        }
+      ]
+    }
+  ]
+}

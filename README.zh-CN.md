@@ -11,6 +11,8 @@
 
 **[动手连线 · 规则演示](https://molly554.github.io/whiteboard-ai-tutor/player/lab/?s=water&lang=zh)** · **[▶ 观看演示](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html)** · **[同题对比两个模型](https://molly554.github.io/whiteboard-ai-tutor/compare.zh.html)** · [查看模型评测](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html#benchmark) · [自己运行](#快速开始)
 
+**[GPT-6.3 Astra · 查看评测结果](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh)** · 8 道原题，3 个模型。看图、切题和回放均使用静态文件，无需密钥，不调用模型。
+
 ![license](https://img.shields.io/badge/license-MIT-2a78d6)
 ![models](https://img.shields.io/badge/models-6-2a78d6)
 ![api calls](https://img.shields.io/badge/API%20calls-288-2a78d6)
@@ -22,6 +24,22 @@
 <sub>Gemini 4 Argon 证明勾股定理。模型只输出了 JSON，手写动画是播放器画出来的。3 倍速播放。</sub>
 
 </div>
+
+## GPT-6.3 Astra 在八道原题上的表现
+
+[查看评测结果与回放](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh) · [6 个互动案例](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh&sc=w-l1) · [32 组笔迹](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh&sc=ink)
+
+两个独立的 GPT-6.3 Astra 会话分别评审每块白板。评审看到最终画面和逐步旁白，模型名已隐藏。
+
+| 模型 | 一致通过 | 评审有分歧 | 均未通过 |
+|---|---:|---:|---:|
+| GPT-6.3 Astra | 7/8 | 0 | 1 |
+| GPT-6.2 Sol | 8/8 | 0 | 0 |
+| Gemini 3.8 Flash | 4/8 | 1 | 3 |
+
+[看看画偏的交点](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh&sc=r1-supply-demand)。Astra 讲对了需求上升时的价格变化，但在宽 1280 像素的图中，新均衡点偏离实际交点约 80 像素。
+
+Astra 是本次用 Codex 高推理档生成的首稿。Sol 和 Flash 使用存档中每题低推理档的首次输出。样本小、生成条件不同，且评审模型也参与了测试，结果单列，[原排行榜](#排行榜)不变。[查看评测方法](results/astra/README.md)。
 
 ## 亲手试一笔
 

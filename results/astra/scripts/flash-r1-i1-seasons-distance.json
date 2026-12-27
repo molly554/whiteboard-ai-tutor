@@ -1,0 +1,134 @@
+{
+  "title": "Why Sun Angle Beats Distance",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Distance change is tiny",
+      "say": "Yes, Earth is actually farthest in July, but the distance change is only about 3 percent. What really changes the temperature is the angle of sunlight.",
+      "ops": [
+        {
+          "op": "erase",
+          "ids": [
+            "key"
+          ]
+        },
+        {
+          "op": "write",
+          "id": "dist_fact",
+          "x": 60,
+          "y": 125,
+          "text": "July is farthest, but distance varies by only ~3%!\nWhat matters is the angle of incoming sunlight.",
+          "size": 34,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "label_july",
+          "x": 280,
+          "y": 680,
+          "text": "July (Farther)\nTilted toward Sun",
+          "size": 28,
+          "anchor": "middle",
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "label_jan",
+          "x": 1320,
+          "y": 680,
+          "text": "January (Closer)\nTilted away from Sun",
+          "size": 28,
+          "anchor": "middle",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "Direct vs tilted sunlight",
+      "say": "When light hits the ground straight on, the energy is concentrated in a small patch. When it hits at a slant, the same energy is spread thin.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "exp_title",
+          "x": 750,
+          "y": 125,
+          "text": "Sunlight Angle Effect:",
+          "size": 34,
+          "underline": true
+        },
+        {
+          "op": "rect",
+          "id": "box_direct",
+          "x": 750,
+          "y": 175,
+          "w": 360,
+          "h": 150,
+          "color": "gray"
+        },
+        {
+          "op": "write",
+          "id": "txt_direct",
+          "x": 760,
+          "y": 185,
+          "text": "Summer: Direct rays\n• Energy focused on small area\n• Ground heats up quickly",
+          "size": 26,
+          "color": "red"
+        },
+        {
+          "op": "rect",
+          "id": "box_slant",
+          "x": 1140,
+          "y": 175,
+          "w": 390,
+          "h": 150,
+          "color": "gray"
+        },
+        {
+          "op": "write",
+          "id": "txt_slant",
+          "x": 1150,
+          "y": 185,
+          "text": "Winter: Slanted rays\n• Energy spread over large area\n• Ground stays much colder",
+          "size": 26,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "Two heating factors",
+      "say": "So summer is hotter because tilted days bring direct, intense rays, plus much longer hours of daylight to heat the surface.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "ray_summer",
+          "x1": 740,
+          "y1": 595,
+          "x2": 330,
+          "y2": 595,
+          "color": "red",
+          "width": 4,
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "ray_lbl",
+          "x": 535,
+          "y": 560,
+          "text": "Direct rays",
+          "size": 28,
+          "anchor": "middle",
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "summary",
+          "x": 60,
+          "y": 220,
+          "text": "Summer recipe:\n1. Direct rays (more heat per m²)\n2. Longer daylight hours",
+          "size": 32,
+          "color": "ink"
+        }
+      ]
+    }
+  ]
+}

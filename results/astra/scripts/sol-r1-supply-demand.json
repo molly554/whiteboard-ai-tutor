@@ -1,0 +1,228 @@
+{
+  "title": "When Demand Rises",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "The short answer",
+      "say": "The equilibrium price rises when demand increases and the supply curve stays the same.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "heading",
+          "x": 60,
+          "y": 48,
+          "text": "What happens when demand rises?",
+          "size": 56
+        },
+        {
+          "op": "write",
+          "id": "answer",
+          "x": 60,
+          "y": 130,
+          "text": "Higher demand → higher price, if supply is unchanged.",
+          "size": 40
+        }
+      ]
+    },
+    {
+      "title": "Set up the market",
+      "say": "Put price on the vertical axis and quantity on the horizontal axis. The upward-sloping supply curve stays fixed throughout.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "priceaxis",
+          "x1": 190,
+          "y1": 740,
+          "x2": 190,
+          "y2": 240,
+          "arrow": true
+        },
+        {
+          "op": "line",
+          "id": "qtyaxis",
+          "x1": 190,
+          "y1": 740,
+          "x2": 1000,
+          "y2": 740,
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "pricelabel",
+          "x": 60,
+          "y": 245,
+          "text": "Price",
+          "size": 32
+        },
+        {
+          "op": "write",
+          "id": "qtylabel",
+          "x": 850,
+          "y": 765,
+          "text": "Quantity",
+          "size": 32
+        },
+        {
+          "op": "line",
+          "id": "supply",
+          "x1": 300,
+          "y1": 650,
+          "x2": 780,
+          "y2": 290,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "supplylabel",
+          "x": 795,
+          "y": 260,
+          "text": "Supply",
+          "size": 32,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "title": "Mark the starting price",
+      "say": "The original demand curve meets supply at the starting equilibrium. The dashed line shows its price, P₁.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "demandold",
+          "x1": 300,
+          "y1": 350,
+          "x2": 780,
+          "y2": 710,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "oldlabel",
+          "x": 260,
+          "y": 300,
+          "text": "D₁",
+          "size": 32,
+          "color": "blue"
+        },
+        {
+          "op": "line",
+          "id": "oldguide",
+          "x1": 190,
+          "y1": 500,
+          "x2": 500,
+          "y2": 500,
+          "color": "gray",
+          "dash": true,
+          "width": 3
+        },
+        {
+          "op": "ellipse",
+          "id": "oldpoint",
+          "cx": 500,
+          "cy": 500,
+          "rx": 7,
+          "ry": 7,
+          "fill": "blue",
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "oldprice",
+          "x": 125,
+          "y": 482,
+          "text": "P₁",
+          "size": 32,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "Shift demand right",
+      "say": "When demand rises, buyers want more at every price. At the old price, they now want more than sellers are offering.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "demandnew",
+          "x1": 540,
+          "y1": 350,
+          "x2": 1020,
+          "y2": 710,
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "newlabel",
+          "x": 510,
+          "y": 300,
+          "text": "D₂",
+          "size": 32,
+          "color": "red"
+        },
+        {
+          "op": "line",
+          "id": "shiftarrow",
+          "x1": 452,
+          "y1": 440,
+          "x2": 638,
+          "y2": 440,
+          "color": "red",
+          "arrow": true,
+          "width": 4
+        },
+        {
+          "op": "write",
+          "id": "shortage",
+          "x": 1050,
+          "y": 355,
+          "text": "At the old price:\nbuyers want more\nthan sellers offer.",
+          "size": 38
+        }
+      ]
+    },
+    {
+      "title": "Read the new price",
+      "say": "The new demand curve meets supply at a higher point. The new equilibrium price, P₂, is higher than P₁.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "newguide",
+          "x1": 190,
+          "y1": 410,
+          "x2": 620,
+          "y2": 410,
+          "color": "gray",
+          "dash": true,
+          "width": 3
+        },
+        {
+          "op": "ellipse",
+          "id": "newpoint",
+          "cx": 620,
+          "cy": 410,
+          "rx": 7,
+          "ry": 7,
+          "fill": "red",
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "newprice",
+          "x": 125,
+          "y": 392,
+          "text": "P₂",
+          "size": 32,
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "takeaway",
+          "x": 1050,
+          "y": 565,
+          "text": "P₂ > P₁\nThe price rises.",
+          "size": 42,
+          "color": "red"
+        }
+      ]
+    }
+  ]
+}

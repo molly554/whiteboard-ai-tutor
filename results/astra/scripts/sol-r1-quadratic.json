@@ -1,0 +1,110 @@
+{
+  "title": "Solving a quadratic",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Write the equation",
+      "say": "We want to find every value of x that makes this equation true.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "heading",
+          "x": 80,
+          "y": 55,
+          "text": "Solving a quadratic",
+          "size": 56
+        },
+        {
+          "op": "write",
+          "id": "equation",
+          "x": 80,
+          "y": 145,
+          "text": "x² − 5x + 6 = 0",
+          "size": 44
+        }
+      ]
+    },
+    {
+      "title": "Start with the formula",
+      "say": "The quadratic formula works here. Let's plug in the coefficients without simplifying yet.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "formula",
+          "x": 80,
+          "y": 235,
+          "text": "x = (5 ± √(25 − 24)) / 2",
+          "size": 42,
+          "color": "gray"
+        }
+      ]
+    },
+    {
+      "title": "Switch to factoring",
+      "say": "Before simplifying the formula, notice a shortcut: −2 and −3 multiply to 6 and add to −5.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "switch",
+          "x": 80,
+          "y": 330,
+          "text": "Shortcut: factor",
+          "size": 40,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "pair",
+          "x": 80,
+          "y": 395,
+          "text": "(−2)(−3) = 6      and      −2 + (−3) = −5",
+          "size": 40
+        }
+      ]
+    },
+    {
+      "title": "Rewrite as a product",
+      "say": "Those two numbers give us the factors x minus 2 and x minus 3.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "factored",
+          "x": 80,
+          "y": 495,
+          "text": "(x − 2)(x − 3) = 0",
+          "size": 44
+        }
+      ]
+    },
+    {
+      "title": "Set each factor to zero",
+      "say": "A product is zero only if at least one factor is zero. Set each factor equal to zero in turn.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "branches",
+          "x": 80,
+          "y": 595,
+          "text": "x − 2 = 0     or     x − 3 = 0",
+          "size": 42
+        }
+      ]
+    },
+    {
+      "title": "Read off the solutions",
+      "say": "Solving the two simple equations gives x equals 2 or x equals 3.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "answer",
+          "x": 80,
+          "y": 710,
+          "text": "x = 2  or  x = 3",
+          "size": 44,
+          "color": "green",
+          "underline": true
+        }
+      ]
+    }
+  ]
+}

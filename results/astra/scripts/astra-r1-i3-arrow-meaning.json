@@ -1,0 +1,253 @@
+{
+  "title": "Reading the green arrow",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Follow the green arrow",
+      "say": "That green arrow above the red lines means the entire demand curve shifts right, from D1 to D2. Buyers now want more at the same price.",
+      "ops": [
+        {
+          "op": "rect",
+          "id": "focus",
+          "x": 236,
+          "y": 199,
+          "w": 212,
+          "h": 86,
+          "width": 3,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "meaning",
+          "x": 520,
+          "y": 166,
+          "text": "D1 → D2",
+          "size": 42,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "shiftNote",
+          "x": 770,
+          "y": 166,
+          "text": "Same price, more wanted",
+          "size": 38
+        }
+      ]
+    },
+    {
+      "title": "Why horizontal?",
+      "say": "Price runs up the side, and quantity runs along the bottom. A horizontal arrow keeps the price level and points toward a larger quantity.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "priceMark",
+          "x1": 146,
+          "y1": 176,
+          "x2": 253,
+          "y2": 176,
+          "color": "blue",
+          "width": 3
+        },
+        {
+          "op": "line",
+          "id": "qtyMark",
+          "x1": 991,
+          "y1": 801,
+          "x2": 1139,
+          "y2": 801,
+          "color": "green",
+          "arrow": true,
+          "width": 4
+        }
+      ]
+    },
+    {
+      "title": "Try one price",
+      "say": "Choose this height and read across from the price axis. The first dot is on D1, and the second dot is on D2 at exactly the same height.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "level",
+          "x1": 200,
+          "y1": 385,
+          "x2": 420,
+          "y2": 385,
+          "width": 3,
+          "dash": true,
+          "color": "gray"
+        },
+        {
+          "op": "write",
+          "id": "choose",
+          "x": 116,
+          "y": 361,
+          "text": "P",
+          "size": 34,
+          "color": "blue"
+        },
+        {
+          "op": "ellipse",
+          "id": "leftDot",
+          "cx": 420,
+          "cy": 385,
+          "rx": 7,
+          "ry": 7,
+          "fill": "green",
+          "color": "green"
+        },
+        {
+          "op": "ellipse",
+          "id": "rightDot",
+          "cx": 580,
+          "cy": 385,
+          "rx": 7,
+          "ry": 7,
+          "fill": "green",
+          "color": "green"
+        },
+        {
+          "op": "line",
+          "id": "atPrice",
+          "x1": 435,
+          "y1": 385,
+          "x2": 564,
+          "y2": 385,
+          "arrow": true,
+          "color": "green",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "title": "Try a lower price",
+      "say": "Choose a lower price and the new red line is still farther right. The arrow above the graph stands for all these comparisons at once.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "lowGuide",
+          "x1": 200,
+          "y1": 555,
+          "x2": 740,
+          "y2": 555,
+          "width": 3,
+          "dash": true,
+          "color": "gray"
+        },
+        {
+          "op": "write",
+          "id": "lowerP",
+          "x": 57,
+          "y": 534,
+          "text": "Lower P",
+          "size": 30,
+          "color": "blue"
+        },
+        {
+          "op": "ellipse",
+          "id": "lowOld",
+          "cx": 740,
+          "cy": 555,
+          "rx": 7,
+          "ry": 7,
+          "fill": "green",
+          "color": "green"
+        },
+        {
+          "op": "ellipse",
+          "id": "lowNew",
+          "cx": 900,
+          "cy": 555,
+          "rx": 7,
+          "ry": 7,
+          "fill": "green",
+          "color": "green"
+        },
+        {
+          "op": "line",
+          "id": "atLower",
+          "x1": 755,
+          "y1": 555,
+          "x2": 884,
+          "y2": 555,
+          "arrow": true,
+          "color": "green",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "title": "Separate the price change",
+      "say": "The green arrow tells us what changed for buyers. To see the resulting price rise, look where D2 crosses the blue supply curve, a little higher than the old crossing.",
+      "ops": [
+        {
+          "op": "erase",
+          "ids": [
+            "level",
+            "choose",
+            "leftDot",
+            "rightDot",
+            "atPrice",
+            "lowGuide",
+            "lowerP",
+            "lowOld",
+            "lowNew",
+            "atLower",
+            "note3"
+          ]
+        },
+        {
+          "op": "ellipse",
+          "id": "crossing",
+          "cx": 660,
+          "cy": 427.5,
+          "rx": 9,
+          "ry": 9,
+          "fill": "blue",
+          "color": "blue"
+        },
+        {
+          "op": "line",
+          "id": "highPrice",
+          "x1": 200,
+          "y1": 427.5,
+          "x2": 649,
+          "y2": 427.5,
+          "color": "blue",
+          "dash": true,
+          "width": 3
+        },
+        {
+          "op": "write",
+          "id": "nextPrice",
+          "x": 130,
+          "y": 392,
+          "text": "P2",
+          "anchor": "middle",
+          "color": "blue",
+          "size": 32
+        },
+        {
+          "op": "line",
+          "id": "priceRise",
+          "x1": 172,
+          "y1": 470,
+          "x2": 172,
+          "y2": 428,
+          "color": "blue",
+          "width": 4,
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "priceResult",
+          "x": 1200,
+          "y": 612,
+          "text": "New crossing\nHigher price\nP2 > P1",
+          "size": 34,
+          "color": "blue"
+        }
+      ]
+    }
+  ]
+}

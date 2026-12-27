@@ -1,0 +1,267 @@
+{
+  "title": "Why July can be hotter farther away",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Yes, Earth is farther away",
+      "say": "Yes, Earth is farthest from the Sun in early July, during northern summer. That extra distance slightly weakens sunlight for the whole planet.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "julyFact",
+          "x": 888,
+          "y": 56,
+          "text": "Early July",
+          "size": 40,
+          "color": "red",
+          "underline": true
+        },
+        {
+          "op": "write",
+          "id": "distanceEffect",
+          "x": 888,
+          "y": 130,
+          "text": "Greatest distance from the Sun\nSlightly weaker light worldwide",
+          "size": 36
+        }
+      ]
+    },
+    {
+      "title": "Compare the two halves of Earth",
+      "say": "Look at the Earth on the left, where the north end of the axis leans toward the Sun. At that same distance the north gets summer while the south gets winter.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "northSummer",
+          "x": 64,
+          "y": 405,
+          "text": "N summer",
+          "size": 34,
+          "color": "red"
+        },
+        {
+          "op": "line",
+          "id": "pointNorth",
+          "x1": 184,
+          "y1": 460,
+          "x2": 285,
+          "y2": 535,
+          "color": "red",
+          "arrow": true,
+          "width": 4
+        },
+        {
+          "op": "write",
+          "id": "southWinter",
+          "x": 64,
+          "y": 746,
+          "text": "S winter",
+          "size": 34,
+          "color": "blue"
+        },
+        {
+          "op": "line",
+          "id": "pointSouth",
+          "x1": 170,
+          "y1": 736,
+          "x2": 245,
+          "y2": 671,
+          "color": "blue",
+          "arrow": true,
+          "width": 4
+        },
+        {
+          "op": "line",
+          "id": "sunlight",
+          "x1": 732,
+          "y1": 581,
+          "x2": 334,
+          "y2": 581,
+          "color": "red",
+          "arrow": true,
+          "width": 4
+        }
+      ]
+    },
+    {
+      "title": "More energy per patch",
+      "say": "A higher midday Sun sends light onto the ground more directly. A beam carrying the same energy covers a smaller patch, so each square metre receives more energy.",
+      "ops": [
+        {
+          "op": "erase",
+          "ids": [
+            "key"
+          ]
+        },
+        {
+          "op": "write",
+          "id": "beamTitle",
+          "x": 60,
+          "y": 134,
+          "text": "Same beam, different angles",
+          "size": 36,
+          "color": "blue"
+        },
+        {
+          "op": "line",
+          "id": "ground",
+          "x1": 64,
+          "y1": 321,
+          "x2": 632,
+          "y2": 321,
+          "color": "gray",
+          "width": 3
+        },
+        {
+          "op": "line",
+          "id": "highL",
+          "x1": 107,
+          "y1": 214,
+          "x2": 107,
+          "y2": 311,
+          "color": "red",
+          "arrow": true,
+          "width": 4
+        },
+        {
+          "op": "line",
+          "id": "highR",
+          "x1": 179,
+          "y1": 214,
+          "x2": 179,
+          "y2": 311,
+          "color": "red",
+          "arrow": true,
+          "width": 4
+        },
+        {
+          "op": "line",
+          "id": "patch",
+          "x1": 107,
+          "y1": 321,
+          "x2": 179,
+          "y2": 321,
+          "color": "red",
+          "width": 9
+        },
+        {
+          "op": "line",
+          "id": "lowL",
+          "x1": 250,
+          "y1": 214,
+          "x2": 418,
+          "y2": 311,
+          "color": "blue",
+          "arrow": true,
+          "width": 4
+        },
+        {
+          "op": "line",
+          "id": "lowR",
+          "x1": 394,
+          "y1": 214,
+          "x2": 562,
+          "y2": 311,
+          "color": "blue",
+          "arrow": true,
+          "width": 4
+        },
+        {
+          "op": "line",
+          "id": "wide",
+          "x1": 435,
+          "y1": 321,
+          "x2": 579,
+          "y2": 321,
+          "color": "blue",
+          "width": 9
+        },
+        {
+          "op": "write",
+          "id": "direct",
+          "x": 145,
+          "y": 340,
+          "text": "Focused",
+          "size": 28,
+          "anchor": "middle",
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "spread",
+          "x": 505,
+          "y": 340,
+          "text": "Spread out",
+          "size": 28,
+          "anchor": "middle",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "More hours of light",
+      "say": "The tilt also keeps the Sun above the horizon longer in northern summer. That gives the ground more hours each day to absorb energy.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "duration",
+          "x": 511,
+          "y": 614,
+          "text": "Longer days",
+          "size": 32,
+          "anchor": "middle",
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "shorter",
+          "x": 1088,
+          "y": 614,
+          "text": "Shorter days",
+          "size": 32,
+          "anchor": "middle",
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "winterNorth",
+          "x": 1266,
+          "y": 410,
+          "text": "N winter",
+          "size": 32,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "Which effect wins?",
+      "say": "Across much of the Northern Hemisphere, more direct light and longer days outweigh the small loss from being farther away. The ground receives more energy over the day, so it warms up.",
+      "ops": [
+        {
+          "op": "erase",
+          "ids": [
+            "distanceEffect"
+          ]
+        },
+        {
+          "op": "write",
+          "id": "comparison",
+          "x": 888,
+          "y": 132,
+          "text": "Higher Sun + longer days",
+          "size": 38,
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "outcome",
+          "x": 888,
+          "y": 201,
+          "text": "More daily heating in the north,\neven at the greatest distance",
+          "size": 36,
+          "color": "green"
+        }
+      ]
+    }
+  ]
+}

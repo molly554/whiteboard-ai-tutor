@@ -1,0 +1,105 @@
+{
+  "title": "Why summer is hotter even farther from the Sun",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Yes, Earth is farther away",
+      "say": "Earth is farthest from the Sun in early July, during northern summer. The orbit sketch isn't a distance scale.",
+      "ops": [
+        {
+          "op": "erase",
+          "ids": [
+            "key",
+            "orbitlabel"
+          ]
+        },
+        {
+          "op": "write",
+          "id": "july",
+          "x": 60,
+          "y": 130,
+          "text": "Early July: Earth is farthest from the Sun.",
+          "size": 36,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "schematic",
+          "x": 1000,
+          "y": 345,
+          "text": "Orbit sketch (not to scale)",
+          "size": 30,
+          "color": "gray"
+        }
+      ]
+    },
+    {
+      "title": "Look at the tilt",
+      "say": "Look at Earth on the left. The north end of its axis leans toward the Sun, as it does in northern summer.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "summer",
+          "x": 60,
+          "y": 470,
+          "text": "Northern summer",
+          "size": 30,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "north",
+          "x": 316,
+          "y": 510,
+          "text": "N",
+          "size": 30,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "More energy per square metre",
+      "say": "In northern summer the Sun climbs higher in the sky. Its rays hit the ground more directly, so the same beam delivers its energy to a smaller patch of ground.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "direct",
+          "x": 60,
+          "y": 195,
+          "text": "Higher Sun → more energy per square metre",
+          "size": 36
+        }
+      ]
+    },
+    {
+      "title": "More hours of sunlight",
+      "say": "The tilt also keeps the Sun above the horizon longer each day. That gives the ground more hours to absorb sunlight.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "daylight",
+          "x": 60,
+          "y": 255,
+          "text": "Longer days → more hours to absorb sunlight",
+          "size": 36
+        }
+      ]
+    },
+    {
+      "title": "The net effect",
+      "say": "Being farther away makes sunlight slightly weaker. But in the northern summer, more direct sunlight and longer days more than make up for that loss.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "net",
+          "x": 60,
+          "y": 320,
+          "text": "Tilt wins: more solar energy per day.",
+          "size": 36,
+          "color": "green",
+          "underline": true
+        }
+      ]
+    }
+  ]
+}

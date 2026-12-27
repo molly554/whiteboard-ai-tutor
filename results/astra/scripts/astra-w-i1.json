@@ -1,0 +1,71 @@
+{
+  "title": "Why your blue line lowered the price",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Which curve moved?",
+      "say": "You moved the blue, upward-sloping supply curve two units to the right. Sellers now offer more at every price, while buyers' demand is unchanged.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "sd",
+          "kind": "supply-demand",
+          "params": {
+            "interactive": "none"
+          },
+          "expect": {
+            "price": "down",
+            "quantity": "up"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Look across at price 5",
+      "say": "Trace a horizontal line with your eye at the old price of 5. Buyers want 5 units, but sellers offer 7, leaving 2 units unsold.",
+      "ops": []
+    },
+    {
+      "title": "Why sellers cut the price",
+      "say": "Sellers compete for buyers by cutting the price, so buyers take more and sellers offer less. At the new crossing, the price is 4 and both sides agree on 6 units.",
+      "ops": []
+    },
+    {
+      "title": "What if buyers also want more?",
+      "say": "Let's keep your blue curve exactly where you put it and move demand two units right as well. The extra buyers bid the price back up from 4 to 5, and quantity rises to 7.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "sd",
+          "kind": "supply-demand",
+          "params": {
+            "demandShift": 2
+          },
+          "expect": {
+            "price": "same",
+            "quantity": "up"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Try the downward-sloping curve",
+      "say": "I've taken away just the extra demand, leaving your supply increase in place. Drag the downward-sloping demand curve right and watch the price climb from 4.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "sd",
+          "kind": "supply-demand",
+          "params": {
+            "demandShift": 0,
+            "interactive": "curves"
+          },
+          "expect": {
+            "price": "down",
+            "quantity": "up"
+          }
+        }
+      ]
+    }
+  ]
+}

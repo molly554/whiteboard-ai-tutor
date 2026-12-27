@@ -1,0 +1,177 @@
+{
+  "title": "A simpler look at demand",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Clear the graph",
+      "say": "Let's wipe the chart and look at a real-life example: concert tickets.",
+      "ops": [
+        {
+          "op": "erase",
+          "all": true
+        },
+        {
+          "op": "write",
+          "id": "simple_title",
+          "x": 60,
+          "y": 40,
+          "text": "Think of it like an auction",
+          "size": 54
+        }
+      ]
+    },
+    {
+      "title": "Fixed supply",
+      "say": "Imagine there are only 3 concert tickets available.",
+      "ops": [
+        {
+          "op": "rect",
+          "id": "t1",
+          "x": 160,
+          "y": 240,
+          "w": 180,
+          "h": 100,
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "write",
+          "id": "t1_txt",
+          "x": 250,
+          "y": 272,
+          "text": "Ticket 1",
+          "size": 32,
+          "anchor": "middle"
+        },
+        {
+          "op": "rect",
+          "id": "t2",
+          "x": 380,
+          "y": 240,
+          "w": 180,
+          "h": 100,
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "write",
+          "id": "t2_txt",
+          "x": 470,
+          "y": 272,
+          "text": "Ticket 2",
+          "size": 32,
+          "anchor": "middle"
+        },
+        {
+          "op": "rect",
+          "id": "t3",
+          "x": 600,
+          "y": 240,
+          "w": 180,
+          "h": 100,
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "write",
+          "id": "t3_txt",
+          "x": 690,
+          "y": 272,
+          "text": "Ticket 3",
+          "size": 32,
+          "anchor": "middle"
+        },
+        {
+          "op": "write",
+          "id": "supply_label",
+          "x": 160,
+          "y": 180,
+          "text": "Only 3 tickets exist (Supply)",
+          "size": 36,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "Normal demand",
+      "say": "At first, only 3 fans show up. Everyone gets one, so the price stays low at $20.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "case1_title",
+          "x": 160,
+          "y": 420,
+          "text": "Normal Demand: 3 buyers for 3 tickets",
+          "size": 36
+        },
+        {
+          "op": "write",
+          "id": "case1_detail",
+          "x": 160,
+          "y": 480,
+          "text": "No one needs to compete.\nTicket price stays low → $20 each.",
+          "size": 32,
+          "color": "gray"
+        }
+      ]
+    },
+    {
+      "title": "Demand rises",
+      "say": "Now the band goes viral! Ten fans want those same 3 tickets.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "case2_title",
+          "x": 160,
+          "y": 600,
+          "text": "Demand Rises: 10 buyers want those 3 tickets!",
+          "size": 36,
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "case2_detail",
+          "x": 160,
+          "y": 660,
+          "text": "Buyers start outbidding each other:\n'I'll pay $50!'  'I'll pay $100!'",
+          "size": 32,
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "title": "The takeaway",
+      "say": "More buyers chasing the same goods naturally bids the price up.",
+      "ops": [
+        {
+          "op": "rect",
+          "id": "box_summary",
+          "x": 940,
+          "y": 300,
+          "w": 580,
+          "h": 320,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "write",
+          "id": "sum_title",
+          "x": 1230,
+          "y": 350,
+          "text": "The Core Idea",
+          "size": 40,
+          "color": "green",
+          "anchor": "middle"
+        },
+        {
+          "op": "write",
+          "id": "sum_body",
+          "x": 980,
+          "y": 430,
+          "text": "Demand rises =\nMore buyers competing\n\nTo win the limited items,\nbuyers offer more money.\n\n→ Price rises!",
+          "size": 32
+        }
+      ]
+    }
+  ]
+}

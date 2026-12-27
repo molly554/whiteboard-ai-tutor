@@ -1,0 +1,1414 @@
+[
+  {
+    "trial": "circuit-1/1",
+    "code": "I21",
+    "selection": {
+      "lesson": "circuit",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              350,
+              280
+            ],
+            [
+              715,
+              244
+            ],
+            [
+              1250,
+              280
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "correct",
+      [
+        "ammeter",
+        "series"
+      ]
+    ],
+    "reference": [
+      "correct",
+      [
+        "ammeter",
+        "series"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "circuit-2/1",
+    "code": "I05",
+    "selection": {
+      "lesson": "circuit",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              1390,
+              520
+            ],
+            [
+              755,
+              569
+            ],
+            [
+              218,
+              536
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "correct",
+      [
+        "voltmeter",
+        "parallel"
+      ]
+    ],
+    "reference": [
+      "correct",
+      [
+        "voltmeter",
+        "parallel"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "circuit-3/1",
+    "code": "I07",
+    "selection": {
+      "lesson": "circuit",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              260,
+              215
+            ],
+            [
+              860,
+              485
+            ],
+            [
+              1200,
+              491
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "corrected",
+      [
+        "ammeter",
+        "parallel"
+      ]
+    ],
+    "reference": [
+      "corrected",
+      [
+        "ammeter",
+        "parallel"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "circuit-4/1",
+    "code": "I14",
+    "selection": {
+      "lesson": "circuit",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              1380,
+              235
+            ],
+            [
+              792,
+              415
+            ],
+            [
+              320,
+              555
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "corrected",
+      [
+        "voltmeter",
+        "series"
+      ]
+    ],
+    "reference": [
+      "corrected",
+      [
+        "voltmeter",
+        "series"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "circuit-5/1",
+    "code": "I10",
+    "selection": {
+      "lesson": "circuit",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              310,
+              255
+            ],
+            [
+              670,
+              390
+            ],
+            [
+              1210,
+              405
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      [
+        "ammeter"
+      ]
+    ],
+    "reference": [
+      "clarify",
+      [
+        "ammeter"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "circuit-6/1",
+    "code": "I31",
+    "selection": {
+      "lesson": "circuit",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              372,
+              405
+            ],
+            [
+              1218,
+              575
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      [
+        "parallel"
+      ]
+    ],
+    "reference": [
+      "clarify",
+      [
+        "parallel"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "circuit-7/1",
+    "code": "I26",
+    "selection": {
+      "lesson": "circuit",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              325,
+              245
+            ],
+            [
+              310,
+              290
+            ],
+            [
+              335,
+              330
+            ],
+            [
+              386,
+              308
+            ],
+            [
+              352,
+              237
+            ],
+            [
+              325,
+              245
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      [
+        "ammeter"
+      ]
+    ],
+    "reference": [
+      "ignore",
+      []
+    ],
+    "match": false
+  },
+  {
+    "trial": "circuit-8/1",
+    "code": "I02",
+    "selection": {
+      "lesson": "circuit",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              310,
+              255
+            ],
+            [
+              670,
+              390
+            ],
+            [
+              1210,
+              405
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      [
+        "ammeter"
+      ]
+    ],
+    "reference": [
+      "clarify",
+      [
+        "ammeter"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "circuit-8/2",
+    "code": "I12",
+    "selection": {
+      "lesson": "circuit",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              310,
+              255
+            ],
+            [
+              670,
+              390
+            ],
+            [
+              1210,
+              405
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": "series"
+    },
+    "prediction": [
+      "correct",
+      [
+        "ammeter",
+        "series"
+      ]
+    ],
+    "reference": [
+      "correct",
+      [
+        "ammeter",
+        "series"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "market-1/1",
+    "code": "I11",
+    "selection": {
+      "lesson": "market",
+      "marks": [],
+      "action": {
+        "curve": "demand",
+        "from": {
+          "supply": 0,
+          "demand": 0
+        },
+        "to": {
+          "supply": 0,
+          "demand": 2
+        }
+      },
+      "target": ""
+    },
+    "prediction": [
+      "correct",
+      [
+        "demand"
+      ]
+    ],
+    "reference": [
+      "correct",
+      [
+        "demand"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "market-2/1",
+    "code": "I22",
+    "selection": {
+      "lesson": "market",
+      "marks": [],
+      "action": {
+        "curve": "demand",
+        "from": {
+          "supply": 0,
+          "demand": 0
+        },
+        "to": {
+          "supply": 0,
+          "demand": 0.75
+        }
+      },
+      "target": ""
+    },
+    "prediction": [
+      "correct",
+      [
+        "demand"
+      ]
+    ],
+    "reference": [
+      "correct",
+      [
+        "demand"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "market-3/1",
+    "code": "I09",
+    "selection": {
+      "lesson": "market",
+      "marks": [],
+      "action": {
+        "curve": "supply",
+        "from": {
+          "supply": 0,
+          "demand": 0
+        },
+        "to": {
+          "supply": 2,
+          "demand": 0
+        }
+      },
+      "target": ""
+    },
+    "prediction": [
+      "corrected",
+      [
+        "supply"
+      ]
+    ],
+    "reference": [
+      "corrected",
+      [
+        "supply"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "market-4/1",
+    "code": "I20",
+    "selection": {
+      "lesson": "market",
+      "marks": [],
+      "action": {
+        "curve": "demand",
+        "from": {
+          "supply": 0,
+          "demand": 0
+        },
+        "to": {
+          "supply": 0,
+          "demand": -1
+        }
+      },
+      "target": ""
+    },
+    "prediction": [
+      "corrected",
+      [
+        "demand"
+      ]
+    ],
+    "reference": [
+      "corrected",
+      [
+        "demand"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "market-5/1",
+    "code": "I03",
+    "selection": {
+      "lesson": "market",
+      "marks": [],
+      "action": {
+        "curve": "supply",
+        "from": {
+          "supply": 0,
+          "demand": 0
+        },
+        "to": {
+          "supply": 1,
+          "demand": 1
+        }
+      },
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      []
+    ],
+    "reference": [
+      "clarify",
+      []
+    ],
+    "match": true
+  },
+  {
+    "trial": "market-6/1",
+    "code": "I16",
+    "selection": {
+      "lesson": "market",
+      "marks": [],
+      "action": {
+        "curve": "demand",
+        "from": {
+          "supply": 0,
+          "demand": 0
+        },
+        "to": {
+          "supply": 0,
+          "demand": 0.01
+        }
+      },
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      []
+    ],
+    "reference": [
+      "clarify",
+      []
+    ],
+    "match": true
+  },
+  {
+    "trial": "market-7/1",
+    "code": "I08",
+    "selection": {
+      "lesson": "market",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              455,
+              346
+            ],
+            [
+              540,
+              346
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "ignore",
+      []
+    ],
+    "reference": [
+      "ignore",
+      []
+    ],
+    "match": true
+  },
+  {
+    "trial": "market-8/1",
+    "code": "I36",
+    "selection": {
+      "lesson": "market",
+      "marks": [],
+      "action": {
+        "curve": null,
+        "from": {
+          "supply": 0,
+          "demand": 0
+        },
+        "to": {
+          "supply": 1,
+          "demand": 0
+        }
+      },
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      []
+    ],
+    "reference": [
+      "clarify",
+      []
+    ],
+    "match": true
+  },
+  {
+    "trial": "market-8/2",
+    "code": "I30",
+    "selection": {
+      "lesson": "market",
+      "marks": [],
+      "action": {
+        "curve": "supply",
+        "from": {
+          "supply": 0,
+          "demand": 0
+        },
+        "to": {
+          "supply": 1,
+          "demand": 0
+        }
+      },
+      "target": ""
+    },
+    "prediction": [
+      "corrected",
+      [
+        "supply"
+      ]
+    ],
+    "reference": [
+      "corrected",
+      [
+        "supply"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "plot-1/1",
+    "code": "I25",
+    "selection": {
+      "lesson": "plot",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "point",
+          "color": "#b44935",
+          "points": [
+            [
+              1150,
+              340
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "correct",
+      [
+        "parabola"
+      ]
+    ],
+    "reference": [
+      "correct",
+      [
+        "parabola"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "plot-2/1",
+    "code": "I29",
+    "selection": {
+      "lesson": "plot",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "point",
+          "color": "#b44935",
+          "points": [
+            [
+              1189,
+              322
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "correct",
+      [
+        "parabola"
+      ]
+    ],
+    "reference": [
+      "correct",
+      [
+        "parabola"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "plot-3/1",
+    "code": "I27",
+    "selection": {
+      "lesson": "plot",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "point",
+          "color": "#b44935",
+          "points": [
+            [
+              1150,
+              520
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "corrected",
+      [
+        "parabola"
+      ]
+    ],
+    "reference": [
+      "corrected",
+      [
+        "parabola"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "plot-4/1",
+    "code": "I23",
+    "selection": {
+      "lesson": "plot",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "point",
+          "color": "#b44935",
+          "points": [
+            [
+              1190.95,
+              340
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "corrected",
+      [
+        "parabola"
+      ]
+    ],
+    "reference": [
+      "corrected",
+      [
+        "parabola"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "plot-5/1",
+    "code": "I04",
+    "selection": {
+      "lesson": "plot",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "point",
+          "color": "#b44935",
+          "points": [
+            [
+              1150,
+              520
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "kind": "point",
+          "color": "#b44935",
+          "points": [
+            [
+              1150,
+              340
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      []
+    ],
+    "reference": [
+      "clarify",
+      []
+    ],
+    "match": true
+  },
+  {
+    "trial": "plot-6/1",
+    "code": "I24",
+    "selection": {
+      "lesson": "plot",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "point",
+          "color": "#b44935",
+          "points": [
+            [
+              1535,
+              660
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      []
+    ],
+    "reference": [
+      "clarify",
+      []
+    ],
+    "match": true
+  },
+  {
+    "trial": "plot-7/1",
+    "code": "I17",
+    "selection": {
+      "lesson": "plot",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              1148,
+              343
+            ],
+            [
+              1150,
+              339
+            ],
+            [
+              1153,
+              341
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      []
+    ],
+    "reference": [
+      "ignore",
+      []
+    ],
+    "match": false
+  },
+  {
+    "trial": "plot-8/1",
+    "code": "I34",
+    "selection": {
+      "lesson": "plot",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "point",
+          "color": "#b44935",
+          "points": [
+            [
+              1150,
+              520
+            ]
+          ]
+        },
+        {
+          "id": "m2",
+          "kind": "point",
+          "color": "#b44935",
+          "points": [
+            [
+              1150,
+              340
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      []
+    ],
+    "reference": [
+      "clarify",
+      []
+    ],
+    "match": true
+  },
+  {
+    "trial": "plot-8/2",
+    "code": "I35",
+    "selection": {
+      "lesson": "plot",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "point",
+          "color": "#b44935",
+          "points": [
+            [
+              1150,
+              520
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "corrected",
+      [
+        "parabola"
+      ]
+    ],
+    "reference": [
+      "corrected",
+      [
+        "parabola"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "water-1/1",
+    "code": "I15",
+    "selection": {
+      "lesson": "water",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              485,
+              420
+            ],
+            [
+              795,
+              488
+            ],
+            [
+              1130,
+              565
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "correct",
+      [
+        "vapor",
+        "condensation"
+      ]
+    ],
+    "reference": [
+      "correct",
+      [
+        "vapor",
+        "condensation"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "water-2/1",
+    "code": "I33",
+    "selection": {
+      "lesson": "water",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              1130,
+              555
+            ],
+            [
+              678,
+              513
+            ],
+            [
+              350,
+              405
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "correct",
+      [
+        "vapor",
+        "condensation"
+      ]
+    ],
+    "reference": [
+      "correct",
+      [
+        "vapor",
+        "condensation"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "water-3/1",
+    "code": "I06",
+    "selection": {
+      "lesson": "water",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              350,
+              405
+            ],
+            [
+              740,
+              360
+            ],
+            [
+              1250,
+              280
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "corrected",
+      [
+        "vapor",
+        "evaporation"
+      ]
+    ],
+    "reference": [
+      "corrected",
+      [
+        "vapor",
+        "evaporation"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "water-4/1",
+    "code": "I13",
+    "selection": {
+      "lesson": "water",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              1080,
+              235
+            ],
+            [
+              765,
+              309
+            ],
+            [
+              555,
+              383
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "corrected",
+      [
+        "vapor",
+        "evaporation"
+      ]
+    ],
+    "reference": [
+      "corrected",
+      [
+        "vapor",
+        "evaporation"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "water-5/1",
+    "code": "I28",
+    "selection": {
+      "lesson": "water",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              406,
+              395
+            ],
+            [
+              795,
+              394
+            ],
+            [
+              1220,
+              405
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      [
+        "vapor"
+      ]
+    ],
+    "reference": [
+      "clarify",
+      [
+        "vapor"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "water-6/1",
+    "code": "I01",
+    "selection": {
+      "lesson": "water",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              540,
+              354
+            ],
+            [
+              864,
+              196
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      [
+        "vapor"
+      ]
+    ],
+    "reference": [
+      "clarify",
+      [
+        "vapor"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "water-7/1",
+    "code": "I19",
+    "selection": {
+      "lesson": "water",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              140,
+              695
+            ],
+            [
+              175,
+              705
+            ],
+            [
+              155,
+              676
+            ],
+            [
+              180,
+              705
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "ignore",
+      []
+    ],
+    "reference": [
+      "ignore",
+      []
+    ],
+    "match": true
+  },
+  {
+    "trial": "water-8/1",
+    "code": "I18",
+    "selection": {
+      "lesson": "water",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              406,
+              395
+            ],
+            [
+              795,
+              394
+            ],
+            [
+              1220,
+              405
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": ""
+    },
+    "prediction": [
+      "clarify",
+      [
+        "vapor"
+      ]
+    ],
+    "reference": [
+      "clarify",
+      [
+        "vapor"
+      ]
+    ],
+    "match": true
+  },
+  {
+    "trial": "water-8/2",
+    "code": "I32",
+    "selection": {
+      "lesson": "water",
+      "marks": [
+        {
+          "id": "m1",
+          "kind": "stroke",
+          "color": "#b44935",
+          "points": [
+            [
+              406,
+              395
+            ],
+            [
+              795,
+              394
+            ],
+            [
+              1220,
+              405
+            ]
+          ]
+        }
+      ],
+      "action": null,
+      "target": "evaporation"
+    },
+    "prediction": [
+      "corrected",
+      [
+        "vapor",
+        "evaporation"
+      ]
+    ],
+    "reference": [
+      "corrected",
+      [
+        "vapor",
+        "evaporation"
+      ]
+    ],
+    "match": true
+  }
+]

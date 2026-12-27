@@ -1,0 +1,300 @@
+{
+  "title": "Same price, more ice creams",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Keep the price tag still",
+      "say": "Let's try an ice cream stand. Every cone costs two dollars, and we'll leave that price tag alone for now.",
+      "ops": [
+        {
+          "op": "erase",
+          "ids": [
+            "note1",
+            "note2",
+            "note3"
+          ]
+        },
+        {
+          "op": "write",
+          "id": "stand",
+          "x": 1168,
+          "y": 145,
+          "text": "Ice cream stand",
+          "size": 38,
+          "color": "blue"
+        },
+        {
+          "op": "rect",
+          "id": "tag",
+          "x": 1170,
+          "y": 218,
+          "w": 317,
+          "h": 78,
+          "color": "blue",
+          "fill": "blue",
+          "width": 3
+        },
+        {
+          "op": "write",
+          "id": "cost",
+          "x": 1328,
+          "y": 231,
+          "text": "$2 per cone",
+          "size": 38,
+          "anchor": "middle",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "Count today's orders",
+      "say": "On a cool day, three people each want one cone. Each dot is one order.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "cool",
+          "x": 1170,
+          "y": 338,
+          "text": "Cool day",
+          "size": 36
+        },
+        {
+          "op": "ellipse",
+          "id": "coolA",
+          "cx": 1194,
+          "cy": 429,
+          "rx": 19,
+          "ry": 19,
+          "color": "gray",
+          "fill": "gray"
+        },
+        {
+          "op": "ellipse",
+          "id": "coolB",
+          "cx": 1255,
+          "cy": 429,
+          "rx": 19,
+          "ry": 19,
+          "color": "gray",
+          "fill": "gray"
+        },
+        {
+          "op": "ellipse",
+          "id": "coolC",
+          "cx": 1316,
+          "cy": 429,
+          "rx": 19,
+          "ry": 19,
+          "color": "gray",
+          "fill": "gray"
+        },
+        {
+          "op": "write",
+          "id": "three",
+          "x": 1170,
+          "y": 465,
+          "text": "3 orders",
+          "size": 32,
+          "color": "gray"
+        }
+      ]
+    },
+    {
+      "title": "Now make it hot",
+      "say": "Tomorrow is hot and five people want a cone at the very same two-dollar price. Count the two extra orders in green.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "hot",
+          "x": 1170,
+          "y": 540,
+          "text": "Hot day",
+          "size": 36
+        },
+        {
+          "op": "ellipse",
+          "id": "hotA",
+          "cx": 1194,
+          "cy": 631,
+          "rx": 19,
+          "ry": 19,
+          "color": "gray",
+          "fill": "gray"
+        },
+        {
+          "op": "ellipse",
+          "id": "hotB",
+          "cx": 1255,
+          "cy": 631,
+          "rx": 19,
+          "ry": 19,
+          "color": "gray",
+          "fill": "gray"
+        },
+        {
+          "op": "ellipse",
+          "id": "hotC",
+          "cx": 1316,
+          "cy": 631,
+          "rx": 19,
+          "ry": 19,
+          "color": "gray",
+          "fill": "gray"
+        },
+        {
+          "op": "ellipse",
+          "id": "hotD",
+          "cx": 1377,
+          "cy": 631,
+          "rx": 19,
+          "ry": 19,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "ellipse",
+          "id": "hotE",
+          "cx": 1438,
+          "cy": 631,
+          "rx": 19,
+          "ry": 19,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "write",
+          "id": "five",
+          "x": 1170,
+          "y": 668,
+          "text": "5 orders",
+          "size": 32,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "title": "Read the graph sideways",
+      "say": "Read across from P1, just as we kept the price tag fixed. The first red line shows the old number wanted, and the second is farther right because people now want more.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "moreOrders",
+          "x1": 597,
+          "y1": 470,
+          "x2": 728,
+          "y2": 470,
+          "arrow": true,
+          "color": "green",
+          "width": 5
+        },
+        {
+          "op": "ellipse",
+          "id": "secondOrder",
+          "cx": 740,
+          "cy": 470,
+          "rx": 7,
+          "ry": 7,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "line",
+          "id": "extraGuide",
+          "x1": 740,
+          "y1": 481,
+          "x2": 740,
+          "y2": 720,
+          "dash": true,
+          "width": 3,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "moreLabel",
+          "x": 740,
+          "y": 738,
+          "text": "More wanted",
+          "anchor": "middle",
+          "size": 30,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "same",
+          "x": 508,
+          "y": 137,
+          "text": "Same price, more orders",
+          "size": 38,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "title": "Connect it to the price",
+      "say": "If hot weather brings extra orders at every price, the whole demand curve moves right. When the stand can't fill all those orders at the old price, the seller has a reason to raise it.",
+      "ops": [
+        {
+          "op": "erase",
+          "ids": [
+            "extraGuide",
+            "moreLabel",
+            "moreOrders",
+            "secondOrder"
+          ]
+        },
+        {
+          "op": "ellipse",
+          "id": "market",
+          "cx": 660,
+          "cy": 427.5,
+          "rx": 9,
+          "ry": 9,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "line",
+          "id": "higherGuide",
+          "x1": 200,
+          "y1": 427.5,
+          "x2": 660,
+          "y2": 427.5,
+          "color": "green",
+          "dash": true,
+          "width": 3
+        },
+        {
+          "op": "write",
+          "id": "newP",
+          "x": 130,
+          "y": 392,
+          "text": "P2",
+          "size": 32,
+          "anchor": "middle",
+          "color": "green"
+        },
+        {
+          "op": "line",
+          "id": "increase",
+          "x1": 172,
+          "y1": 471,
+          "x2": 172,
+          "y2": 428,
+          "arrow": true,
+          "width": 4,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "ending",
+          "x": 1170,
+          "y": 760,
+          "text": "Price rises",
+          "size": 38,
+          "color": "green",
+          "underline": true
+        }
+      ]
+    }
+  ]
+}

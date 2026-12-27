@@ -10,6 +10,8 @@ One frozen prompt. Six models. 288 generation runs. 64 blind-reviewed boards.
 
 **[Draw a line · Rule-based demo](https://molly554.github.io/whiteboard-ai-tutor/player/lab/?s=water)** · **[▶ Watch the demos](https://molly554.github.io/whiteboard-ai-tutor/)** · **[Compare two models](https://molly554.github.io/whiteboard-ai-tutor/compare.html)** · [Explore the benchmark](https://molly554.github.io/whiteboard-ai-tutor/#benchmark) · [Run it yourself](#quickstart)
 
+**[GPT-6.3 Astra · View results](https://molly554.github.io/whiteboard-ai-tutor/results/astra/)** · Eight questions, three models. Browse and replay saved boards without an API key or a live model call.
+
 ![license](https://img.shields.io/badge/license-MIT-2a78d6)
 ![models](https://img.shields.io/badge/models-6-2a78d6)
 ![api calls](https://img.shields.io/badge/API%20calls-288-2a78d6)
@@ -21,6 +23,22 @@ One frozen prompt. Six models. 288 generation runs. 64 blind-reviewed boards.
 <sub>Gemini 4 Argon proving the Pythagorean theorem. The model only wrote JSON; the player turned it into handwriting. Played at 3× speed.</sub>
 
 </div>
+
+## GPT-6.3 Astra on the original eight questions
+
+[View results and replay the boards](https://molly554.github.io/whiteboard-ai-tutor/results/astra/) · [Six widget cases](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?sc=w-l1) · [32 ink cases](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?sc=ink)
+
+Each board has two AI reviews from separate GPT-6.3 Astra sessions. The reviewers saw the final drawing and narration with model names hidden.
+
+| Model | Both passed | Split decision | Neither passed |
+|---|---:|---:|---:|
+| GPT-6.3 Astra | 7/8 | 0 | 1 |
+| GPT-6.2 Sol | 8/8 | 0 | 0 |
+| Gemini 3.8 Flash | 4/8 | 1 | 3 |
+
+[See the missed intersection](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?sc=r1-supply-demand). Astra explained the price increase correctly but placed the new equilibrium about 80 pixels from the actual crossing on a 1280-pixel board.
+
+Astra used new Codex drafts with high reasoning. Sol and Flash use the first archived low-setting attempt for each question. This small sample uses different settings and a judge from the same family as a participant. The [original leaderboard](#leaderboard) is unchanged. [Read the method](results/astra/README.md).
 
 ## Try a line of your own
 

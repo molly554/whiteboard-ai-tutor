@@ -1,0 +1,248 @@
+{
+  "title": "Why a² + b² = c²",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Start with a right triangle",
+      "say": "Call the two sides meeting at the right angle a and b. The sloping side opposite that angle is c.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "title",
+          "x": 85,
+          "y": 54,
+          "text": "Why does a² + b² = c²?",
+          "size": 56
+        },
+        {
+          "op": "path",
+          "id": "first",
+          "d": "M 120 242 H 420 L 120 452 Z",
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "path",
+          "id": "angle",
+          "d": "M 120 267 H 145 V 242",
+          "color": "blue",
+          "width": 3
+        },
+        {
+          "op": "write",
+          "id": "legA",
+          "x": 270,
+          "y": 179,
+          "text": "a",
+          "anchor": "middle",
+          "size": 38,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "legB",
+          "x": 69,
+          "y": 321,
+          "text": "b",
+          "size": 38,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "hyp",
+          "x": 295,
+          "y": 364,
+          "text": "c",
+          "color": "green",
+          "size": 38
+        }
+      ]
+    },
+    {
+      "title": "Make one large square",
+      "say": "Turn three copies of that triangle and fit one into each remaining corner. Each outer side is a plus b, so the whole square has area (a + b)².",
+      "ops": [
+        {
+          "op": "path",
+          "id": "second",
+          "d": "M 420 242 H 630 V 542 Z",
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "path",
+          "id": "third",
+          "d": "M 630 542 V 752 H 330 Z",
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "path",
+          "id": "fourth",
+          "d": "M 330 752 H 120 V 452 Z",
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "write",
+          "id": "topB",
+          "x": 525,
+          "y": 179,
+          "text": "b",
+          "anchor": "middle",
+          "size": 38,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "large",
+          "x": 764,
+          "y": 184,
+          "text": "Whole square",
+          "size": 36,
+          "color": "gray"
+        },
+        {
+          "op": "write",
+          "id": "area",
+          "x": 764,
+          "y": 242,
+          "text": "(a + b)² = a² + 2ab + b²",
+          "size": 44
+        }
+      ]
+    },
+    {
+      "title": "Check the middle shape",
+      "say": "All four inner sides have length c. At the top vertex the two acute angles of our triangle add to 90°, leaving 90° on the straight line for the green corner, and the same holds at each vertex.",
+      "ops": [
+        {
+          "op": "path",
+          "id": "middle",
+          "d": "M 420 242 L 630 542 L 330 752 L 120 452 Z",
+          "fill": "green",
+          "color": "green"
+        },
+        {
+          "op": "path",
+          "id": "innerRight",
+          "d": "M 392 261.6 L 411.6 289.6 L 439.6 270",
+          "color": "green",
+          "width": 4
+        },
+        {
+          "op": "write",
+          "id": "sideTwo",
+          "x": 484,
+          "y": 386,
+          "text": "c",
+          "size": 36,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "sideThree",
+          "x": 449,
+          "y": 577,
+          "text": "c",
+          "size": 36,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "sideFour",
+          "x": 248,
+          "y": 551,
+          "text": "c",
+          "size": 36,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "greenArea",
+          "x": 374,
+          "y": 460,
+          "text": "c²",
+          "size": 52,
+          "color": "green",
+          "anchor": "middle"
+        },
+        {
+          "op": "write",
+          "id": "innerLabel",
+          "x": 764,
+          "y": 348,
+          "text": "Middle square",
+          "size": 36,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "innerCalc",
+          "x": 764,
+          "y": 402,
+          "text": "4 equal sides, 4 right angles",
+          "size": 38
+        }
+      ]
+    },
+    {
+      "title": "Count the blue area",
+      "say": "Each blue triangle covers half of an a by b rectangle. Together the four cover an area of 2ab.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "fourLabel",
+          "x": 764,
+          "y": 504,
+          "text": "Four triangles",
+          "color": "blue",
+          "size": 36
+        },
+        {
+          "op": "write",
+          "id": "fourArea",
+          "x": 764,
+          "y": 558,
+          "text": "4 × (ab / 2) = 2ab",
+          "color": "blue",
+          "size": 44
+        }
+      ]
+    },
+    {
+      "title": "Subtract to reveal c²",
+      "say": "Take the blue area away from the whole square and only the green square remains. The two 2ab terms cancel, leaving a² plus b².",
+      "ops": [
+        {
+          "op": "line",
+          "id": "rule",
+          "x1": 763,
+          "y1": 644,
+          "x2": 1456,
+          "y2": 644,
+          "width": 3,
+          "color": "gray"
+        },
+        {
+          "op": "write",
+          "id": "subtract",
+          "x": 764,
+          "y": 667,
+          "text": "c² = a² + 2ab + b² − 2ab",
+          "size": 42
+        },
+        {
+          "op": "write",
+          "id": "result",
+          "x": 764,
+          "y": 753,
+          "text": "c² = a² + b²",
+          "size": 44,
+          "color": "green",
+          "underline": true
+        }
+      ]
+    }
+  ]
+}

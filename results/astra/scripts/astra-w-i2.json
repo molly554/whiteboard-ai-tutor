@@ -1,0 +1,71 @@
+{
+  "title": "Is summer caused by distance?",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Your June solstice",
+      "say": "At the June solstice you dragged Earth to, we're actually close to the year's greatest distance from the Sun. Earth is farthest away in early July and closest in early January.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "se",
+          "kind": "seasons",
+          "params": {
+            "interactive": "none"
+          },
+          "expect": {
+            "north": "summer",
+            "sun_overhead": "north"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Two seasons on one planet",
+      "say": "Look at both halves of Earth here. They share essentially the same distance to the Sun, yet the north has summer while the south has winter, so distance can't explain the opposite seasons.",
+      "ops": []
+    },
+    {
+      "title": "More energy each day",
+      "say": "The north leans toward the Sun, and the noon Sun is directly overhead at 23.5 degrees north. At 40 degrees north the Sun reaches about 74 degrees high, concentrating light on the ground, and daylight lasts nearly 15 hours.",
+      "ops": []
+    },
+    {
+      "title": "Compare December",
+      "say": "Half a year away, Earth is closer to the Sun, but its axis still points the same way in space and the north now leans away. At 40 degrees north the lower Sun spreads light over more ground and the days are shorter, so less energy arrives each day.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "se",
+          "kind": "seasons",
+          "params": {
+            "position": "winter-solstice"
+          },
+          "expect": {
+            "north": "winter",
+            "sun_overhead": "south"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Back to your position",
+      "say": "Back at your June position, the higher Sun and longer days explain the extra heating in the north. Drag Earth around again and watch how the tilt changes which hemisphere gets more sunlight each day.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "se",
+          "kind": "seasons",
+          "params": {
+            "position": "summer-solstice",
+            "interactive": "earth"
+          },
+          "expect": {
+            "north": "summer",
+            "sun_overhead": "north"
+          }
+        }
+      ]
+    }
+  ]
+}

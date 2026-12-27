@@ -1,0 +1,126 @@
+{
+  "title": "What happens when demand rises?",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Price and quantity",
+      "say": "With an upward-sloping supply curve that stays put, higher demand raises the market price. We'll track price on the vertical axis and quantity on the horizontal axis.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "heading",
+          "x": 60,
+          "y": 40,
+          "text": "What happens when demand rises?",
+          "size": 54
+        },
+        {
+          "op": "widget",
+          "id": "market",
+          "kind": "supply-demand",
+          "params": {
+            "show": [
+              "axes"
+            ],
+            "interactive": "none"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Buyers",
+      "say": "The demand curve slopes down. As the price falls, buyers want to purchase more units.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "market",
+          "kind": "supply-demand",
+          "params": {
+            "show": [
+              "axes",
+              "demand"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sellers",
+      "say": "The supply curve slopes up because sellers offer more units at higher prices. We'll keep this curve fixed.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "market",
+          "kind": "supply-demand",
+          "params": {
+            "show": [
+              "axes",
+              "demand",
+              "supply"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "The starting price",
+      "say": "Where the curves cross, buyers and sellers agree on quantity. At a price of 5, exactly 5 units change hands.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "market",
+          "kind": "supply-demand",
+          "params": {
+            "show": [
+              "axes",
+              "demand",
+              "supply",
+              "equilibrium",
+              "readout"
+            ]
+          },
+          "expect": {
+            "price": "same",
+            "quantity": "same"
+          }
+        }
+      ]
+    },
+    {
+      "title": "More buyers at every price",
+      "say": "Now buyers want two extra units at every price, shifting demand right. At the old price of 5, they want 7 units but sellers offer only 5, so buyers bid the price up.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "market",
+          "kind": "supply-demand",
+          "params": {
+            "demandShift": 2
+          },
+          "expect": {
+            "price": "up",
+            "quantity": "up"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Read the new crossing",
+      "say": "The crossing moved up along supply, so the price rises from 5 to 6 and the quantity sold also rises from 5 to 6. Drag demand a little farther right and see whether both rise again.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "market",
+          "kind": "supply-demand",
+          "params": {
+            "interactive": "curves"
+          },
+          "expect": {
+            "price": "up",
+            "quantity": "up"
+          }
+        }
+      ]
+    }
+  ]
+}

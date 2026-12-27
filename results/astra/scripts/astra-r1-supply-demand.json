@@ -1,0 +1,325 @@
+{
+  "title": "How rising demand affects price",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Hold supply fixed",
+      "say": "When demand rises, the market price usually rises too, assuming the same upward-sloping supply curve. Let's see why sellers have a reason to charge more.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "title",
+          "x": 72,
+          "y": 48,
+          "text": "What if demand rises?",
+          "size": 56
+        },
+        {
+          "op": "write",
+          "id": "price",
+          "x": 77,
+          "y": 147,
+          "text": "Price",
+          "size": 34
+        },
+        {
+          "op": "line",
+          "id": "yAxis",
+          "x1": 166,
+          "y1": 748,
+          "x2": 166,
+          "y2": 213,
+          "arrow": true
+        },
+        {
+          "op": "line",
+          "id": "xAxis",
+          "x1": 166,
+          "y1": 748,
+          "x2": 950,
+          "y2": 748,
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "qty",
+          "x": 767,
+          "y": 783,
+          "text": "Quantity",
+          "size": 34
+        },
+        {
+          "op": "line",
+          "id": "supply",
+          "x1": 220,
+          "y1": 690,
+          "x2": 820,
+          "y2": 240,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "sName",
+          "x": 841,
+          "y": 187,
+          "text": "Supply",
+          "size": 32,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "fixed",
+          "x": 1014,
+          "y": 182,
+          "text": "Supply curve fixed",
+          "size": 40,
+          "color": "blue",
+          "underline": true
+        }
+      ]
+    },
+    {
+      "title": "Find the starting price",
+      "say": "The first demand curve meets supply at the black dot. At price P₁, buyers want exactly the quantity sellers offer, Q₁.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "oldD",
+          "x1": 220,
+          "y1": 270,
+          "x2": 780,
+          "y2": 690,
+          "color": "gray"
+        },
+        {
+          "op": "write",
+          "id": "dOne",
+          "x": 788,
+          "y": 675,
+          "text": "D₁",
+          "size": 32,
+          "color": "gray"
+        },
+        {
+          "op": "line",
+          "id": "pGuide",
+          "x1": 166,
+          "y1": 480,
+          "x2": 500,
+          "y2": 480,
+          "color": "gray",
+          "dash": true,
+          "width": 3
+        },
+        {
+          "op": "line",
+          "id": "qGuide",
+          "x1": 500,
+          "y1": 480,
+          "x2": 500,
+          "y2": 748,
+          "color": "gray",
+          "dash": true,
+          "width": 3
+        },
+        {
+          "op": "ellipse",
+          "id": "oldPoint",
+          "cx": 500,
+          "cy": 480,
+          "rx": 8,
+          "ry": 8,
+          "fill": "ink",
+          "width": 7
+        },
+        {
+          "op": "write",
+          "id": "pOne",
+          "x": 88,
+          "y": 455,
+          "text": "P₁",
+          "size": 36
+        },
+        {
+          "op": "write",
+          "id": "qOne",
+          "x": 500,
+          "y": 775,
+          "text": "Q₁",
+          "anchor": "middle",
+          "size": 36
+        },
+        {
+          "op": "write",
+          "id": "initial",
+          "x": 1014,
+          "y": 286,
+          "text": "At P₁, sales = Q₁",
+          "size": 38
+        }
+      ]
+    },
+    {
+      "title": "Shift demand to the right",
+      "say": "Imagine a new trend makes more people want this product at every price. Demand shifts right from D₁ to D₂.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "newD",
+          "x1": 380,
+          "y1": 270,
+          "x2": 900,
+          "y2": 660,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "dTwo",
+          "x": 916,
+          "y": 641,
+          "text": "D₂",
+          "size": 32,
+          "color": "green"
+        },
+        {
+          "op": "line",
+          "id": "shift",
+          "x1": 318,
+          "y1": 324,
+          "x2": 428,
+          "y2": 324,
+          "color": "green",
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "more",
+          "x": 1014,
+          "y": 374,
+          "text": "More wanted at\neach price",
+          "size": 38,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "title": "Notice the shortage",
+      "say": "At the old price, the red gap runs from how much sellers offer to how much buyers now want. That shortage puts upward pressure on the price.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "gap",
+          "x1": 513,
+          "y1": 480,
+          "x2": 660,
+          "y2": 480,
+          "arrow": "both",
+          "color": "red",
+          "width": 4
+        },
+        {
+          "op": "write",
+          "id": "shortage",
+          "x": 632,
+          "y": 510,
+          "text": "Shortage",
+          "size": 28,
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "scarce",
+          "x": 1014,
+          "y": 514,
+          "text": "At P₁, buyers now\nwant more than Q₁",
+          "size": 38,
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "title": "Find the new intersection",
+      "say": "As price rises, sellers offer more and buyers cut back along the new demand curve. At the new intersection the shortage disappears, with a higher price and more units sold.",
+      "ops": [
+        {
+          "op": "erase",
+          "ids": [
+            "gap",
+            "shortage"
+          ]
+        },
+        {
+          "op": "line",
+          "id": "newPg",
+          "x1": 166,
+          "y1": 360,
+          "x2": 660,
+          "y2": 360,
+          "color": "green",
+          "dash": true,
+          "width": 3
+        },
+        {
+          "op": "line",
+          "id": "newQg",
+          "x1": 660,
+          "y1": 360,
+          "x2": 660,
+          "y2": 748,
+          "color": "green",
+          "dash": true,
+          "width": 3
+        },
+        {
+          "op": "ellipse",
+          "id": "newPoint",
+          "cx": 660,
+          "cy": 360,
+          "rx": 9,
+          "ry": 9,
+          "fill": "green",
+          "color": "green",
+          "width": 7
+        },
+        {
+          "op": "write",
+          "id": "pTwo",
+          "x": 88,
+          "y": 335,
+          "text": "P₂",
+          "size": 36,
+          "color": "green"
+        },
+        {
+          "op": "line",
+          "id": "up",
+          "x1": 107,
+          "y1": 442,
+          "x2": 107,
+          "y2": 397,
+          "color": "green",
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "qTwo",
+          "x": 660,
+          "y": 775,
+          "text": "Q₂",
+          "anchor": "middle",
+          "size": 36,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "result",
+          "x": 1014,
+          "y": 674,
+          "text": "Price rises    P₂ > P₁\nSales rise     Q₂ > Q₁",
+          "size": 40,
+          "color": "green"
+        }
+      ]
+    }
+  ]
+}

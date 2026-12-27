@@ -1,0 +1,313 @@
+{
+  "title": "光合作用在哪里发生？",
+  "lang": "zh",
+  "steps": [
+    {
+      "title": "找到叶绿体",
+      "say": "在植物细胞里，光合作用发生在叶绿体中。看这个叶肉细胞，里面绿色的小椭圆就是叶绿体。",
+      "ops": [
+        {
+          "op": "write",
+          "id": "title",
+          "x": 76,
+          "y": 50,
+          "text": "光合作用在哪里发生？",
+          "size": 56
+        },
+        {
+          "op": "write",
+          "id": "cellName",
+          "x": 335,
+          "y": 172,
+          "text": "叶肉细胞",
+          "size": 40,
+          "anchor": "middle"
+        },
+        {
+          "op": "rect",
+          "id": "cell",
+          "x": 84,
+          "y": 250,
+          "w": 502,
+          "h": 404,
+          "color": "green"
+        },
+        {
+          "op": "rect",
+          "id": "membrane",
+          "x": 97,
+          "y": 263,
+          "w": 476,
+          "h": 378,
+          "color": "gray",
+          "width": 3
+        },
+        {
+          "op": "ellipse",
+          "id": "vacuole",
+          "cx": 330,
+          "cy": 461,
+          "rx": 148,
+          "ry": 98,
+          "color": "blue",
+          "fill": "blue",
+          "width": 3
+        },
+        {
+          "op": "ellipse",
+          "id": "nucleus",
+          "cx": 176,
+          "cy": 345,
+          "rx": 43,
+          "ry": 44,
+          "color": "gray",
+          "fill": "gray"
+        },
+        {
+          "op": "ellipse",
+          "id": "chlA",
+          "cx": 329,
+          "cy": 313,
+          "rx": 53,
+          "ry": 24,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "ellipse",
+          "id": "chlB",
+          "cx": 493,
+          "cy": 343,
+          "rx": 51,
+          "ry": 26,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "ellipse",
+          "id": "chlC",
+          "cx": 182,
+          "cy": 566,
+          "rx": 51,
+          "ry": 25,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "ellipse",
+          "id": "chlD",
+          "cx": 419,
+          "cy": 591,
+          "rx": 53,
+          "ry": 24,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "write",
+          "id": "answer",
+          "x": 335,
+          "y": 702,
+          "text": "绿色小椭圆＝叶绿体",
+          "size": 40,
+          "color": "green",
+          "anchor": "middle",
+          "underline": true
+        }
+      ]
+    },
+    {
+      "title": "放大一个叶绿体",
+      "say": "把右上方的一个叶绿体放大，看看它里面。两层膜把内部空间包了起来。",
+      "ops": [
+        {
+          "op": "ellipse",
+          "id": "zoomRing",
+          "cx": 493,
+          "cy": 343,
+          "rx": 67,
+          "ry": 44,
+          "color": "blue",
+          "width": 3
+        },
+        {
+          "op": "line",
+          "id": "zoom",
+          "x1": 567,
+          "y1": 343,
+          "x2": 741,
+          "y2": 392,
+          "arrow": true,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "zoomName",
+          "x": 1145,
+          "y": 171,
+          "text": "叶绿体（放大）",
+          "color": "green",
+          "size": 40,
+          "anchor": "middle"
+        },
+        {
+          "op": "ellipse",
+          "id": "outer",
+          "cx": 1145,
+          "cy": 448,
+          "rx": 380,
+          "ry": 197,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "ellipse",
+          "id": "inner",
+          "cx": 1145,
+          "cy": 448,
+          "rx": 362,
+          "ry": 180,
+          "color": "green",
+          "width": 3
+        }
+      ]
+    },
+    {
+      "title": "找出类囊体",
+      "say": "里面有一叠叠扁平的小囊，每个叫作类囊体。吸收光能的叶绿素就嵌在类囊体膜上。",
+      "ops": [
+        {
+          "op": "ellipse",
+          "id": "sacA",
+          "cx": 990,
+          "cy": 493,
+          "rx": 94,
+          "ry": 16,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "ellipse",
+          "id": "sacB",
+          "cx": 990,
+          "cy": 457,
+          "rx": 94,
+          "ry": 16,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "ellipse",
+          "id": "sacC",
+          "cx": 990,
+          "cy": 421,
+          "rx": 94,
+          "ry": 16,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "ellipse",
+          "id": "sacD",
+          "cx": 990,
+          "cy": 385,
+          "rx": 94,
+          "ry": 16,
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "write",
+          "id": "thylakoid",
+          "x": 990,
+          "y": 533,
+          "text": "类囊体",
+          "anchor": "middle",
+          "size": 32,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "title": "光反应的位置",
+      "say": "光反应在类囊体膜上进行。这里把光能转成化学能，同时分解水并释放氧气。",
+      "ops": [
+        {
+          "op": "path",
+          "id": "light",
+          "d": "M 909 194 L 946 249 L 916 249 L 974 348",
+          "color": "red",
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "lightLabel",
+          "x": 834,
+          "y": 163,
+          "text": "光",
+          "size": 34,
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "lightStep",
+          "x": 773,
+          "y": 691,
+          "text": "类囊体膜",
+          "size": 38,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "lightResult",
+          "x": 994,
+          "y": 691,
+          "text": "光反应，释放氧气",
+          "size": 38
+        }
+      ]
+    },
+    {
+      "title": "固定二氧化碳的位置",
+      "say": "类囊体外面的液体叫叶绿体基质。植物在这里利用光反应提供的能量和还原力，固定二氧化碳，合成糖类的原料。",
+      "ops": [
+        {
+          "op": "write",
+          "id": "stroma",
+          "x": 1293,
+          "y": 387,
+          "text": "叶绿体基质",
+          "size": 32,
+          "anchor": "middle",
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "carbon",
+          "x": 1293,
+          "y": 460,
+          "text": "二氧化碳 → 糖的原料",
+          "size": 28,
+          "anchor": "middle"
+        },
+        {
+          "op": "write",
+          "id": "darkStep",
+          "x": 773,
+          "y": 771,
+          "text": "基质",
+          "size": 38,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "darkResult",
+          "x": 994,
+          "y": 771,
+          "text": "固定二氧化碳",
+          "size": 38
+        }
+      ]
+    }
+  ]
+}

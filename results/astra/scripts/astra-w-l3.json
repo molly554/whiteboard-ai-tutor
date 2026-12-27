@@ -1,0 +1,147 @@
+{
+  "title": "How buyers and sellers set the price",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Read a market graph",
+      "say": "Read the price of one item up the vertical axis and the number of items along the horizontal axis. Pick a price and look across to see how many items each side wants to trade.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "heading",
+          "x": 60,
+          "y": 40,
+          "text": "How buyers and sellers set the price",
+          "size": 54
+        },
+        {
+          "op": "widget",
+          "id": "market",
+          "kind": "supply-demand",
+          "params": {
+            "show": [
+              "axes"
+            ],
+            "interactive": "none"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Demand shows buyers' choices",
+      "say": "On the downward-sloping demand curve, a lower price encourages buyers to buy more. At a price of 5 they want 5 units.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "market",
+          "kind": "supply-demand",
+          "params": {
+            "show": [
+              "axes",
+              "demand"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Supply shows sellers' choices",
+      "say": "The upward-sloping supply curve shows how many units sellers offer. A higher price encourages them to supply more.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "market",
+          "kind": "supply-demand",
+          "params": {
+            "show": [
+              "axes",
+              "demand",
+              "supply"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Why the price moves",
+      "say": "Below the crossing, buyers want more than sellers offer, so competition among buyers pushes the price up. Above it, sellers have leftovers and tend to cut the price.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "market",
+          "kind": "supply-demand",
+          "params": {
+            "show": [
+              "axes",
+              "demand",
+              "supply",
+              "equilibrium"
+            ]
+          },
+          "expect": {
+            "price": "same",
+            "quantity": "same"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Equilibrium",
+      "say": "At the crossing, the quantity demanded equals the quantity supplied, so neither shortage nor surplus pushes the price away. Our starting equilibrium is 5 units at a price of 5.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "market",
+          "kind": "supply-demand",
+          "params": {
+            "show": [
+              "axes",
+              "demand",
+              "supply",
+              "equilibrium",
+              "readout"
+            ]
+          },
+          "expect": {
+            "price": "same",
+            "quantity": "same"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Quiz: supply falls",
+      "say": "Sellers now offer two fewer units at every price, and demand stays fixed. Where is the new equilibrium? Drag the dot to your prediction for both quantity and price.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "market",
+          "kind": "supply-demand",
+          "params": {
+            "supplyShift": -2,
+            "ask": "equilibrium"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check the new price and quantity",
+      "say": "At the old price of 5, sellers now offer just 3 units while buyers still want 5, creating a shortage. The price rises to 6 and the quantity traded falls to 4 as the crossing moves up and left along demand.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "market",
+          "kind": "supply-demand",
+          "params": {
+            "ask": null,
+            "interactive": "curves"
+          },
+          "expect": {
+            "price": "up",
+            "quantity": "down"
+          }
+        }
+      ]
+    }
+  ]
+}

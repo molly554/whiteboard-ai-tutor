@@ -1,0 +1,230 @@
+{
+  "title": "Why We Have Seasons",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Start with the tilt",
+      "say": "Earth has seasons because its axis is tilted about 23.5° from straight up relative to its orbit. As Earth goes around the Sun, its axis keeps pointing in nearly the same direction.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "heading",
+          "x": 60,
+          "y": 48,
+          "text": "Why do we have seasons?",
+          "size": 56
+        },
+        {
+          "op": "write",
+          "id": "tilt_note",
+          "x": 60,
+          "y": 130,
+          "text": "Earth’s axis is tilted 23.5° from perpendicular to its orbit.",
+          "size": 38
+        },
+        {
+          "op": "write",
+          "id": "axis_note",
+          "x": 60,
+          "y": 185,
+          "text": "The axis keeps pointing nearly the same way as Earth orbits.",
+          "size": 36
+        }
+      ]
+    },
+    {
+      "title": "Compare two points in the orbit",
+      "say": "The two Earth drawings show positions about six months apart, with the Sun in between. Notice that the north end of the axis points up and right in both drawings.",
+      "ops": [
+        {
+          "op": "ellipse",
+          "id": "sun",
+          "cx": 800,
+          "cy": 387,
+          "rx": 70,
+          "ry": 70,
+          "color": "red",
+          "fill": "red"
+        },
+        {
+          "op": "write",
+          "id": "sun_name",
+          "x": 800,
+          "y": 367,
+          "text": "Sun",
+          "size": 36,
+          "anchor": "middle"
+        },
+        {
+          "op": "ellipse",
+          "id": "june_earth",
+          "cx": 350,
+          "cy": 387,
+          "rx": 62,
+          "ry": 62,
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "ellipse",
+          "id": "dec_earth",
+          "cx": 1250,
+          "cy": 387,
+          "rx": 62,
+          "ry": 62,
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "line",
+          "id": "june_axis",
+          "x1": 311,
+          "y1": 477,
+          "x2": 389,
+          "y2": 297,
+          "width": 4
+        },
+        {
+          "op": "line",
+          "id": "dec_axis",
+          "x1": 1211,
+          "y1": 477,
+          "x2": 1289,
+          "y2": 297,
+          "width": 4
+        },
+        {
+          "op": "write",
+          "id": "june_n",
+          "x": 400,
+          "y": 262,
+          "text": "N",
+          "size": 30
+        },
+        {
+          "op": "write",
+          "id": "dec_n",
+          "x": 1300,
+          "y": 262,
+          "text": "N",
+          "size": 30
+        },
+        {
+          "op": "write",
+          "id": "june_name",
+          "x": 350,
+          "y": 505,
+          "text": "June solstice",
+          "size": 34,
+          "anchor": "middle"
+        },
+        {
+          "op": "write",
+          "id": "dec_name",
+          "x": 1250,
+          "y": 505,
+          "text": "December solstice",
+          "size": 34,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "title": "Tilted toward the Sun",
+      "say": "In June, the Northern Hemisphere tilts toward the Sun. More direct sunlight delivers more energy per square meter, and longer days give the ground more time to warm.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "june_light",
+          "x1": 700,
+          "y1": 357,
+          "x2": 448,
+          "y2": 357,
+          "color": "red",
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "june_effect",
+          "x": 85,
+          "y": 567,
+          "text": "North: more direct sunlight\nand longer days → summer",
+          "size": 36,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "Tilted away from the Sun",
+      "say": "In December, the Northern Hemisphere tilts away from the Sun. Sunlight strikes at a lower angle, spreading the same beam over more ground, and the days are shorter.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "dec_light",
+          "x1": 900,
+          "y1": 357,
+          "x2": 1152,
+          "y2": 357,
+          "color": "red",
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "dec_effect",
+          "x": 968,
+          "y": 567,
+          "text": "North: less direct sunlight\nand shorter days → winter",
+          "size": 36,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "Opposite seasons",
+      "say": "When the north tilts toward the Sun, the south tilts away, so the hemispheres have opposite seasons. Both hemispheres share the same Earth–Sun distance, so distance doesn’t explain that pattern.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "june_south",
+          "x": 85,
+          "y": 670,
+          "text": "South: winter",
+          "size": 36,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "dec_south",
+          "x": 968,
+          "y": 670,
+          "text": "South: summer",
+          "size": 36,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "distance",
+          "x": 60,
+          "y": 736,
+          "text": "The key is axial tilt, not Earth’s distance from the Sun.",
+          "size": 36
+        }
+      ]
+    },
+    {
+      "title": "What happens in between?",
+      "say": "At the March and September equinoxes, neither hemisphere tilts toward the Sun more than the other. Day and night are about equal in length.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "equinox",
+          "x": 60,
+          "y": 800,
+          "text": "March and September equinoxes: day ≈ night",
+          "size": 36,
+          "color": "gray"
+        }
+      ]
+    }
+  ]
+}

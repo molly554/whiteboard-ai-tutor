@@ -1,0 +1,212 @@
+{
+  "title": "Why a² + b² = c²",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Start with a right triangle",
+      "say": "Call the two legs a and b, and call the side opposite the right angle c.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "heading",
+          "x": 60,
+          "y": 50,
+          "text": "Why a² + b² = c²",
+          "size": 56
+        },
+        {
+          "op": "path",
+          "id": "sample",
+          "d": "M 100 390 L 260 390 L 100 270 Z",
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "path",
+          "id": "rightmark",
+          "d": "M 100 370 L 120 370 L 120 390",
+          "color": "blue",
+          "width": 3
+        },
+        {
+          "op": "write",
+          "id": "lega",
+          "x": 72,
+          "y": 318,
+          "text": "a",
+          "size": 30
+        },
+        {
+          "op": "write",
+          "id": "legb",
+          "x": 174,
+          "y": 402,
+          "text": "b",
+          "size": 30
+        },
+        {
+          "op": "write",
+          "id": "hypc",
+          "x": 190,
+          "y": 310,
+          "text": "c",
+          "size": 30
+        }
+      ]
+    },
+    {
+      "title": "Fit four copies into a square",
+      "say": "Place a copy in each corner, turning it a quarter turn each time. Along each outside edge, a short leg and a long leg meet, so the big square has side length a + b.",
+      "ops": [
+        {
+          "op": "rect",
+          "id": "outer",
+          "x": 580,
+          "y": 205,
+          "w": 420,
+          "h": 420,
+          "width": 4
+        },
+        {
+          "op": "path",
+          "id": "cornerone",
+          "d": "M 580 205 L 760 205 L 580 445 Z",
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "path",
+          "id": "cornertwo",
+          "d": "M 1000 205 L 1000 385 L 760 205 Z",
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "path",
+          "id": "cornerthree",
+          "d": "M 1000 625 L 820 625 L 1000 385 Z",
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "path",
+          "id": "cornerfour",
+          "d": "M 580 625 L 580 445 L 820 625 Z",
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "write",
+          "id": "topa",
+          "x": 670,
+          "y": 155,
+          "text": "a",
+          "size": 32,
+          "anchor": "middle"
+        },
+        {
+          "op": "write",
+          "id": "topb",
+          "x": 880,
+          "y": 155,
+          "text": "b",
+          "size": 32,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "title": "Check the middle shape",
+      "say": "All four sides of the gap are hypotenuses of length c. At each corner of the gap, the two acute triangle angles add to 90°, leaving 90° out of the straight angle, so the gap is a square.",
+      "ops": [
+        {
+          "op": "path",
+          "id": "middle",
+          "d": "M 760 205 L 1000 385 L 820 625 L 580 445 Z",
+          "color": "green",
+          "fill": "green"
+        },
+        {
+          "op": "path",
+          "id": "middleright",
+          "d": "M 742 229 L 766 247 L 784 223",
+          "color": "green",
+          "width": 3
+        },
+        {
+          "op": "write",
+          "id": "middlearea",
+          "x": 790,
+          "y": 388,
+          "text": "c²",
+          "size": 46,
+          "color": "green",
+          "anchor": "middle"
+        },
+        {
+          "op": "write",
+          "id": "anglelabel",
+          "x": 1080,
+          "y": 234,
+          "text": "Acute angles: α + β = 90°\nGap angle: 180° − 90° = 90°",
+          "size": 30
+        }
+      ]
+    },
+    {
+      "title": "Count the same area two ways",
+      "say": "The big square has area (a + b)². It also consists of four triangles of area ab/2 each and the middle square of area c².",
+      "ops": [
+        {
+          "op": "write",
+          "id": "areatitle",
+          "x": 1080,
+          "y": 380,
+          "text": "Same total area",
+          "size": 38
+        },
+        {
+          "op": "write",
+          "id": "areaeq",
+          "x": 1080,
+          "y": 445,
+          "text": "(a + b)² = 4(ab/2) + c²",
+          "size": 38
+        }
+      ]
+    },
+    {
+      "title": "Cancel the triangle area",
+      "say": "Expanding the left side gives a² + 2ab + b². The four triangles account for 2ab, so subtracting that from both sides leaves a² + b² = c².",
+      "ops": [
+        {
+          "op": "write",
+          "id": "expand",
+          "x": 60,
+          "y": 710,
+          "text": "a² + 2ab + b² = 2ab + c²",
+          "size": 40
+        },
+        {
+          "op": "line",
+          "id": "implies",
+          "x1": 580,
+          "y1": 738,
+          "x2": 680,
+          "y2": 738,
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "result",
+          "x": 730,
+          "y": 703,
+          "text": "a² + b² = c²",
+          "size": 52,
+          "color": "green",
+          "underline": true
+        }
+      ]
+    }
+  ]
+}

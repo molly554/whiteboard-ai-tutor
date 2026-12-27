@@ -1,0 +1,224 @@
+{
+  "title": "Solving x² - 5x + 6 = 0",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Problem Statement",
+      "say": "We want to solve the quadratic equation x squared minus 5x plus 6 equals 0.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "t_title",
+          "x": 800,
+          "y": 60,
+          "text": "Solve:  x² - 5x + 6 = 0",
+          "size": 52,
+          "color": "ink",
+          "anchor": "middle"
+        },
+        {
+          "op": "line",
+          "id": "sep_title",
+          "x1": 300,
+          "y1": 130,
+          "x2": 1300,
+          "y2": 130,
+          "color": "gray",
+          "width": 3
+        }
+      ]
+    },
+    {
+      "title": "Method 1: Quadratic Formula",
+      "say": "Let's first try the standard quadratic formula. We identify coefficients a, b, and c.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "m1_lbl",
+          "x": 80,
+          "y": 160,
+          "text": "Method 1: Quadratic Formula",
+          "size": 36,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "m1_coeff",
+          "x": 80,
+          "y": 220,
+          "text": "a = 1,   b = -5,   c = 6",
+          "size": 32,
+          "color": "ink"
+        },
+        {
+          "op": "write",
+          "id": "m1_formula",
+          "x": 80,
+          "y": 280,
+          "text": "x = (-b ± √(b² - 4ac)) / (2a)",
+          "size": 32,
+          "color": "ink"
+        },
+        {
+          "op": "write",
+          "id": "m1_sub",
+          "x": 80,
+          "y": 340,
+          "text": "x = (5 ± √((-5)² - 4·1·6)) / 2",
+          "size": 32,
+          "color": "ink"
+        }
+      ]
+    },
+    {
+      "title": "Pause: Is there a simpler way?",
+      "say": "This works, but notice how heavy the arithmetic is. Is there a faster, simpler method?",
+      "ops": [
+        {
+          "op": "rect",
+          "id": "pause_box",
+          "x": 70,
+          "y": 410,
+          "w": 620,
+          "h": 70,
+          "color": "red",
+          "width": 3,
+          "fill": "red"
+        },
+        {
+          "op": "write",
+          "id": "pause_txt",
+          "x": 90,
+          "y": 428,
+          "text": "Wait! Can we factor this instead?",
+          "size": 32,
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "title": "Switch to Factoring",
+      "say": "Let's pivot to factoring! We look for two numbers that multiply to 6 and add to minus 5.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "v_div",
+          "x1": 760,
+          "y1": 160,
+          "x2": 760,
+          "y2": 800,
+          "color": "gray",
+          "width": 2,
+          "dash": true
+        },
+        {
+          "op": "write",
+          "id": "m2_lbl",
+          "x": 820,
+          "y": 160,
+          "text": "Method 2: Factoring (Simpler!)",
+          "size": 36,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "m2_cond1",
+          "x": 820,
+          "y": 230,
+          "text": "Find two numbers p and q such that:",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "op": "write",
+          "id": "m2_cond2",
+          "x": 860,
+          "y": 280,
+          "text": "• p · q = 6\n• p + q = -5",
+          "size": 32,
+          "color": "ink"
+        },
+        {
+          "op": "write",
+          "id": "m2_factors",
+          "x": 860,
+          "y": 390,
+          "text": "p = -2,   q = -3",
+          "size": 34,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "Factored Form & Solution",
+      "say": "Rewrite the equation as (x - 2)(x - 3) = 0, giving x = 2 or x = 3 directly.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "m2_eq",
+          "x": 820,
+          "y": 470,
+          "text": "(x - 2)(x - 3) = 0",
+          "size": 42,
+          "color": "ink"
+        },
+        {
+          "op": "write",
+          "id": "m2_solve",
+          "x": 820,
+          "y": 550,
+          "text": "x - 2 = 0   ⇒   x = 2\nx - 3 = 0   ⇒   x = 3",
+          "size": 34,
+          "color": "ink"
+        },
+        {
+          "op": "rect",
+          "id": "res_box",
+          "x": 810,
+          "y": 660,
+          "w": 420,
+          "h": 90,
+          "color": "green",
+          "width": 4,
+          "fill": "green"
+        },
+        {
+          "op": "write",
+          "id": "m2_ans",
+          "x": 1020,
+          "y": 685,
+          "text": "x = 2   or   x = 3",
+          "size": 40,
+          "color": "green",
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "title": "Cross-check with Formula",
+      "say": "Checking back with our quadratic formula: 25 minus 24 is 1, yielding (5 ± 1)/2 = 3 or 2. Factoring was much faster!",
+      "ops": [
+        {
+          "op": "write",
+          "id": "m1_check",
+          "x": 80,
+          "y": 520,
+          "text": "Formula gives:\nx = (5 ± √1) / 2\nx = (5 ± 1) / 2  ⇒  x = 3, 2",
+          "size": 30,
+          "color": "gray"
+        },
+        {
+          "op": "line",
+          "id": "chk_arrow",
+          "x1": 500,
+          "y1": 580,
+          "x2": 790,
+          "y2": 700,
+          "color": "green",
+          "width": 4,
+          "arrow": true
+        }
+      ]
+    }
+  ]
+}

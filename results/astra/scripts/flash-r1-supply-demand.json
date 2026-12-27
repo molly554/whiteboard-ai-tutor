@@ -1,0 +1,312 @@
+{
+  "title": "Effect of Rising Demand on Price",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Set the Stage",
+      "say": "Let's set up a standard market with price on the vertical axis and quantity on the horizontal axis.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "t1",
+          "x": 800,
+          "y": 60,
+          "text": "What Happens When Demand Rises?",
+          "size": 52,
+          "anchor": "middle",
+          "color": "ink",
+          "underline": true
+        },
+        {
+          "op": "line",
+          "id": "axis_y",
+          "x1": 250,
+          "y1": 700,
+          "x2": 250,
+          "y2": 180,
+          "arrow": true,
+          "width": 5,
+          "color": "ink"
+        },
+        {
+          "op": "line",
+          "id": "axis_x",
+          "x1": 250,
+          "y1": 700,
+          "x2": 850,
+          "y2": 700,
+          "arrow": true,
+          "width": 5,
+          "color": "ink"
+        },
+        {
+          "op": "write",
+          "id": "lbl_p",
+          "x": 220,
+          "y": 180,
+          "text": "P (Price)",
+          "size": 32,
+          "anchor": "middle",
+          "color": "ink"
+        },
+        {
+          "op": "write",
+          "id": "lbl_q",
+          "x": 850,
+          "y": 720,
+          "text": "Q (Quantity)",
+          "size": 32,
+          "anchor": "middle",
+          "color": "ink"
+        }
+      ]
+    },
+    {
+      "title": "Initial Equilibrium",
+      "say": "Here are our original demand curve D1 and supply curve S, crossing at our initial equilibrium point E1.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "curve_d1",
+          "x1": 320,
+          "y1": 260,
+          "x2": 720,
+          "y2": 640,
+          "width": 5,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "lbl_d1",
+          "x": 735,
+          "y": 630,
+          "text": "D1",
+          "size": 32,
+          "color": "blue"
+        },
+        {
+          "op": "line",
+          "id": "curve_s",
+          "x1": 320,
+          "y1": 640,
+          "x2": 720,
+          "y2": 260,
+          "width": 5,
+          "color": "green"
+        },
+        {
+          "op": "write",
+          "id": "lbl_s",
+          "x": 735,
+          "y": 250,
+          "text": "S",
+          "size": 32,
+          "color": "green"
+        },
+        {
+          "op": "ellipse",
+          "id": "dot_e1",
+          "cx": 520,
+          "cy": 450,
+          "rx": 7,
+          "ry": 7,
+          "fill": "ink",
+          "color": "ink"
+        },
+        {
+          "op": "write",
+          "id": "lbl_e1",
+          "x": 535,
+          "y": 435,
+          "text": "E1",
+          "size": 28,
+          "color": "ink"
+        },
+        {
+          "op": "line",
+          "id": "p1_dash",
+          "x1": 520,
+          "y1": 450,
+          "x2": 250,
+          "y2": 450,
+          "width": 3,
+          "color": "gray",
+          "dash": true
+        },
+        {
+          "op": "write",
+          "id": "lbl_p1",
+          "x": 200,
+          "y": 435,
+          "text": "P1",
+          "size": 32,
+          "color": "ink"
+        }
+      ]
+    },
+    {
+      "title": "Demand Increases",
+      "say": "When demand rises, consumers want more at every price level, shifting the demand curve outward to the right.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "curve_d2",
+          "x1": 450,
+          "y1": 260,
+          "x2": 850,
+          "y2": 640,
+          "width": 5,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "lbl_d2",
+          "x": 865,
+          "y": 630,
+          "text": "D2",
+          "size": 32,
+          "color": "blue"
+        },
+        {
+          "op": "line",
+          "id": "arr_shift",
+          "x1": 560,
+          "y1": 380,
+          "x2": 650,
+          "y2": 380,
+          "arrow": true,
+          "width": 4,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "lbl_shift",
+          "x": 605,
+          "y": 335,
+          "text": "Demand\nShifts Right",
+          "size": 28,
+          "anchor": "middle",
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "title": "New Equilibrium",
+      "say": "With supply fixed, competition among buyers bids the price up until a new equilibrium is reached at E2.",
+      "ops": [
+        {
+          "op": "ellipse",
+          "id": "dot_e2",
+          "cx": 615,
+          "cy": 360,
+          "rx": 7,
+          "ry": 7,
+          "fill": "red",
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "lbl_e2",
+          "x": 630,
+          "y": 335,
+          "text": "E2",
+          "size": 28,
+          "color": "red"
+        },
+        {
+          "op": "line",
+          "id": "p2_dash",
+          "x1": 615,
+          "y1": 360,
+          "x2": 250,
+          "y2": 360,
+          "width": 3,
+          "color": "red",
+          "dash": true
+        },
+        {
+          "op": "write",
+          "id": "lbl_p2",
+          "x": 200,
+          "y": 345,
+          "text": "P2",
+          "size": 32,
+          "color": "red"
+        },
+        {
+          "op": "line",
+          "id": "arr_pup",
+          "x1": 170,
+          "y1": 440,
+          "x2": 170,
+          "y2": 365,
+          "arrow": true,
+          "width": 4,
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "title": "Summary & Mechanism",
+      "say": "To sum up, higher demand causes a shortage at the old price, which naturally drives the market price up.",
+      "ops": [
+        {
+          "op": "rect",
+          "id": "box_summary",
+          "x": 950,
+          "y": 240,
+          "w": 580,
+          "h": 440,
+          "width": 3,
+          "color": "gray"
+        },
+        {
+          "op": "write",
+          "id": "sum_title",
+          "x": 980,
+          "y": 270,
+          "text": "Key Takeaways:",
+          "size": 38,
+          "color": "ink",
+          "underline": true
+        },
+        {
+          "op": "write",
+          "id": "sum_1",
+          "x": 980,
+          "y": 340,
+          "text": "1. Buyers demand more (D1 -> D2)",
+          "size": 30,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "sum_2",
+          "x": 980,
+          "y": 410,
+          "text": "2. At P1, there is a shortage (QD > QS)",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "op": "write",
+          "id": "sum_3",
+          "x": 980,
+          "y": 480,
+          "text": "3. Price is bid up to clear the market",
+          "size": 30,
+          "color": "ink"
+        },
+        {
+          "op": "write",
+          "id": "sum_conclusion",
+          "x": 980,
+          "y": 570,
+          "text": "Result: Price RISES (P1 -> P2)\n        Quantity RISES (Q1 -> Q2)",
+          "size": 34,
+          "color": "red"
+        }
+      ]
+    }
+  ]
+}

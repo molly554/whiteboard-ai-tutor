@@ -133,7 +133,12 @@ const LABELS={
 };
 for(const [id,labels] of Object.entries(LABELS))$('#'+id).textContent=tr(...labels);
 $('#back-gallery').href=ZH?'../gallery.zh.html':'../index.html';
-if(new URLSearchParams(location.search).get('from')==='compare'){
+if(new URLSearchParams(location.search).get('from')==='astra'){
+ const params=new URLSearchParams(location.search),back=new URL('../results/astra/',location.href);
+ back.searchParams.set('lang',UI_LANG);
+ if(params.has('sc'))back.searchParams.set('sc',params.get('sc'));
+ $('#back-gallery').href=back.href;$('#back-gallery').textContent=tr('← Back to the pilot','← 返回试评');
+}else if(new URLSearchParams(location.search).get('from')==='compare'){
  const params=new URLSearchParams(location.search),back=new URL(ZH?'../compare.zh.html':'../compare.html',location.href);
  for(const key of ['sc','cond','a','b'])if(params.has(key))back.searchParams.set(key,params.get(key));
  $('#back-gallery').href=back.href;$('#back-gallery').textContent=tr('← Back to comparison','← 返回模型对比');
@@ -592,10 +597,16 @@ async function stepsFromRun(obj,scenario){
 }
 async function loadRun(runId,scenario,dir){
   const obj=await fetchJSON(BASE+'results/'+(dir==='widgets'?'widgets/':dir||'')+'scripts/'+runId+'.json');
-  const isWidget=dir==='widgets/'||dir==='widgets';
-  const L=isWidget
-    ? widgetReplay(await fetchJSON(BASE+'scenarios/widget-contexts.json'),runId,scenario,obj)
-    : await stepsFromRun(obj,scenario);
+  const pilotWidget=dir==='astra/' && /^astra-w-(?:i[12]|l[1-4])$/.test(runId);
+  const isWidget=dir==='widgets/'||dir==='widgets'||pilotWidget;
+  let L;
+  if(isWidget){
+    const contexts=await fetchJSON(BASE+'scenarios/widget-contexts.json');
+    // These additional replays share the frozen widget prompts and drag states.
+    // Keep the original run index and its denominator unchanged.
+    const index=pilotWidget?{...contexts,runs:{[runId]:runId.slice(6)}}:contexts;
+    L=widgetReplay(index,runId,scenario,obj);
+  }else L=await stepsFromRun(obj,scenario);
   S={entry:{id:runId,title:obj.title||''},...L,question:L.question||INDEX.find(e=>e.id===scenario)?.question||obj.title||''};
   await prepareBoard();
   return S;

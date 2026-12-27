@@ -1,0 +1,94 @@
+{
+  "title": "What the green arrow means",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Read the arrow",
+      "say": "The green arrow shows that the whole demand curve shifts right, from D1 to D2.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "shiftmeaning",
+          "x": 490,
+          "y": 213,
+          "text": "D1 → D2: the whole curve shifts right",
+          "size": 34,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "title": "Hold price fixed",
+      "say": "To see what a shift means, pick one price and compare the two curves at that same price.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "samepriceguide",
+          "x1": 200,
+          "y1": 380,
+          "x2": 580,
+          "y2": 380,
+          "color": "gray",
+          "width": 3,
+          "dash": true
+        },
+        {
+          "op": "write",
+          "id": "samepricelabel",
+          "x": 42,
+          "y": 362,
+          "text": "Same price",
+          "size": 26,
+          "color": "gray"
+        }
+      ]
+    },
+    {
+      "title": "Read the old quantity",
+      "say": "The first dot is on D1. It shows how much buyers wanted before demand rose.",
+      "ops": [
+        {
+          "op": "ellipse",
+          "id": "oldqtydot",
+          "cx": 411,
+          "cy": 380,
+          "rx": 7,
+          "ry": 7,
+          "color": "red",
+          "fill": "red"
+        }
+      ]
+    },
+    {
+      "title": "Read the new quantity",
+      "say": "The second dot is on D2. It is farther right, so buyers now want more at the same price.",
+      "ops": [
+        {
+          "op": "ellipse",
+          "id": "newqtydot",
+          "cx": 571,
+          "cy": 380,
+          "rx": 7,
+          "ry": 7,
+          "color": "red",
+          "fill": "red"
+        }
+      ]
+    },
+    {
+      "title": "Separate the shift from the result",
+      "say": "The arrow itself doesn't show a price change. A higher equilibrium price is a separate result: it comes from where D2 crosses the unchanged supply curve.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "shifttakeaway",
+          "x": 60,
+          "y": 806,
+          "text": "The arrow shows more wanted at each price, not a change in price.",
+          "size": 36,
+          "color": "green"
+        }
+      ]
+    }
+  ]
+}

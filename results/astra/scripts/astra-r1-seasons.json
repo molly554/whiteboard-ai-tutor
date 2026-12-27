@@ -1,0 +1,342 @@
+{
+  "title": "Why we have seasons",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "Earth spins at a tilt",
+      "say": "Earth's spin axis leans about 23.5 degrees away from upright relative to its orbit. The blue line points through the North Pole.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "title",
+          "x": 80,
+          "y": 48,
+          "text": "Why do we have seasons?",
+          "size": 56
+        },
+        {
+          "op": "write",
+          "id": "tilt",
+          "x": 914,
+          "y": 71,
+          "text": "Axis tilt ≈ 23.5°",
+          "size": 40,
+          "color": "blue"
+        },
+        {
+          "op": "ellipse",
+          "id": "juneEarth",
+          "cx": 310,
+          "cy": 365,
+          "rx": 112,
+          "ry": 112,
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "line",
+          "id": "juneUpright",
+          "x1": 310,
+          "y1": 365,
+          "x2": 310,
+          "y2": 187,
+          "dash": true,
+          "color": "gray",
+          "width": 3
+        },
+        {
+          "op": "line",
+          "id": "juneAxis",
+          "x1": 242,
+          "y1": 521,
+          "x2": 378,
+          "y2": 209,
+          "color": "blue"
+        },
+        {
+          "op": "path",
+          "id": "tiltArc",
+          "d": "M 310 272 A 93 93 0 0 1 347 280",
+          "color": "red",
+          "width": 4
+        },
+        {
+          "op": "write",
+          "id": "northJ",
+          "x": 390,
+          "y": 160,
+          "text": "N",
+          "size": 34,
+          "color": "blue"
+        },
+        {
+          "op": "line",
+          "id": "juneEq",
+          "x1": 207,
+          "y1": 320,
+          "x2": 413,
+          "y2": 410,
+          "color": "blue",
+          "width": 3,
+          "dash": true
+        }
+      ]
+    },
+    {
+      "title": "Same tilt, opposite sides",
+      "say": "Here is Earth in June and again half an orbit later in December. The axis keeps pointing nearly the same way in space as Earth travels around the Sun.",
+      "ops": [
+        {
+          "op": "ellipse",
+          "id": "sun",
+          "cx": 800,
+          "cy": 365,
+          "rx": 95,
+          "ry": 95,
+          "color": "red",
+          "fill": "red"
+        },
+        {
+          "op": "write",
+          "id": "sunName",
+          "x": 800,
+          "y": 337,
+          "text": "Sun",
+          "size": 40,
+          "anchor": "middle",
+          "color": "red"
+        },
+        {
+          "op": "ellipse",
+          "id": "decEarth",
+          "cx": 1290,
+          "cy": 365,
+          "rx": 112,
+          "ry": 112,
+          "color": "blue",
+          "fill": "blue"
+        },
+        {
+          "op": "line",
+          "id": "decAxis",
+          "x1": 1222,
+          "y1": 521,
+          "x2": 1358,
+          "y2": 209,
+          "color": "blue"
+        },
+        {
+          "op": "line",
+          "id": "decEq",
+          "x1": 1187,
+          "y1": 320,
+          "x2": 1393,
+          "y2": 410,
+          "color": "blue",
+          "width": 3,
+          "dash": true
+        },
+        {
+          "op": "write",
+          "id": "northD",
+          "x": 1370,
+          "y": 160,
+          "text": "N",
+          "size": 34,
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "monthJ",
+          "x": 310,
+          "y": 545,
+          "text": "June",
+          "size": 40,
+          "anchor": "middle"
+        },
+        {
+          "op": "write",
+          "id": "monthD",
+          "x": 1290,
+          "y": 545,
+          "text": "December",
+          "size": 40,
+          "anchor": "middle"
+        },
+        {
+          "op": "path",
+          "id": "orbit",
+          "d": "M 458 253 Q 800 102 1142 253",
+          "color": "gray",
+          "arrow": true,
+          "width": 3
+        }
+      ]
+    },
+    {
+      "title": "June in the north",
+      "say": "In June the Northern Hemisphere tilts toward the Sun. More direct light concentrates energy on a smaller area, and longer days give the ground more time to warm up.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "rayJ",
+          "x1": 682,
+          "y1": 325,
+          "x2": 432,
+          "y2": 325,
+          "color": "red",
+          "arrow": true
+        },
+        {
+          "op": "line",
+          "id": "rayJb",
+          "x1": 682,
+          "y1": 365,
+          "x2": 443,
+          "y2": 365,
+          "color": "red",
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "toward",
+          "x": 566,
+          "y": 407,
+          "text": "N leans in",
+          "size": 32,
+          "anchor": "middle",
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "juneSeason",
+          "x": 310,
+          "y": 610,
+          "text": "Northern summer",
+          "size": 40,
+          "anchor": "middle",
+          "color": "red"
+        },
+        {
+          "op": "write",
+          "id": "summerLight",
+          "x": 310,
+          "y": 676,
+          "text": "Higher Sun, longer days",
+          "size": 34,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "title": "December in the north",
+      "say": "In December the north tilts away. Sunlight arrives at a lower angle and spreads over more ground, and the shorter days bring fewer hours of heating.",
+      "ops": [
+        {
+          "op": "line",
+          "id": "rayD",
+          "x1": 918,
+          "y1": 325,
+          "x2": 1168,
+          "y2": 325,
+          "color": "red",
+          "arrow": true
+        },
+        {
+          "op": "line",
+          "id": "rayDb",
+          "x1": 918,
+          "y1": 365,
+          "x2": 1157,
+          "y2": 365,
+          "color": "red",
+          "arrow": true
+        },
+        {
+          "op": "write",
+          "id": "away",
+          "x": 1034,
+          "y": 407,
+          "text": "N leans away",
+          "size": 32,
+          "anchor": "middle",
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "decSeason",
+          "x": 1290,
+          "y": 610,
+          "text": "Northern winter",
+          "size": 40,
+          "anchor": "middle",
+          "color": "blue"
+        },
+        {
+          "op": "write",
+          "id": "winterLight",
+          "x": 1290,
+          "y": 676,
+          "text": "Lower Sun, shorter days",
+          "size": 34,
+          "anchor": "middle"
+        }
+      ]
+    },
+    {
+      "title": "The south gets the opposite season",
+      "say": "When the north leans in, the south leans away, so the two hemispheres have opposite seasons. Halfway between these extremes, spring and autumn begin around the equinoxes.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "southJ",
+          "x": 310,
+          "y": 774,
+          "text": "Southern winter",
+          "size": 38,
+          "color": "blue",
+          "anchor": "middle"
+        },
+        {
+          "op": "write",
+          "id": "southD",
+          "x": 1290,
+          "y": 774,
+          "text": "Southern summer",
+          "size": 38,
+          "color": "red",
+          "anchor": "middle"
+        },
+        {
+          "op": "write",
+          "id": "mid",
+          "x": 800,
+          "y": 552,
+          "text": "March & September",
+          "size": 36,
+          "color": "green",
+          "anchor": "middle"
+        },
+        {
+          "op": "write",
+          "id": "eq",
+          "x": 800,
+          "y": 622,
+          "text": "Equinoxes",
+          "size": 36,
+          "color": "green",
+          "anchor": "middle"
+        },
+        {
+          "op": "write",
+          "id": "midSeason",
+          "x": 800,
+          "y": 686,
+          "text": "Spring / autumn",
+          "size": 34,
+          "anchor": "middle"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "title": "Why do we have seasons?",
+  "lang": "en",
+  "steps": [
+    {
+      "title": "One trip around the Sun",
+      "say": "Earth takes a year to orbit the Sun. Its axis is tilted about 23.5 degrees from upright and keeps pointing in nearly the same direction in space.",
+      "ops": [
+        {
+          "op": "write",
+          "id": "heading",
+          "x": 60,
+          "y": 40,
+          "text": "Why do we have seasons?",
+          "size": 54
+        },
+        {
+          "op": "widget",
+          "id": "year",
+          "kind": "seasons",
+          "params": {
+            "show": [
+              "orbit"
+            ],
+            "position": "winter-solstice",
+            "interactive": "none"
+          }
+        }
+      ]
+    },
+    {
+      "title": "December solstice",
+      "say": "The labels follow the Northern Hemisphere. In December the North Pole leans away from the Sun while the South Pole leans toward it.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "year",
+          "kind": "seasons",
+          "params": {
+            "show": [
+              "orbit",
+              "labels"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Why the north gets less heat",
+      "say": "Look at 40 degrees north in the close-up. The low Sun spreads its light over a larger patch of ground, and the short day gives it less time to warm that ground, bringing northern winter.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "year",
+          "kind": "seasons",
+          "params": {
+            "show": [
+              "orbit",
+              "labels",
+              "zoom",
+              "readout"
+            ]
+          },
+          "expect": {
+            "north": "winter",
+            "sun_overhead": "south"
+          }
+        }
+      ]
+    },
+    {
+      "title": "March equinox",
+      "say": "A quarter of an orbit later, neither pole leans toward the Sun, and the noon Sun is directly overhead at the equator. Day and night are about equal as northern spring begins.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "year",
+          "kind": "seasons",
+          "params": {
+            "position": "spring-equinox"
+          },
+          "expect": {
+            "north": "spring",
+            "sun_overhead": "equator"
+          }
+        }
+      ]
+    },
+    {
+      "title": "June solstice",
+      "say": "The axis still points the same way, but now the north leans toward the Sun. At 40 degrees north the higher Sun concentrates the light and the days are longer, delivering more energy each day.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "year",
+          "kind": "seasons",
+          "params": {
+            "position": "summer-solstice"
+          },
+          "expect": {
+            "north": "summer",
+            "sun_overhead": "north"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Opposite seasons",
+      "say": "While the north has summer, the south has winter at essentially the same distance from the Sun. Earth's tilt explains why one hemisphere gets longer days and more direct sunlight while the other gets the reverse.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "year",
+          "kind": "seasons",
+          "params": {
+            "show": [
+              "orbit",
+              "labels",
+              "zoom",
+              "readout",
+              "note"
+            ]
+          },
+          "expect": {
+            "north": "summer",
+            "sun_overhead": "north"
+          }
+        }
+      ]
+    },
+    {
+      "title": "September equinox",
+      "say": "The overhead Sun returns to the equator as northern autumn begins and southern spring arrives. Drag Earth on toward December and watch the northern daylight hours shrink.",
+      "ops": [
+        {
+          "op": "widget",
+          "id": "year",
+          "kind": "seasons",
+          "params": {
+            "position": "autumn-equinox",
+            "interactive": "earth"
+          },
+          "expect": {
+            "north": "autumn",
+            "sun_overhead": "equator"
+          }
+        }
+      ]
+    }
+  ]
+}

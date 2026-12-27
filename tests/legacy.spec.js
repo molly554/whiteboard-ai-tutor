@@ -124,6 +124,54 @@ for (const [id, lang, longText] of [
   });
 }
 
+test('Comparison cannot navigate to the default question before the module loads', async ({page}) => {
+  let resume;
+  const pending = new Promise(resolve => { resume = resolve; });
+  await page.route('**/docs/assets/compare.js', async route => {
+    await pending;
+    await route.continue();
+  });
+  try {
+    await page.goto('compare.zh.html?sc=r1-seasons', {waitUntil:'commit'});
+    const link = page.locator('#language-link');
+    await expect(link).toBeAttached();
+    await expect(link).toBeHidden();
+    expect(await link.getAttribute('href')).toBeNull();
+  } finally { resume(); }
+  await expect(page.locator('#language-link')).toBeVisible();
+  await expect(page.locator('#language-link')).toHaveAttribute('href', /compare\.html\?sc=r1-seasons&/);
+});
+
+test('Comparison language links keep the selection while review data is pending or unavailable', async ({page}) => {
+  const selection = { sc:'r1-supply-demand', cond:'mid', a:'sonnet-5.5', b:'gemini-4-argon' };
+  // Hold the first response so a fast local server cannot hide the loading state.
+  let fail;
+  const pending = new Promise(resolve => { fail = resolve; });
+  await page.route('**/results/review/results.json', async route => {
+    await pending;
+    await route.abort();
+  });
+  const query = new URLSearchParams({...selection, unrelated:'discard'});
+  try {
+    await page.goto('compare.html?' + query);
+    await expect(page.locator('#loading')).toBeVisible();
+    const url = new URL(await page.locator('#language-link').evaluate(a => a.href));
+    expect(url.pathname).toMatch(/\/compare\.zh\.html$/);
+    expect(Object.fromEntries(url.searchParams)).toEqual(selection);
+  } finally { fail(); }
+  await expect(page.locator('#load-error')).toBeVisible();
+  await page.locator('#language-link').click();
+  await expect(page.locator('#load-error')).toBeVisible();
+  expect(Object.fromEntries(new URL(page.url()).searchParams)).toEqual(selection);
+  const back = new URL(await page.locator('#language-link').evaluate(a => a.href));
+  expect(back.pathname).toMatch(/\/compare\.html$/);
+  expect(Object.fromEntries(back.searchParams)).toEqual(selection);
+  await page.unroute('**/results/review/results.json');
+  await page.locator('#retry-load').click();
+  await expect(page.locator('#comparison-content')).toBeVisible();
+  for (const [key,value] of Object.entries(selection)) await expect(page.locator('#'+key)).toHaveValue(value);
+});
+
 test('Comparison keeps both models and the scenario through replay and return', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const selection = { sc: 'r1-supply-demand', cond: 'low', a: 'sonnet-5.5', b: 'gemini-4-argon' };

@@ -93,6 +93,10 @@ function validRows(data) {
 }
 
 async function init() {
+  // Navigation must preserve the chosen boards before the review data arrives.
+  const language = $('#language-link');
+  language.href = comparisonURL(readState(), !isZh).href;
+  language.hidden = false;
   $('#load-error').hidden=true;$('#loading').hidden=false;
   try {
     const data=await Promise.all([loadJSON('results/review/results.json'),loadJSON('results/review/no_output.json')]);

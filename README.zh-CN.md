@@ -2,78 +2,62 @@
 
 # Whiteboard AI Tutor · 白板 AI 导师
 
-**开源的白板 AI 导师（AI 老师），以及一份「哪个大模型讲得最好」的评测。**
+**开源 AI 家教，在交互式白板上边讲边画，一步步讲清数学证明和科学原理。**
 
-它边讲边写字、画图、擦除，学生可以随时打断。<br>
-同一份提示词，六个模型，288 次生成测试，64 块白板盲评。
+[English](README.md) · 简体中文
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+**[▶ 看勾股定理证明](https://molly554.github.io/whiteboard-ai-tutor/player/index.html?run=main-or-gemini-4-argon-low-r1-pythagoras-3&sc=r1-pythagoras&lang=zh)**　·　**[动手画一笔](https://molly554.github.io/whiteboard-ai-tutor/player/lab/?s=water&lang=zh)**　·　**[对比模型板书](https://molly554.github.io/whiteboard-ai-tutor/compare.zh.html)**
 
-**[动手连线 · 规则演示](https://molly554.github.io/whiteboard-ai-tutor/player/lab/?s=water&lang=zh)** · **[▶ 观看演示](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html)** · **[同题对比两个模型](https://molly554.github.io/whiteboard-ai-tutor/compare.zh.html)** · [查看模型评测](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html#benchmark) · [自己运行](#快速开始)
+回放和画图演示都在浏览器中运行，无需登录或 API 密钥，不调用模型。
 
-**[GPT-6.3 Astra · 查看评测结果](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh)** · 8 道原题，3 个模型。看图、切题和回放均使用静态文件，无需密钥，不调用模型。
+<a href="https://molly554.github.io/whiteboard-ai-tutor/player/index.html?run=main-or-gemini-4-argon-low-r1-pythagoras-3&amp;sc=r1-pythagoras&amp;lang=zh"><img src="docs/assets/hero.png" alt="勾股定理的几何证明，四个直角三角形围出一个正方形。点击播放完整讲解。" width="800"></a>
 
-![license](https://img.shields.io/badge/license-MIT-2a78d6)
-![models](https://img.shields.io/badge/models-6-2a78d6)
-![api calls](https://img.shields.io/badge/API%20calls-288-2a78d6)
-![boards reviewed](https://img.shields.io/badge/boards%20blind--reviewed-64-2a78d6)
-![total cost](https://img.shields.io/badge/total%20cost-%244.83-2a78d6)
+<sub>Gemini 4 Argon 输出绘图指令，播放器逐笔画出证明。动画为 3 倍速，点击看完整步骤。</sub>
 
-<img src="docs/assets/hero.png" alt="模型在白板上一笔一笔证明勾股定理，带旁白" width="800">
-
-<sub>Gemini 4 Argon 证明勾股定理。模型只输出了 JSON，手写动画是播放器画出来的。3 倍速播放。</sub>
+[GPT-6.3 Astra 试评](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh) · [六模型评测](#排行榜) · [本地运行](#快速开始) · [绘图协议](protocol/PROTOCOL.md) · [MIT 许可](LICENSE)
 
 </div>
 
+## AI 讲对了，图也画对了吗？
+
+[看这张供需图](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh&sc=r1-supply-demand)。GPT-6.3 Astra 讲对了需求增加时价格如何变化，标出的新均衡点却离两条曲线的交点约 **80 像素**。回放时留意它在哪一步画偏了。
+
+最初的 [LLM 评测](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html#benchmark)覆盖 Claude、Gemini 和 DeepSeek 三个系列的 **6 个模型、288 次生成、64 份盲评板书**。20 份未通过的板书中，有 **12 份**的图和文字互相矛盾。[并排看六个模型怎么证明勾股定理](#同一个问题六个模型)。
+
 ## GPT-6.3 Astra 在八道原题上的表现
 
-[查看评测结果与回放](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh) · [6 个互动案例](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh&sc=w-l1) · [32 组笔迹](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh&sc=ink)
+每个模型每题取一份答案。两个独立的 GPT-6.3 Astra 会话分别看最终板书和逐步讲解，评审时隐藏了生成模型的名称。
 
-两个独立的 GPT-6.3 Astra 会话分别评审每块白板。评审看到最终画面和逐步旁白，模型名已隐藏。
-
-| 模型 | 一致通过 | 评审有分歧 | 均未通过 |
+| 模型 | 两次评审均通过 | 评审有分歧 | 均未通过 |
 |---|---:|---:|---:|
 | GPT-6.3 Astra | 7/8 | 0 | 1 |
 | GPT-6.2 Sol | 8/8 | 0 | 0 |
 | Gemini 3.8 Flash | 4/8 | 1 | 3 |
 
-[看看画偏的交点](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh&sc=r1-supply-demand)。Astra 讲对了需求上升时的价格变化，但在宽 1280 像素的图中，新均衡点偏离实际交点约 80 像素。
+Astra 用 Codex 高推理档生成首稿，Sol 和 Flash 取自低推理档存档的首次输出。样本小、生成条件不同，Astra 也评了自己的答案。结果单列，[原排行榜](#排行榜)保持不变。
 
-Astra 是本次用 Codex 高推理档生成的首稿。Sol 和 Flash 使用存档中每题低推理档的首次输出。样本小、生成条件不同，且评审模型也参与了测试，结果单列，[原排行榜](#排行榜)不变。[查看评测方法](results/astra/README.md)。
+[查看三模型回放](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh) · [6 个互动案例](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh&sc=w-l1) · [32 组笔迹](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh&sc=ink) · [评测方法](results/astra/README.md)
 
 ## 亲手试一笔
 
-把“水蒸气变成小水滴”连到“蒸发”，再点“检查我的图”。原线保留，第二条线会指向“凝结”。指向不明时先澄清，点继续才回到讲解。
+1. 打开[水循环练习](https://molly554.github.io/whiteboard-ai-tutor/player/lab/?s=water&lang=zh)，点 **画一条线**。
+2. 故意把「水蒸气变成小水滴」连到 A「蒸发」，点 **检查我的图** → **检查**。
+3. 看看白板如何保留你的原线，再补一条线指向 B「凝结」。点 **继续讲解** 回到课程。
 
-[四节课与操作说明](docs/DRAWING.md) · [可选的本机模型转接](protocol/DRAWING-TUTOR.md)
+演示根据线条的位置给出预写反馈，笔迹留在本机。另有 32 组固定轨迹用于回归测试。可选的本机模型转接仅用模拟响应测试过。
 
-公开页面用几何规则和预写讲解，笔迹留在本机。32 组固定轨迹用于回归测试，独立于模型评测。实验性转接只测试过模拟响应。
-
-想把 PDF、课程录音和视频整理成学习笔记、闪卡与测验？试试 [Lynote AI Notes](https://lynote.ai/ai-notes)。
-
-Lynote 团队的另一个开源项目：[**AI Tutor**](https://github.com/lynote-ai/ai-tutor)，会动手、但先问你的学习 Agent。一个权限写成表格的 Agent Skill，外加一套评测：学生让 Agent 改考试、清记录、直接给答案时，19 个模型各自会怎么做。
+[四个练习的操作说明](docs/DRAWING.md) · [本机模型转接](protocol/DRAWING-TUTOR.md)
 
 ## 这是什么
 
-「AI 老师一边讲一边在白板上写字、画图、擦除，学生还能随时打断」，看起来像某个模型的专属能力，其实不是。
-它是一份很小的协议：模型把绘图指令以 JSON 流式输出，浏览器把指令播放成手写动画；学生打断时，应用把白板上现有的内容回传给模型。
+这套开源白板把讲解和绘图分开。模型用 JSON 写出每一步的讲解和绘图指令，浏览器负责写字、画线和擦除。学生中途追问时，协议会把当前板书和问题一起传给模型，让它接着原图讲。
 
-所以任何大模型都可以当这个导师。这个仓库包含两样东西：
+- **做自己的 AI 家教**。从[本地播放器](#快速开始)和[绘图协议](protocol/PROTOCOL.md)入手。生成新课需要自行配置模型密钥。
+- **复现评测**。在数学、科学和经济学的 8 个场景中，用同一份提示词测试 6 个模型，每个模型跑两档推理，每档重复 3 次。[查看评测方法](docs/METHOD.md)。
 
-- **一套参考实现**：协议、白板播放器，以及 Claude、Gemini、DeepSeek 的运行器。
-- **一份评测**：同一份提示词、同样八个教学场景（科学、数学、经济）、六个模型、两档思考、各重复三次。每一块板都在仓库里，都可以重放。
+## Lynote 的学习工具
 
-它不是一个在线的辅导产品。播放器重放的是录下来的课；要生成新的课，需要用你自己的 API 密钥跑评测运行器。
-
-## 和 OpenAI 的 Skydive 是什么关系
-
-Skydive（2026-12-14 发布）让 ChatGPT 实时操作你的 Mac，并在你说话的同时往屏幕上画标注。本项目不是 Skydive 的替代品：它不看你的屏幕，也不操作你的电脑。
-
-两者相同的是交互：AI 一边讲一边画，你可以随时打断。在这里，这种交互是一份用于教学的开放协议：任何大模型把绘图指令以 JSON 流式输出，
-浏览器把它们播放成白板上的手写，打断时把白板内容回传给模型。六个模型在这份协议上做了评测：最快的不到三秒就开始画，
-讲一个知识点的 API 费用约 $0.002–$0.03（见[排行榜](#排行榜)）。
-
-这里的课是录制后重放的，没有实时语音。本项目与 OpenAI 没有关联。
+用 [Lynote AI Notes](https://lynote.ai/ai-notes) 把 PDF、课程录音和视频整理成笔记、闪卡与测验。想研究 AI 助教在什么情况下应先征得学生同意，可以看 [Lynote AI Study Agent](https://github.com/lynote-ai/ai-study-agent) 对 19 个模型、3,435 段对话的评测。
 
 ## 同一道题，对比两个模型
 
@@ -93,6 +77,8 @@ Skydive（2026-12-14 发布）让 ChatGPT 实时操作你的 Mac，并在你说�
 
 ## 排行榜
 
+首轮大模型评测覆盖 6 个模型、288 次生成和 64 份盲评板书。主测试花费 3.84 美元，另有 0.99 美元用于冒烟测试，合计 4.83 美元。[浏览得分和原始记录](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html#benchmark) · [阅读完整报告](docs/REPORT.zh-CN.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/leaderboard-dark.svg">
   <img src="docs/assets/leaderboard-light.svg" alt="排行榜：盲评通过比例、第一笔耗时、单个知识点成本" width="900">
@@ -100,15 +86,15 @@ Skydive（2026-12-14 发布）让 ChatGPT 实时操作你的 Mac，并在你说�
 
 | 模型 | 盲评通过 | 严口径 | 第一笔（讲解，p50） | 单个知识点成本 | 主要问题 |
 |---|---|---|---|---|---|
-| Gemini 4 Argon | **11 / 11** | 11 | 8.0 秒 | $0.0277 | 起笔最慢；2026-12-01 起官方价翻倍 |
+| Gemini 4 Argon | **11 / 11** | 11 | 8.0 秒 | $0.0277 | 本轮单课成本最高 |
 | Claude Haiku 5.5 | 9 / 11 | 9 | 12.9 秒 | $0.0019 | 低档也会思考，所以起笔晚 |
 | Gemini 3.8 Flash | 8 / 11 | 8 | 3.4 秒 | $0.0080 | 标的点不在曲线上，位置标错 |
-| Claude Sonnet 5.5 | 7 / 11 | 5 | **2.8 秒** | $0.0158 | 版面最干净，但图经常和文字对不上 |
+| Claude Sonnet 5.5 | 7 / 11 | 5 | 2.8 秒 | $0.0158 | 版面最干净，但图经常和文字对不上 |
 | DeepSeek V4 Pro | 5 / 10 | 4 | 3.8 秒 | $0.0064 | 文字叠在一起、盖住原图（关闭思考时） |
-| DeepSeek V4.1 Flash | 4 / 10 | 4 | 2.5 秒 | $0.0017 | 24 次调用里 7 次画出空白板（关闭思考时） |
+| DeepSeek V4.1 Flash | 4 / 10 | 4 | **2.5 秒** | $0.0017 | 24 次调用里 7 次画出空白板（关闭思考时） |
 
 延迟和成本是低思考档的数字。「严口径」把「标出的点离真正交点 20–35 像素」的板也算不通过。
-每个模型只评了 11 块板，样本很小：头尾的差距是明确的，中间几名分不出高下，见[局限](#局限)。
+每个模型只评了 10 或 11 份板书，通过率接近时很难分出高下，详见[局限](#局限)。
 
 ## 同一个问题，六个模型
 
@@ -132,7 +118,7 @@ Skydive（2026-12-14 发布）让 ChatGPT 实时操作你的 Mac，并在你说�
 ## 发现了什么
 
 1. **字是对的，图是错的。** 20 块不通过的板里，12 块是因为图和文字对不上：季节标在错的地球旁，均衡点画在交点旁边而不是交点上。写在板上的文字结论几乎没有错。
-2. **没有全能冠军。** Gemini 4 Argon 画得最准（11 / 11）；Claude Sonnet 5.5 起笔最快（2.8 秒）、版面最干净；Claude Haiku 5.5 比这两个便宜 8–15 倍，仍然通过 9 / 11。
+2. **没有全能冠军。** Gemini 4 Argon 画得最准（11 / 11）。Claude Sonnet 5.5 起笔用时 2.8 秒，版面最干净。Claude Haiku 5.5 的单课成本约为前两者的 1/8 到 1/15，通过了 9 / 11。
 3. **又快又便宜的模型，关掉思考后可能根本不按协议写。** DeepSeek V4.1 Flash 在 24 次调用里有 7 次，指令里没有 `op` 字段：JSON 能解析，但什么都画不出来。
 4. **自动检查脚本是个糟糕的裁判。** 它给 64 块板里的 41 块判了「硬错误」，盲评认为其中 26 块合格。它惩罚内容丰富的图（标注贴着线），却看不出最主要的问题：图和自己的标注矛盾。
 5. **多思考换来的主要是等待。** 开启思考后，Gemini 3.8 Flash 和两个 DeepSeek 模型的第一笔要等 30–120 秒，另有 23 次调用没画完就撞上了 8000 token 的输出上限。
@@ -223,8 +209,7 @@ flowchart LR
 
 ## 第二轮：速度和成本（2026 年 12 月）
 
-11 个模型，同一份提示词、同样八个场景，各跑三次（264 次调用，$2.55），思考关掉或开在低档。这一轮测的是学生要等多久、
-讲一课花多少钱。**这些板子还没有做盲评，所以不进上面的排行榜。**
+这一轮测等待时间和单课成本。11 个模型用同一份提示词，每个场景各跑三次，共 8 个场景、264 次调用，花费 2.55 美元。推理关闭或设为低档。结果不计入[原排行榜](#排行榜)。后续的 [Astra 试评](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?lang=zh) 从这里取了 16 份板书做 AI 盲评，GPT-6.2 Sol 和 Gemini 3.8 Flash 各 8 份。
 
 | 模型 | 原样画得出来 | 加下面的兜底规则后 | 第一步出完，中位数 | P90 | 讲到一半要停下来等 | 每课 API 费用 |
 |---|--:|--:|--:|--:|--:|--:|
@@ -252,7 +237,9 @@ flowchart LR
 
 ## 快速开始
 
-看结果可以直接开[在线画廊](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html)，也可以在本地看（不需要密钥，不需要装依赖）：
+### 免费回放课程
+
+打开[在线画廊](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html)，或在本机用 Python 3 启动。回放、对比和导出 PDF 都无需安装额外依赖或提供 API 密钥。
 
 ```bash
 git clone https://github.com/molly554/whiteboard-ai-tutor.git
@@ -262,7 +249,9 @@ python serve.py            # 然后打开 http://localhost:8811/
 
 打开的是画廊，点任意一块板可以看它被写出来的过程。`player/` 还可以播放八个场景并显示检查结果。
 
-自己跑一个模型：
+### 使用自己的 API 密钥生成新课
+
+下方的 smoke 小样本测试和 main 完整评测都会发起付费请求。请按需选择命令。
 
 ```bash
 pip install -r requirements.txt
@@ -272,7 +261,7 @@ export DEEPSEEK_API_KEY=...
 
 python bench/run.py preflight --via openrouter                     # 免费：检查密钥、模型 ID、固定的服务商
 python bench/run.py smoke --via openrouter --models sonnet-5.5     # 4 次调用，几美分
-python bench/run.py main --confirm --via openrouter                # 完整矩阵，约 4 美元
+python bench/run.py main --confirm --via openrouter                # 完整评测，按服务商计费
 python bench/aggregate.py                                          # 结果表在 results/summary.md
 ```
 
@@ -301,7 +290,7 @@ audit.html     人工抽核清单
 
 ## 局限
 
-- **评审样本小。** 每个模型 11 块板，9 / 11、8 / 11、7 / 11 之间分不出高下。
+- **评审样本小。** 每个模型评了 10 或 11 份板书，9 / 11、8 / 11、7 / 11 之间分不出高下。
 - **只看了最终画面。** 另外补看了 6 块板在最大一次擦除之前的画面；其余中间状态和动画节奏没有评。
 - **只有一份提示词。** 协议冻结在一种写法上，而且是中文的；换一种写法，排名可能会变。
 - **八个场景、三次重复。** 都是中学程度的科学、数学和经济题，说明不了真实学生问题下的表现。
@@ -309,6 +298,10 @@ audit.html     人工抽核清单
 - **中思考档的结果被上限截断。** 23 次调用撞上 8000 token 上限，那一档的解析成功率反映的是截断，不是能力。
 - **手写字体取决于系统。** 播放器用的是 Windows 自带的 Ink Free；在其他系统上会退回到通用手写体，重放的样子可能和评审用的板书图片（在 Windows 上渲染）不一样。
 - **价格会变。** 成本按 2026-11-11 的官方标价计算。
+
+## 和 OpenAI 的 Skydive 是什么关系
+
+这里展示的是边讲边画、学生中途追问的交互。公开课程使用录制回放，没有实时语音，也不会读取屏幕或操作电脑。本项目独立开发，与 OpenAI 无隶属关系。
 
 ## 值得接着测的方向
 
@@ -333,6 +326,6 @@ audit.html     人工抽核清单
 
 ## 特别鸣谢
 
-AtomGit:[在国内托管whiteboard-ai-tutor项目](https://atomgit.com/Lynote/whiteboard-ai-tutor)，帮助中国大陆用户更快访问项目与下载Release.
+[AtomGit](https://atomgit.com/Lynote/whiteboard-ai-tutor) 提供国内镜像，方便中国大陆用户访问项目与下载发布版本。
 
-模真真：买 AI 别花冤枉钱！比价、验真、查降智，免费查：mozhenzhen.com(https://mozhenzhen.com/go/whiteboard-ai-tutor).
+[模真真](https://mozhenzhen.com/go/whiteboard-ai-tutor) 提供 AI 模型比价与接口验证工具。

@@ -1,34 +1,32 @@
+<div align="center">
+
 # Whiteboard AI Tutor
 
+**An open-source AI tutor that teaches math and science by drawing each step on an interactive whiteboard.**
 
-**An open-source AI tutor that teaches on a whiteboard — and a benchmark of which LLM does it best.**
+English · [简体中文](README.zh-CN.md)
 
-It writes, draws and erases while it explains, and the student can interrupt.<br>
-One frozen prompt. Six models. 288 generation runs. 64 blind-reviewed boards.
+**[▶ Watch the Pythagorean proof](https://molly554.github.io/whiteboard-ai-tutor/player/index.html?run=main-or-gemini-4-argon-low-r1-pythagoras-3&sc=r1-pythagoras&lang=en)** · **[Draw your own answer](https://molly554.github.io/whiteboard-ai-tutor/player/lab/?s=water)** · **[Compare two models](https://molly554.github.io/whiteboard-ai-tutor/compare.html)**
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+Replays and drawing demos run in your browser. No sign-up, API key or live model calls.
 
-**[Draw a line · Rule-based demo](https://molly554.github.io/whiteboard-ai-tutor/player/lab/?s=water)** · **[▶ Watch the demos](https://molly554.github.io/whiteboard-ai-tutor/)** · **[Compare two models](https://molly554.github.io/whiteboard-ai-tutor/compare.html)** · [Explore the benchmark](https://molly554.github.io/whiteboard-ai-tutor/#benchmark) · [Run it yourself](#quickstart)
+<a href="https://molly554.github.io/whiteboard-ai-tutor/player/index.html?run=main-or-gemini-4-argon-low-r1-pythagoras-3&amp;sc=r1-pythagoras&amp;lang=en"><img src="docs/assets/hero.png" alt="Four right triangles form a square in a proof of the Pythagorean theorem. Click to replay the lesson." width="800"></a>
 
-**[GPT-6.3 Astra · View results](https://molly554.github.io/whiteboard-ai-tutor/results/astra/)** · Eight questions, three models. Browse and replay saved boards without an API key or a live model call.
+<sub>Gemini 4 Argon wrote the drawing instructions. This preview plays at 3× speed. Click for the full lesson.</sub>
 
-![license](https://img.shields.io/badge/license-MIT-2a78d6)
-![models](https://img.shields.io/badge/models-6-2a78d6)
-![api calls](https://img.shields.io/badge/API%20calls-288-2a78d6)
-![boards reviewed](https://img.shields.io/badge/boards%20blind--reviewed-64-2a78d6)
-![total cost](https://img.shields.io/badge/total%20cost-%244.83-2a78d6)
-
-<img src="docs/assets/hero.png" alt="A model proves the Pythagorean theorem on a whiteboard, stroke by stroke, with narration" width="800">
-
-<sub>Gemini 4 Argon proving the Pythagorean theorem. The model only wrote JSON; the player turned it into handwriting. Played at 3× speed.</sub>
+[GPT-6.3 Astra results](https://molly554.github.io/whiteboard-ai-tutor/results/astra/) · [Six-model benchmark](#leaderboard) · [Quickstart](#quickstart) · [Drawing protocol](protocol/PROTOCOL.en.md) · [MIT license](LICENSE)
 
 </div>
 
+## Can an AI explain a graph correctly and still draw it wrong?
+
+[Look at this supply and demand graph](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?sc=r1-supply-demand). GPT-6.3 Astra correctly explains why the price rises, then marks the new equilibrium about **80 pixels away** from where the curves cross. Replay the steps to see when the dot lands.
+
+The [original LLM benchmark](https://molly554.github.io/whiteboard-ai-tutor/#benchmark) covers **288 runs** across **6 models** in the Claude, Gemini and DeepSeek families. We blind-reviewed **64 boards**. On **12 of the 20** boards that failed, the diagram contradicted the explanation. [See how all six drew the same proof](#same-question-six-models).
+
 ## GPT-6.3 Astra on the original eight questions
 
-[View results and replay the boards](https://molly554.github.io/whiteboard-ai-tutor/results/astra/) · [Six widget cases](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?sc=w-l1) · [32 ink cases](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?sc=ink)
-
-Each board has two AI reviews from separate GPT-6.3 Astra sessions. The reviewers saw the final drawing and narration with model names hidden.
+We sampled one answer per model per question. Two separate GPT-6.3 Astra sessions reviewed the final drawing and step-by-step explanation with the model names hidden.
 
 | Model | Both passed | Split decision | Neither passed |
 |---|---:|---:|---:|
@@ -36,53 +34,30 @@ Each board has two AI reviews from separate GPT-6.3 Astra sessions. The reviewer
 | GPT-6.2 Sol | 8/8 | 0 | 0 |
 | Gemini 3.8 Flash | 4/8 | 1 | 3 |
 
-[See the missed intersection](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?sc=r1-supply-demand). Astra explained the price increase correctly but placed the new equilibrium about 80 pixels from the actual crossing on a 1280-pixel board.
+Astra produced fresh drafts in Codex with high reasoning. Sol and Flash use the first archived low-reasoning run for each question. The sample is small, the settings differ, and Astra judged its own work alongside the other models. We keep this pilot separate from the [original leaderboard](#leaderboard).
 
-Astra used new Codex drafts with high reasoning. Sol and Flash use the first archived low-setting attempt for each question. This small sample uses different settings and a judge from the same family as a participant. The [original leaderboard](#leaderboard) is unchanged. [Read the method](results/astra/README.md).
+[Replay all three models](https://molly554.github.io/whiteboard-ai-tutor/results/astra/) · [Six widget cases](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?sc=w-l1) · [32 ink cases](https://molly554.github.io/whiteboard-ai-tutor/results/astra/?sc=ink) · [Review method](results/astra/README.md)
 
 ## Try a line of your own
 
-Connect water vapor turning into droplets to **Evaporation**. Select **Ask about my drawing**, then **Check**. The tutor keeps your line and adds a second one to **Condensation**. Try pointing between the two choices, then resume the lesson.
+1. Open the [water cycle exercise](https://molly554.github.io/whiteboard-ai-tutor/player/lab/?s=water) and choose **Draw a line**.
+2. Deliberately connect **Vapor to droplets** to **A. Evaporation**. Select **Ask about my drawing** → **Check**.
+3. Watch the tutor keep your line and add one to **B. Condensation**. Select **Continue Step** to resume.
 
-[Four tasks and controls](docs/DRAWING.md) · [Optional local relay](protocol/DRAWING-TUTOR.md)
+The demo uses geometry rules and written feedback. Your marks stay on your device. A separate regression suite covers 32 scripted inputs. The optional local relay has only been tested with simulated responses.
 
-The public demo uses geometry rules and authored feedback. Marks stay on this device. The 32 scripted inputs are regression checks separate from the model benchmark. Only simulated responses were tested for the experimental relay.
-
-For study notes, flashcards and quizzes from your own PDFs, lectures and videos, explore [Lynote AI Notes](https://lynote.ai/ai-notes).
-
-Also from the Lynote team: [**AI Tutor**](https://github.com/lynote-ai/ai-tutor), a study agent that asks before it acts. An Agent Skill whose permissions are a table, and a benchmark of what 19 models do when a student asks them to move an exam, wipe a history, or just give the answer.
-## More from Lynote
-
-We also built [Lynote AI Study Agent](https://github.com/lynote-ai/ai-study-agent), an open-source AI Tutor skill with a permission table that defines what it can do and when it needs to ask. The repo includes a benchmark of 19 models across 3,435 conversations. See what each model does when a student asks it to move an exam, clear their study history, or just give them the answer.
+[All four exercises](docs/DRAWING.md) · [Local relay](protocol/DRAWING-TUTOR.md)
 
 ## What is this?
 
-An AI tutor (or AI teacher) that writes, draws and erases on a whiteboard while it talks — and lets the student cut
-in — looks like a model capability. It isn't. It is a small protocol: the model streams drawing instructions as JSON,
-a browser plays them as handwriting, and when the student interrupts, the app sends the board back to the model.
+A model writes each step as JSON with an explanation and drawing instructions. A browser turns those instructions into handwriting, shapes and erasures. When a student interrupts, the protocol passes the current board and the question back to the model so it can continue on the same drawing.
 
-So any LLM can be the tutor. This repository is two things:
+- **Build an AI tutor.** Start with the [local player](#quickstart) and [drawing protocol](#how-it-works). Generating a new lesson requires your own model credentials.
+- **Reproduce the benchmark.** Test six models on eight math, science and economics scenarios with a fixed prompt, two reasoning settings and three repeats. [Read the method](docs/METHOD.md).
 
-- **A reference implementation** of that loop: the protocol, a whiteboard player, and a runner for Claude, Gemini and
-  DeepSeek.
-- **A benchmark** of how well they teach: same prompt, same eight scenarios (science, maths, economics), six models,
-  two thinking settings, three repeats. Every board is in this repo, and you can replay each one.
+## More from Lynote
 
-It is not a hosted tutoring app. The player replays recorded lessons; to generate new ones, run the benchmark runner
-with your own API key.
-
-## How this relates to OpenAI's Skydive
-
-Skydive (launched 2026-12-14) lets ChatGPT operate your Mac in real time and draw annotations over your screen while
-you talk to it. This project is not a Skydive alternative: it does not see your screen or control your computer.
-
-What they share is the interaction: an AI that draws while it explains, and that you can interrupt. Here that
-interaction is an open protocol for teaching. Any LLM streams drawing instructions as JSON, a browser plays them as
-handwriting on a whiteboard, and an interruption sends the board back to the model. Six models are benchmarked on it;
-the fastest starts drawing in under three seconds, and a lesson costs $0.002–$0.03 in API fees
-(see the [leaderboard](#leaderboard)).
-
-Lessons here are recorded and replayed; there is no live voice. Not affiliated with OpenAI.
+Turn PDFs, lectures and videos into notes, flashcards and quizzes with [Lynote AI Notes](https://lynote.ai/ai-notes). For a study agent that asks before acting, see [Lynote AI Study Agent](https://github.com/lynote-ai/ai-study-agent) and its evaluation of 19 models across 3,435 conversations.
 
 ## Compare the same question across models
 
@@ -102,6 +77,8 @@ Use desktop **Chrome or Edge**, select **Save as PDF**, and keep A4 landscape at
 
 ## Leaderboard
 
+The original six-model LLM benchmark covered 288 runs and 64 blind-reviewed boards. The main runs cost $3.84 and smoke tests cost $0.99, for a total of $4.83. [Browse the scores and recorded runs](https://molly554.github.io/whiteboard-ai-tutor/#benchmark) or [read the full report](docs/REPORT.md).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/leaderboard-dark.svg">
   <img src="docs/assets/leaderboard-light.svg" alt="Leaderboard: blind-review pass share, time to first stroke, cost per lesson" width="900">
@@ -109,16 +86,15 @@ Use desktop **Chrome or Edge**, select **Save as PDF**, and keep A4 landscape at
 
 | Model | Blind review: boards passed | Strict | First stroke (lesson, p50) | Cost per lesson | Main weakness |
 |---|---|---|---|---|---|
-| Gemini 4 Argon | **11 / 11** | 11 | 8.0 s | $0.0277 | slowest to start; price doubles on 2026-12-01 |
+| Gemini 4 Argon | **11 / 11** | 11 | 8.0 s | $0.0277 | highest cost per lesson in this sample |
 | Claude Haiku 5.5 | 9 / 11 | 9 | 12.9 s | $0.0019 | thinks even on the low setting, so it starts late |
 | Gemini 3.8 Flash | 8 / 11 | 8 | 3.4 s | $0.0080 | marks points off the curves, mislabels positions |
-| Claude Sonnet 5.5 | 7 / 11 | 5 | **2.8 s** | $0.0158 | cleanest layout, but the figure often contradicts the text |
+| Claude Sonnet 5.5 | 7 / 11 | 5 | 2.8 s | $0.0158 | cleanest layout, but the figure often contradicts the text |
 | DeepSeek V4 Pro | 5 / 10 | 4 | 3.8 s | $0.0064 | overprinted text, covered diagrams (thinking off) |
-| DeepSeek V4.1 Flash | 4 / 10 | 4 | 2.5 s | $0.0017 | 7 of 24 calls drew a blank board (thinking off) |
+| DeepSeek V4.1 Flash | 4 / 10 | 4 | **2.5 s** | $0.0017 | 7 of 24 calls drew a blank board (thinking off) |
 
 Latency and cost are for the low-thinking setting. "Strict" also fails boards where a marked point sits 20–35 px off
-the true intersection. Eleven boards per model is a small sample: the gap between the top and the bottom is clear, the
-order in the middle is not. See [Limitations](#limitations).
+the true intersection. With only 10 or 11 reviewed boards per model, small differences in pass rates are inconclusive. See [Limitations](#limitations).
 
 ## Same question, six models
 
@@ -145,8 +121,8 @@ All 64 reviewed boards, with verdicts and notes, are in the
 1. **The words are right; the pictures are wrong.** Of the 20 boards that failed, 12 failed because the figure
    contradicted the text: a season label on the wrong Earth, an equilibrium point drawn beside the intersection instead
    of on it. Written statements were almost never wrong.
-2. **There is no single winner.** Gemini 4 Argon drew the most accurate boards (11 / 11). Claude Sonnet 5.5 started
-   drawing first (2.8 s) and had the cleanest layout. Claude Haiku 5.5 was 8–15× cheaper than either and still
+2. **There is no single winner.** Gemini 4 Argon drew the most accurate boards (11 / 11). Claude Sonnet 5.5 had the cleanest layout
+   and took 2.8 seconds to start drawing. Claude Haiku 5.5 was 8–15× cheaper than either and still
    passed 9 / 11.
 3. **A cheap, fast model with thinking off can simply not follow the protocol.** DeepSeek V4.1 Flash returned
    instructions without the `op` field in 7 of 24 calls. They parse as JSON and draw nothing.
@@ -257,9 +233,7 @@ Setup, protocol draft, results and limits: [`docs/INTERACTIVE.md`](docs/INTERACT
 
 ## Round 2: speed and cost (December 2026)
 
-Eleven models, the same prompt and the same eight scenarios, three runs each (264 calls, $2.55). Reasoning was off or set
-to low. This round measures how long a student waits and what a lesson costs. **These boards have not been
-blind-reviewed, so none of them are on the leaderboard above.**
+This round measured wait times and cost across 11 models, eight scenarios and three runs per scenario (264 calls, $2.55). Reasoning was off or set to low. These runs are separate from the [original leaderboard](#leaderboard). The [Astra pilot](https://molly554.github.io/whiteboard-ai-tutor/results/astra/) later used 16 of these boards for blind AI review, eight each from GPT-6.2 Sol and Gemini 3.8 Flash.
 
 | Model | Boards that draw, as is | With the fallback below | First step ready, median | p90 | Lessons that pause midway | API cost per lesson |
 |---|--:|--:|--:|--:|--:|--:|
@@ -290,8 +264,9 @@ Raw calls, including per-chunk arrival times: [`results/runs/wb2.jsonl`](results
 
 ## Quickstart
 
-Look at the results in the [live gallery](https://molly554.github.io/whiteboard-ai-tutor/), or locally (no keys, no
-dependencies):
+### Replay lessons for free
+
+Open the [gallery](https://molly554.github.io/whiteboard-ai-tutor/) or run it locally with Python 3. You can replay lessons, compare boards and export PDFs without installing packages or supplying an API key.
 
 ```bash
 git clone https://github.com/molly554/whiteboard-ai-tutor.git
@@ -302,7 +277,9 @@ python serve.py            # then open http://localhost:8811/
 The gallery opens; click any board to watch it being written. `player/` also plays the eight scenarios and shows the
 linter output.
 
-Run a model yourself:
+### Generate new lessons with your own API key
+
+The smoke test and full benchmark below make paid requests. Run only the commands you need.
 
 ```bash
 pip install -r requirements.txt
@@ -312,7 +289,7 @@ export DEEPSEEK_API_KEY=...
 
 python bench/run.py preflight --via openrouter                     # free: checks keys, model ids, pinned providers
 python bench/run.py smoke --via openrouter --models sonnet-5.5     # 4 calls, a few cents
-python bench/run.py main --confirm --via openrouter                # the full matrix, about $4
+python bench/run.py main --confirm --via openrouter                # full matrix, billed by provider
 python bench/aggregate.py                                          # tables in results/summary.md
 ```
 
@@ -342,7 +319,7 @@ audit.html     the human-audit sheet
 
 ## Limitations
 
-- **Small review sample.** Eleven boards per model. 9 / 11, 8 / 11 and 7 / 11 are not distinguishable.
+- **Small review sample.** Each model had 10 or 11 reviewed boards. 9 / 11, 8 / 11 and 7 / 11 are not distinguishable.
 - **Final boards only.** The review looked at each finished board, plus the state before the largest erase on six
   boards. Intermediate states and animation pacing were not reviewed.
 - **One prompt.** The protocol is frozen at one wording, written in Chinese. Another wording could reorder the models.
@@ -356,6 +333,10 @@ audit.html     the human-audit sheet
   back to a generic cursive font, so a replay can look different from the reviewed board images, which were rendered
   on Windows.
 - **Prices move.** Costs are list prices on 2026-11-11.
+
+## How this relates to OpenAI's Skydive
+
+The shared idea is that a student can interrupt while the tutor draws and explains. The public lessons replay recorded steps. They have no live voice, screen access or computer control. This project is independent of OpenAI.
 
 ## Ideas worth testing next
 
@@ -383,4 +364,4 @@ Contributions to whiteboard animation, visual learning and educational AI are we
 
 ## Special Thanks
 
-Mozhenzhen: Stop overpaying for AI — compare prices, verify models & spot nerfed APIs for free at mozhenzhen.com(https://mozhenzhen.com/go/whiteboard-ai-tutor)
+[Mozhenzhen](https://mozhenzhen.com/go/whiteboard-ai-tutor) offers tools for comparing AI prices and checking which models an API serves.

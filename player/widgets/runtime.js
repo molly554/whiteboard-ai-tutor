@@ -12,20 +12,28 @@
  * This file only defines things. It uses globals of the player page (objs, layer, build, reveal, wait, anim,
  * validateOp, INSTANT, TOKEN, inStep, runningFlag, paused) at call time, never at load time.
  */
-const WIDGETS={};
+const WIDGETS=Object.create(null);
 const widgets=new Map();          // widget id → {id, kind, params, ids:Set, handles:[], step}
 const studentEvents=[];
 function registerWidget(kind,def){WIDGETS[kind]=def;}
 
 function widgetCheck(op){
-  if(typeof op.id!=='string'||!op.id)return 'missing id';
-  if(!WIDGETS[op.kind])return `unknown widget kind ${JSON.stringify(op.kind)}`;
+  if(typeof op.id!=='string'||!op.id.trim())return 'missing id';
+  if(typeof op.kind!=='string'||!WIDGETS[op.kind])return `unknown widget kind ${JSON.stringify(op.kind)}`;
   if(op.params!==undefined&&(typeof op.params!=='object'||op.params===null||Array.isArray(op.params)))return 'params must be an object';
+  const def=WIDGETS[op.kind];
+  for(const [key,v] of Object.entries(op.params||{})){
+    const valid=key==='show'?Array.isArray(v)&&v.every(part=>def.defaults.show.includes(part))
+      :key==='answered'?typeof v==='boolean'
+      :Object.hasOwn(def.validators,key)&&def.validators[key](v);
+    if(!valid)return `invalid ${op.kind} parameter ${key}`;
+  }
   return null;
 }
 
-function resetWidgets(){
-  widgets.clear();studentEvents.length=0;WD=null;
+function resetWidgets(keepEvents=false){
+  widgets.clear();WD=null;contacts.clear();
+  if(!keepEvents)studentEvents.length=0;
   const h=document.getElementById('hit');if(h)h.innerHTML='';
   const f=document.getElementById('fb');if(f){f.textContent='';f.className='';}
   renderEvents();
@@ -54,7 +62,7 @@ async function syncWidget(w,p,step,opts,tok){
     }
   }
   for(const id of [...w.ids])if(!seen.has(id)){const o=objs.get(id);if(o)o.g.remove();objs.delete(id);w.ids.delete(id);}
-  w.params=p;w.handles=r.handles||[];
+  if(!opts.preview){w.params=p;w.handles=r.handles||[];}
 }
 // like anim(), but keeps running while the lesson is paused (a student's answer is given while it waits)
 async function tween(ms,fn,tok){
@@ -65,30 +73,41 @@ async function morph(w,to,step,tok,ms,free){
   const def=WIDGETS[w.kind],from=w.params,run=free?tween:anim;
   const keys=(def.animate||[]).filter(k=>JSON.stringify(from[k])!==JSON.stringify(to[k])&&from[k]!==undefined&&to[k]!==undefined);
   if(keys.length&&w.ids.size&&!INSTANT){
-    await run(ms||700,k=>{const p={...to};keys.forEach(key=>{p[key]=lerpParam(def,key,from[key],to[key],k);});syncWidget(w,p,step,{reveal:false},tok);},tok);
+    await run(ms||700,k=>{const p={...to};keys.forEach(key=>{p[key]=lerpParam(def,key,from[key],to[key],k);});syncWidget(w,p,step,{preview:true},tok);},tok);
   }
 }
 async function doWidget(op,step,tok){
+  if(tok!==TOKEN)throw CANCEL;
   const def=WIDGETS[op.kind];
   let w=widgets.get(op.id);
+  const error=widgetCheck(op);
+  if(error||objs.has(op.id)||(w&&w.kind!==op.kind))throw new Error(error||'widget id conflict: '+op.id);
+  if(WD)cancelDrag();
   if(!w){w={id:op.id,kind:op.kind,params:{...def.defaults},ids:new Set(),handles:[],step};widgets.set(op.id,w);}
-  w.step=step;
+  w.step=step;w.busy=true;
   const fb=document.getElementById('fb');if(fb){fb.textContent='';fb.className='';}
   let to={...w.params,...(op.params||{})};
   if(def.normalize)to=def.normalize(to,op.params||{});   // e.g. named positions → numbers, a new question resets the old answer
   await morph(w,to,step,tok);
+  if(tok!==TOKEN)throw CANCEL;
   await syncWidget(w,to,step,{reveal:true},tok);
+  if(tok!==TOKEN)throw CANCEL;
+  w.busy=false;
   renderHandles();
   // a question waits for the student: reuse the "pause after this step" mechanism; the student resumes after reading the feedback
   if(to.ask&&!to.answered&&runningFlag&&!INSTANT)stepOnce=true;
 }
 
 /* ───────── handles: dragging once playback is idle ───────── */
+const contacts=new Set();
 const canInteract=()=>!inStep&&!(runningFlag&&!paused);
 let WD=null;
 function boardPt(ev){
-  const s=document.getElementById('board'),pt=s.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;
-  const r=pt.matrixTransform(s.getScreenCTM().inverse());return {x:r.x,y:r.y};
+  const s=document.getElementById('board'),matrix=s.getScreenCTM();
+  if(!matrix)return null;
+  const pt=s.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;
+  const r=pt.matrixTransform(matrix.inverse());
+  return Number.isFinite(r.x)&&Number.isFinite(r.y)?{x:r.x,y:r.y}:null;
 }
 function renderHandles(){
   const hit=document.getElementById('hit');hit.innerHTML='';
@@ -98,35 +117,87 @@ function renderHandles(){
     else e=mk('circle',{cx:g.cx,cy:g.cy,r:g.r||46,fill:'transparent'},hit);
     e.setAttribute('class','whit');
     e.addEventListener('pointerdown',ev=>{
-      if(!canInteract())return;
-      ev.preventDefault();document.getElementById('board').setPointerCapture?.(ev.pointerId);
-      WD={w,h,from:w.params[h.param]};
+      if(!canInteract()||w.busy||WD||contacts.size>1||ev.button!==0||ev.isPrimary===false)return;
+      ev.preventDefault();
+      try{document.getElementById('board').setPointerCapture?.(ev.pointerId);}
+      catch(err){if(err.name!=='NotFoundError')throw err;} // synthetic pointers have no capture
+      WD={w,h,initial:w.params,pointer:ev.pointerId,x:ev.clientX,y:ev.clientY,tok:TOKEN};
     });
   }
 }
+function cancelDrag(){
+  const drag=WD;WD=null;
+  if(!drag||!drag.moved||drag.tok!==TOKEN)return;
+  const {w,initial}=drag;
+  syncWidget(w,initial,w.step,{preview:true},drag.tok);
+  w.busy=false;
+}
+function dragTarget(drag,ev){
+  const {w,h,initial,x,y}=drag;
+  // Use CSS pixels before transforming into the board's viewBox.
+  if(Math.hypot(ev.clientX-x,ev.clientY-y)<5)return null;
+  const pt=boardPt(ev);
+  if(!pt)return null;
+  const value=h.value(pt,initial);
+  if(value==null||!WIDGETS[w.kind].validators[h.param](value))return null;
+  return {...initial,[h.param]:value};
+}
+function onDragMove(ev){
+  if(!WD||WD.pointer!==ev.pointerId)return;
+  if(!canInteract()||WD.tok!==TOKEN)return cancelDrag();
+  const {w,initial,tok}=WD,p=dragTarget(WD,ev);
+  if(!p&&!WD.moved)return;
+  WD.moved=true;w.busy=true;
+  syncWidget(w,p||initial,w.step,{preview:true},tok);
+}
+async function onDragEnd(ev){
+  if(!WD||WD.pointer!==ev.pointerId)return;
+  const {w,h,initial,tok}=WD;
+  if(!canInteract()||tok!==TOKEN)return cancelDrag();
+  const p=dragTarget(WD,ev);
+  if(!p)return cancelDrag();
+  const from=initial[h.param],to=p[h.param];
+  const res=h.onDrop?h.onDrop(p,{from,to}):null;
+  if(h.onDrop&&!res)return cancelDrag();
+  WD=null;w.busy=true;
+  // Record only the student's release point until the feedback has finished drawing.
+  const entry={seq:studentEvents.length+1,t:new Date().toLocaleTimeString('en-GB'),widget:w.id,kind:w.kind,event:'drag',param:h.param,from,to};
+  studentEvents.push(entry);
+  try{
+    await syncWidget(w,p,w.step,{},tok);
+    if(tok!==TOKEN)throw CANCEL;
+    if(res?.patch){
+      const target={...p,...res.patch};
+      await morph(w,target,w.step,tok,350,true);
+      if(tok!==TOKEN)throw CANCEL;
+      await syncWidget(w,target,w.step,{},tok);
+    }
+    if(tok!==TOKEN)throw CANCEL;
+    if(res?.result)entry.result=res.result;
+    entry.state=WIDGETS[w.kind].visible(w.params).state;
+    const fb=document.getElementById('fb');
+    if(res?.say&&fb){fb.textContent=(res.ok===true?'✓ ':res.ok===false?'✗ ':'')+res.say;fb.className=res.ok===true?'ok':res.ok===false?'bad':'';}
+    renderEvents();renderHandles();
+  }catch(e){if(e!==CANCEL)throw e;}
+  finally{w.busy=false;}
+}
 {
   const bs=document.getElementById('board');
-  bs.addEventListener('pointermove',ev=>{
-    if(!WD)return;
-    const v=WD.h.value(boardPt(ev),WD.w.params);
-    syncWidget(WD.w,{...WD.w.params,[WD.h.param]:v},WD.w.step,{reveal:false},TOKEN);
+  // A second touch can land outside the board. Keep both blocked until released.
+  window.addEventListener('pointerdown',ev=>{
+    contacts.add(ev.pointerId);
+    if(contacts.size>1)cancelDrag();
+  },true);
+  bs.addEventListener('pointermove',onDragMove);
+  window.addEventListener('pointerup',ev=>{contacts.delete(ev.pointerId);onDragEnd(ev);},true);
+  window.addEventListener('pointercancel',ev=>{
+    contacts.delete(ev.pointerId);
+    if(WD?.pointer===ev.pointerId)cancelDrag();
+  },true);
+  bs.addEventListener('lostpointercapture',ev=>{
+    if(WD?.pointer===ev.pointerId){contacts.delete(ev.pointerId);cancelDrag();}
   });
-  const up=async()=>{try{
-    if(!WD)return;
-    const {w,h,from}=WD;WD=null;
-    const to=w.params[h.param],def=WIDGETS[w.kind];
-    const res=h.onDrop?h.onDrop(w.params,{from,to}):null;
-    const ev={t:new Date().toLocaleTimeString('en-GB'),widget:w.id,kind:w.kind,event:'drag',param:h.param,from,to};
-    if(res&&res.result)ev.result=res.result;
-    ev.state=def.summary?def.summary(w.params):undefined;
-    studentEvents.push(ev);renderEvents();
-    const fb=document.getElementById('fb');
-    if(res&&res.say){fb.textContent=(res.ok===true?'✓ ':res.ok===false?'✗ ':'')+res.say;fb.className=res.ok===true?'ok':res.ok===false?'bad':'';}
-    if(res&&res.patch){const to2={...w.params,...res.patch};await morph(w,to2,w.step,TOKEN,350,true);await syncWidget(w,to2,w.step,{reveal:false},TOKEN);
-      ev.state=def.summary?def.summary(w.params):undefined;renderEvents();}
-    renderHandles();
-  }catch(e){if(e!==CANCEL)throw e;}};
-  bs.addEventListener('pointerup',up);bs.addEventListener('pointercancel',up);
+  window.addEventListener('blur',()=>{contacts.clear();cancelDrag();});
   setInterval(()=>document.body.classList.toggle('canDrag',canInteract()),150);
 }
 function renderEvents(){
@@ -135,9 +206,27 @@ function renderEvents(){
   box.style.display=studentEvents.length?'block':'none';
   p.textContent=studentEvents.slice(-8).reverse().map(e=>JSON.stringify(e)).join('\n');
 }
+// A continuation starts on the already-rendered *post*-drag board. Rebuild the
+// event from that board instead of trusting an embedded copy of its solution.
+function restoreStudentEvents(events){
+  const restored=events.map(({widget,event,param,from,to},i)=>{
+    const w=widgets.get(widget);
+    if(!w||w.busy||event!=='drag'||!w.handles.some(h=>h.param===param)||
+       !Number.isFinite(from)||!Number.isFinite(to)||!WIDGETS[w.kind].validators[param](from)||
+       !WIDGETS[w.kind].validators[param](to))throw new Error('invalid widget event: '+widget);
+    return {seq:i+1,widget,kind:w.kind,event,param,from,to,state:WIDGETS[w.kind].visible(w.params).state};
+  });
+  studentEvents.splice(0,studentEvents.length,...restored);renderEvents();
+}
 function widgetState(){
-  return {
-    widgets:[...widgets.values()].map(w=>({id:w.id,kind:w.kind,params:(WIDGETS[w.kind].publicParams?WIDGETS[w.kind].publicParams(w.params):w.params),state:WIDGETS[w.kind].summary?WIDGETS[w.kind].summary(w.params):undefined})),
-    student_events:studentEvents.slice(-10)
-  };
+  const visible=[];
+  for(const w of widgets.values()){
+    if(w.busy||[...w.ids].some(id=>!objs.has(id)||objs.get(id).erasing))continue;
+    visible.push({id:w.id,kind:w.kind,...WIDGETS[w.kind].visible(w.params)});
+  }
+  // A caller retaining a snapshot must not see a later answer through shared references.
+  return JSON.parse(JSON.stringify({
+    widgets:visible,student_events:studentEvents.slice(-10),
+    student_events_total:studentEvents.length,student_events_truncated:studentEvents.length>10
+  }));
 }

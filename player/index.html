@@ -97,6 +97,7 @@ svg#board{touch-action:none}
 
 <svg id="meas" width="1600" height="900" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:-9999px;top:0"></svg>
 
+<script src="lessons.js"></script>
 <script src="widgets/runtime.js"></script>
 <script src="widgets/supply-demand.js"></script>
 <script src="widgets/seasons.js"></script>
@@ -229,7 +230,7 @@ function addStroke(o,d,col,w,opts,hide){
 }
 function build(op,parent,step,hide){
   const g=mk('g',{'data-id':op.id},parent);
-  const o={id:op.id,op:op.op,spec:op,step,g,texts:[],strokes:[]};
+  const o={id:op.id,op:op.op,spec:op,step,g,presented:!hide,texts:[],strokes:[]};
   const col=COLORS[op.color||'ink'];
   if(op.op==='write'){
     const size=op.size||40,lines=String(op.text).split('\n'),mid=op.anchor==='middle';
@@ -296,7 +297,7 @@ function pen(x,y,col){const p=$('#pen');p.style.display='';p.setAttribute('trans
 const hidePen=()=>{$('#pen').style.display='none';};
 
 async function reveal(o,tok){
-  if(INSTANT)return;
+  if(INSTANT){o.presented=true;return;}
   const col=COLORS[o.spec.color||'ink'];
   for(const t of o.texts){
     const b=t._bb,cjk=/[㐀-鿿]/.test(t.textContent);
@@ -318,17 +319,20 @@ async function reveal(o,tok){
     s.heads.forEach(h=>h.setAttribute('opacity',1));
     if(s.fillEl)await anim(300,k=>s.fillEl.setAttribute('fill-opacity',0.2*k),tok);
   }
+  o.presented=true;
   hidePen();
 }
 
 /* ───────── board state ───────── */
 const objs=new Map();
-function resetBoard(){
+function resetBoard(keepEvents=false){
   TOKEN++;runningFlag=false;inStep=false;finished=false;stepOnce=false;
-  layer.innerHTML='';defs.innerHTML='';objs.clear();hidePen();resetWidgets();
+  layer.innerHTML='';defs.innerHTML='';objs.clear();hidePen();resetWidgets(keepEvents);
+  $('#statebox').style.display='none';$('#statetxt').value='';
 }
 async function doErase(op,tok){
   const tg=eraseTargets(op,objs);
+  for(const o of tg)o.erasing=true;
   let flash=null;
   if(op.region&&!INSTANT)flash=mk('rect',{x:op.region.x,y:op.region.y,width:op.region.w,height:op.region.h,fill:'#7aa7ff','fill-opacity':.15,stroke:'#7aa7ff','stroke-dasharray':'8 6','stroke-width':3},layer);
   await anim(500,k=>tg.forEach(o=>{o.g.style.opacity=1-k;}),tok);
@@ -350,20 +354,17 @@ function getState(){
     script:S?S.entry.id:null,
     atStep:cursor,
     midStep:inStep,
-    objects:[...objs.values()].map(o=>{
-      const r={id:o.id,type:o.op,bbox:[o.bb.x,o.bb.y,o.bb.w,o.bb.h].map(Math.round),color:o.spec.color||'ink',step:o.step};
-      if(o.spec.text)r.text=o.spec.text;
-      return r;
-    }),
+    objects:[...objs.values()].map(visibleObject).filter(Boolean),
     ...widgetState()
   };
 }
 
 /* ───────── loading scripts ───────── */
-let INDEX=[],S=null,cursor=0;
+let INDEX=[],S=null,cursor=0,loadSequence=0;
 async function fetchJSON(f){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);try{const r=await fetch(f,{signal:controller.signal});if(!r.ok)throw new Error(f+' → '+r.status);return await r.json();}finally{clearTimeout(timer);}}
 async function loadSteps(entry){
   const j=await fetchJSON(BASE+entry.file);
+  if(j.mode==='short')checkShortLesson(j.steps);
   if(j.mode==='continue'){
     const be=INDEX.find(e=>e.id===j.base),bj=await fetchJSON(BASE+be.file),at=j.atStep|0;
     return {steps:bj.steps.slice(0,at).map(s=>({...s,src:'base'})).concat((j.steps||[]).map(s=>({...s,src:'cont'}))),
@@ -371,29 +372,47 @@ async function loadSteps(entry){
   }
   return {steps:(j.steps||[]).map(s=>({...s,src:'main'})),question:entry.question||j.title||'',atStep:0,cont:false};
 }
-async function prepareBoard(){
-  resetBoard();
+async function prepareBoard(keepEvents=false){
+  resetBoard(keepEvents);
   cursor=0;
   const tok=TOKEN;
   if(S.atStep){
     INSTANT=true;
     for(let i=0;i<S.atStep;i++)for(const op of S.steps[i].ops||[])await doOp(op,i+1,tok);
     INSTANT=false;cursor=S.atStep;
+    if(S.events&&!keepEvents)restoreStudentEvents(S.events);
   }
   $('#stitle').textContent=S.atStep?tr(`Board shown up to step ${S.atStep}; the continuation plays next`,`已显示前 ${S.atStep} 步的白板，接下来播放续讲`):'';
   $('#say').textContent='';
   renderChips();syncBtn();
 }
 async function loadEntry(id){
+  const sequence=++loadSequence;
   setLoading(true);
   try{
     const entry=INDEX.find(e=>e.id===id);
     if(!entry)throw new Error('Unknown lesson');
     const L=await loadSteps(entry);
+    if(sequence!==loadSequence)return;
     S={entry,...L};
     $('#q').textContent=tr('The question: ','问题：')+(S.question||'');
-    await prepareBoard();if(!PDF_RENDER)runLintUI();updateLanguageLink();setLoading(false);
-  }catch(err){loadError(err);}
+    await prepareBoard();
+    if(sequence!==loadSequence)return;
+    $('#sel').value=id;
+    const url=new URL(location.href);
+    if(!url.searchParams.has('run')&&!PDF_RENDER){
+      url.searchParams.set('s',id);
+      history.replaceState(history.state,'',url);
+    }
+    if(!PDF_RENDER)runLintUI();
+    updateLanguageLink();setLoading(false);
+  }catch(err){
+    if(sequence!==loadSequence)return;
+    if(!S){loadError(err);return;}
+    $('#sel').value=S.entry.id;setLoading(false);
+    const notice=$('#status');notice.hidden=false;notice.className='error';
+    notice.textContent=tr('Could not switch lessons. Your previous lesson is still open.','切课失败，已保留原课。');
+  }
 }
 
 /* ───────── playback controls ───────── */
@@ -440,14 +459,15 @@ $('#play').onclick=async()=>{
 };
 $('#next').onclick=async()=>{
   if(!S)return;
+  if(!runningFlag&&cursor>=S.steps.length)await prepareBoard();
   stepOnce=true;
-  if(!runningFlag){if(cursor>=S.steps.length)await prepareBoard();start();}
+  if(!runningFlag)start();
   else{paused=false;syncBtn();}
 };
 $('#replay').onclick=async()=>{if(!S)return;await prepareBoard();start();};
 $('#finish').onclick=async()=>{
   if(!S)return;
-  await prepareBoard();
+  await prepareBoard(true);
   const tok=TOKEN;INSTANT=true;
   for(let i=cursor;i<S.steps.length;i++)for(const op of S.steps[i].ops||[])await doOp(op,i+1,tok);
   INSTANT=false;cursor=S.steps.length;finished=true;renderChips();syncBtn();
@@ -459,7 +479,7 @@ document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/SELECT|TEXTAREA|I
 $('#export').onclick=()=>{
   const st=getState(),box=$('#statebox');
   $('#statetxt').value=JSON.stringify(st,null,1);
-  $('#statehint').textContent=st.midStep?tr('A step is still being drawn. Turn off Auto-advance and export after the step finishes.','当前步骤仍在绘制，请关闭自动播放下一步，在步骤结束后导出。'):tr(`Steps 1–${st.atStep} have been played.`,`已播放 ${st.atStep} 步。`);
+  $('#statehint').textContent=st.midStep?tr('Drawing in progress. Only finished objects and complete lines are included.','正在绘制，仅包含已画完的图形和完整显示的文字行。'):tr(`Steps 1–${st.atStep} have been played.`,`已播放 ${st.atStep} 步。`);
   box.style.display='block';
   if(navigator.clipboard)navigator.clipboard.writeText($('#statetxt').value).catch(()=>{});
 };
@@ -566,9 +586,12 @@ async function stepsFromRun(obj,scenario){
   return {steps:(obj.steps||[]).map(s=>({...s,src:'main'})),atStep:0,cont:false};
 }
 async function loadRun(runId,scenario,dir){
-  const obj=await fetchJSON(BASE+'results/'+(dir||'')+'scripts/'+runId+'.json');
-  const L=await stepsFromRun(obj,scenario);
-  S={entry:{id:runId,title:obj.title||''},question:INDEX.find(e=>e.id===scenario)?.question||obj.title||'',...L};
+  const obj=await fetchJSON(BASE+'results/'+(dir==='widgets'?'widgets/':dir||'')+'scripts/'+runId+'.json');
+  const isWidget=dir==='widgets/'||dir==='widgets';
+  const L=isWidget
+    ? widgetReplay(await fetchJSON(BASE+'scenarios/widget-contexts.json'),runId,scenario,obj)
+    : await stepsFromRun(obj,scenario);
+  S={entry:{id:runId,title:obj.title||''},...L,question:L.question||INDEX.find(e=>e.id===scenario)?.question||obj.title||''};
   await prepareBoard();
   return S;
 }
@@ -727,9 +750,14 @@ async function lintToFile(phases,outName){const rows=await lintRuns(phases);awai
     const sc=INDEX.find(e=>e.id===qp.get('sc'));
     await loadRun(qp.get('run'),qp.get('sc')||'',qp.get('dir')||'');   // dir=widgets/ replays the widget experiment
     $('#sel').style.display='none';
-    $('#q').textContent=sc?tr('The question: ','问题：')+sc.question:'';
+    $('#q').textContent=S.events?tr('The question: ','问题：')+S.question:sc?tr('The question: ','问题：')+sc.question:'';
     $('#run-info').textContent=tr('Run: ','原始生成记录：')+qp.get('run');
-    if(!PDF_RENDER)runLintUI();
+    if(!PDF_RENDER){
+      runLintUI();
+      if(S.events&&LASTLINT.hard.some(issue=>issue.code==='DUP_ID'&&issue.ids.includes('title'))){
+        $('#run-info').textContent+=tr(' · Duplicate title skipped. Original retained.',' · 已跳过重复标题并保留原标题。');
+      }
+    }
     if(PDF_RENDER){renderChips();syncBtn();}else if(qp.get('board')||matchMedia('(prefers-reduced-motion: reduce)').matches){await finishBoard();renderChips();syncBtn();$('#stitle').textContent=tr('Finished board','最终白板');}else{renderChips();syncBtn();start();}   // a replay starts playing by itself
   }else await loadEntry(first);
   if(!$('#status').classList.contains('error'))setLoading(false);

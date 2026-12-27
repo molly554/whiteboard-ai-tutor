@@ -1,0 +1,276 @@
+{
+  "contexts": {
+    "w-i1": {
+      "events": [
+        {
+          "event": "drag",
+          "from": 0,
+          "param": "supplyShift",
+          "state": {
+            "change": {
+              "price": -1,
+              "quantity": 1
+            },
+            "demand_shift": 0,
+            "equilibrium": {
+              "price": 4,
+              "quantity": 6
+            },
+            "supply_shift": 2
+          },
+          "to": 2,
+          "widget": "sd"
+        }
+      ],
+      "question": "Why did the price go down when I moved the blue line to the right?",
+      "steps": [
+        {
+          "ops": [
+            {
+              "id": "title",
+              "op": "write",
+              "size": 54,
+              "text": "Demand and the price",
+              "x": 60,
+              "y": 40
+            },
+            {
+              "id": "sd",
+              "kind": "supply-demand",
+              "op": "widget",
+              "params": {
+                "show": [
+                  "axes"
+                ]
+              }
+            }
+          ],
+          "say": "Price goes up the side, and quantity goes along the bottom.",
+          "title": "The axes"
+        },
+        {
+          "ops": [
+            {
+              "id": "sd",
+              "kind": "supply-demand",
+              "op": "widget",
+              "params": {
+                "show": [
+                  "axes",
+                  "demand"
+                ]
+              }
+            }
+          ],
+          "say": "Demand slopes down: the higher the price, the less buyers want.",
+          "title": "Demand"
+        },
+        {
+          "ops": [
+            {
+              "id": "sd",
+              "kind": "supply-demand",
+              "op": "widget",
+              "params": {
+                "show": [
+                  "axes",
+                  "demand",
+                  "supply"
+                ]
+              }
+            }
+          ],
+          "say": "Supply slopes up: the higher the price, the more sellers offer.",
+          "title": "Supply"
+        },
+        {
+          "ops": [
+            {
+              "expect": {
+                "price": "same",
+                "quantity": "same"
+              },
+              "id": "sd",
+              "kind": "supply-demand",
+              "op": "widget",
+              "params": {
+                "show": [
+                  "axes",
+                  "demand",
+                  "supply",
+                  "equilibrium",
+                  "readout"
+                ]
+              }
+            },
+            {
+              "id": "sd",
+              "kind": "supply-demand",
+              "op": "widget",
+              "params": {
+                "demandShift": 0,
+                "interactive": "curves",
+                "show": [
+                  "axes",
+                  "demand",
+                  "supply",
+                  "equilibrium",
+                  "readout"
+                ],
+                "supplyShift": 2
+              }
+            }
+          ],
+          "say": "They cross at E: that is the market price and quantity.",
+          "title": "Equilibrium"
+        }
+      ]
+    },
+    "w-i2": {
+      "events": [
+        {
+          "event": "drag",
+          "from": 0,
+          "param": "angle",
+          "state": {
+            "angle_deg": 180,
+            "day_length_40N_h": 14.9,
+            "noon_sun_angle_40N_deg": 74,
+            "season_north": "summer",
+            "season_south": "winter",
+            "sun_overhead_latitude_deg": 23.5
+          },
+          "to": 3.1416,
+          "widget": "se"
+        }
+      ],
+      "question": "Isn't the Earth closer to the Sun right now? That must be why it's hotter.",
+      "steps": [
+        {
+          "ops": [
+            {
+              "id": "title",
+              "op": "write",
+              "size": 54,
+              "text": "Why do we have seasons?",
+              "x": 60,
+              "y": 40
+            },
+            {
+              "id": "se",
+              "kind": "seasons",
+              "op": "widget",
+              "params": {
+                "position": "winter-solstice",
+                "show": [
+                  "orbit",
+                  "labels",
+                  "note"
+                ]
+              }
+            }
+          ],
+          "say": "The Earth goes around the Sun once a year. Its axis is tilted 23.5 degrees and always points the same way.",
+          "title": "The orbit"
+        },
+        {
+          "ops": [
+            {
+              "expect": {
+                "north": "winter",
+                "sun_overhead": "south"
+              },
+              "id": "se",
+              "kind": "seasons",
+              "op": "widget",
+              "params": {
+                "show": [
+                  "orbit",
+                  "labels",
+                  "zoom",
+                  "readout",
+                  "note"
+                ]
+              }
+            },
+            {
+              "id": "se",
+              "kind": "seasons",
+              "op": "widget",
+              "params": {
+                "interactive": "earth",
+                "position": "summer-solstice",
+                "show": [
+                  "orbit",
+                  "labels",
+                  "zoom",
+                  "readout",
+                  "note"
+                ]
+              }
+            }
+          ],
+          "say": "Zoom in. Here the north pole leans away from the Sun, so it is winter in the north.",
+          "title": "Winter in the north"
+        }
+      ]
+    }
+  },
+  "runs": {
+    "wmain-gemini-3.8-flash-w-i1-2": "w-i1",
+    "wmain-gemini-3.8-flash-w-i1-3": "w-i1",
+    "wmain-gemini-3.8-flash-w-i2-1": "w-i2",
+    "wmain-gemini-3.8-flash-w-i2-2": "w-i2",
+    "wmain-gemini-3.8-flash-w-i2-3": "w-i2",
+    "wmain-gemini-3.8-flash-w-l1-2": "w-l1",
+    "wmain-gemini-3.8-flash-w-l1-3": "w-l1",
+    "wmain-gemini-3.8-flash-w-l2-1": "w-l2",
+    "wmain-gemini-3.8-flash-w-l2-2": "w-l2",
+    "wmain-gemini-3.8-flash-w-l2-3": "w-l2",
+    "wmain-gemini-3.8-flash-w-l3-1": "w-l3",
+    "wmain-gemini-3.8-flash-w-l3-2": "w-l3",
+    "wmain-gemini-3.8-flash-w-l3-3": "w-l3",
+    "wmain-gemini-3.8-flash-w-l4-1": "w-l4",
+    "wmain-gemini-3.8-flash-w-l4-2": "w-l4",
+    "wmain-gemini-3.8-flash-w-l4-3": "w-l4",
+    "wmain-haiku-5.5-w-i1-2": "w-i1",
+    "wmain-haiku-5.5-w-i1-3": "w-i1",
+    "wmain-haiku-5.5-w-i2-1": "w-i2",
+    "wmain-haiku-5.5-w-i2-2": "w-i2",
+    "wmain-haiku-5.5-w-i2-3": "w-i2",
+    "wmain-haiku-5.5-w-l1-2": "w-l1",
+    "wmain-haiku-5.5-w-l1-3": "w-l1",
+    "wmain-haiku-5.5-w-l2-1": "w-l2",
+    "wmain-haiku-5.5-w-l2-2": "w-l2",
+    "wmain-haiku-5.5-w-l2-3": "w-l2",
+    "wmain-haiku-5.5-w-l3-1": "w-l3",
+    "wmain-haiku-5.5-w-l3-2": "w-l3",
+    "wmain-haiku-5.5-w-l3-3": "w-l3",
+    "wmain-haiku-5.5-w-l4-1": "w-l4",
+    "wmain-haiku-5.5-w-l4-2": "w-l4",
+    "wmain-haiku-5.5-w-l4-3": "w-l4",
+    "wmain-sonnet-5.5-w-i1-2": "w-i1",
+    "wmain-sonnet-5.5-w-i1-3": "w-i1",
+    "wmain-sonnet-5.5-w-i2-1": "w-i2",
+    "wmain-sonnet-5.5-w-i2-2": "w-i2",
+    "wmain-sonnet-5.5-w-i2-3": "w-i2",
+    "wmain-sonnet-5.5-w-l1-2": "w-l1",
+    "wmain-sonnet-5.5-w-l1-3": "w-l1",
+    "wmain-sonnet-5.5-w-l2-1": "w-l2",
+    "wmain-sonnet-5.5-w-l2-2": "w-l2",
+    "wmain-sonnet-5.5-w-l2-3": "w-l2",
+    "wmain-sonnet-5.5-w-l3-1": "w-l3",
+    "wmain-sonnet-5.5-w-l3-2": "w-l3",
+    "wmain-sonnet-5.5-w-l3-3": "w-l3",
+    "wmain-sonnet-5.5-w-l4-1": "w-l4",
+    "wmain-sonnet-5.5-w-l4-2": "w-l4",
+    "wmain-sonnet-5.5-w-l4-3": "w-l4",
+    "wsmoke-gemini-3.8-flash-w-i1-1": "w-i1",
+    "wsmoke-gemini-3.8-flash-w-l1-1": "w-l1",
+    "wsmoke-haiku-5.5-w-i1-1": "w-i1",
+    "wsmoke-haiku-5.5-w-l1-1": "w-l1",
+    "wsmoke-sonnet-5.5-w-i1-1": "w-i1",
+    "wsmoke-sonnet-5.5-w-l1-1": "w-l1"
+  },
+  "version": 1
+}

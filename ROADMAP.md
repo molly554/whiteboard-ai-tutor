@@ -1,5 +1,13 @@
 # Roadmap
 
+## v0.4.1 — Reliable widget playback
+
+- Cancel incomplete drags safely and keep seasonal feedback consistent with the displayed position.
+- Restore the starting board of each recorded widget interruption and export only revealed content.
+- Check reference lessons, widget interactions, model comparisons and v1 PDF previews without calling a model.
+
+See the [supply shift replay](https://molly554.github.io/whiteboard-ai-tutor/player/?dir=widgets/&sc=w-i1&run=wsmoke-sonnet-5.5-w-i1-1) and [release notes](CHANGELOG.md).
+
 ## v0.4.0 — Interactive widgets (experiment)
 
 - Figures the player computes from a few parameters and the student can drag; answers judged by code; student actions reported as structured events.

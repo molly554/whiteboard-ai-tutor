@@ -215,10 +215,13 @@ figure is a *widget* that the player computes, and the student can drag?
 - A `widget` operation (a protocol v1.1 draft) names a figure and its parameters, for example
   `{"op": "widget", "kind": "supply-demand", "params": {"demandShift": 2}}`. The player works out every coordinate, label
   and readout. It lowers to ordinary v1 operations, so playback, the linter and the recordings are unchanged.
-- When playback is idle the student can drag a curve or the Earth, or answer a question by dragging a dot. Code judges the
-  answer and records each action as a structured event that is reported with the board state.
+- When playback is idle, drag a curve, move the Earth or answer a question by dragging a dot. The player checks
+  the drop locally. A tap or cancelled drag leaves the previous answer in place.
 - Two widgets exist so far (supply and demand, seasons), written by hand, with four example lessons:
   [try them](https://molly554.github.io/whiteboard-ai-tutor/player/?s=w2-predict-equilibrium.en).
+- [Replay a student interruption](https://molly554.github.io/whiteboard-ai-tutor/player/?dir=widgets/&sc=w-i1&run=wsmoke-sonnet-5.5-w-i1-1).
+  The student moved supply right by 2. The replay restores that board before explaining why price fell to 4 and quantity rose to 6.
+  This is a recording. The web demo makes no model calls. PDF preview is available for the original v1 lessons only.
 - In a small follow-up run (3 models, 6 tasks, 54 calls, $0.37) every output parsed and passed the schema check, and the
   models chose the right widget, or none for a topic no widget covers. Two hand-written widgets and 54 calls say nothing
   about other topics or models, and nothing about whether dragging helps anyone learn. These calls are not part of the 288

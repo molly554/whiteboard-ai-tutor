@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.4.1 — 2026-12-26
+
+### More reliable widget playback
+
+- Commit a drag only on a valid release. A tap, second touch or cancelled drag leaves the previous position and answer intact.
+- Restore the original board and student action before replaying a recorded widget interruption. [Replay the supply shift](https://molly554.github.io/whiteboard-ai-tutor/player/?dir=widgets/&sc=w-i1&run=wsmoke-sonnet-5.5-w-i1-1). The supply curve has already moved right by 2, so the price is 4 and the quantity is 6.
+- Keep unfinished content out of board exports. Preserve the current round's action history when viewing the finished board. Fix seasonal feedback, lesson selection after refresh and single-step playback at the end of a lesson.
+- Add regression checks that run without model calls. The original recordings, scores and leaderboard are unchanged.
+
+### 中文说明
+
+- 有效拖动并松手后才提交。轻点、第二指介入或拖动取消时，保留原位置和原作答状态。
+- 互动续讲先还原打断时的白板和学生操作。[回放供给曲线移动后的讲解](https://molly554.github.io/whiteboard-ai-tutor/player/?dir=widgets/&sc=w-i1&run=wsmoke-sonnet-5.5-w-i1-1&lang=zh)。供给曲线已右移 2，均衡价格为 4，数量为 6。
+- 导出时排除尚未画完的内容，查看课程终图时保留本轮操作记录。修正四季反馈、切课刷新和播完后的单步播放。
+- 新增无需调用模型的回归检查，原始录制、评分和排行榜保持不变。
+
 ## v0.4.0 — 2026-11-26
 
 ### Interactive widgets (experiment)

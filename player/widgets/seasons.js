@@ -6,6 +6,7 @@
 (function(){
 const EPS=23.5*Math.PI/180,TWO=2*Math.PI,CITY=40*Math.PI/180,OC={x:560,y:480,rx:360,ry:122};
 const SPECIAL=[{th:0,k:'winter'},{th:1.5*Math.PI,k:'spring'},{th:Math.PI,k:'summer'},{th:0.5*Math.PI,k:'autumn'}];
+const POSITIONS={'winter-solstice':0,'spring-equinox':1.5*Math.PI,'summer-solstice':Math.PI,'autumn-equinox':0.5*Math.PI};
 const SEASON_AT={0:'winter',[1.5*Math.PI]:'spring',[Math.PI]:'summer',[0.5*Math.PI]:'autumn'};
 const OPP={winter:'summer',summer:'winter',spring:'autumn',autumn:'spring'};
 const norm=a=>{a=((a%TWO)+TWO)%TWO;return a<1e-9?TWO:a;};
@@ -16,6 +17,11 @@ const seasonN=th=>SEASON_AT[nearest(th).th];
 const dg=r=>r*180/Math.PI;
 const ep=th=>({x:OC.x+OC.rx*Math.cos(th),y:OC.y+OC.ry*Math.sin(th)});
 function dayLen(phi,d){const x=Math.max(-1,Math.min(1,-Math.tan(phi)*Math.tan(d)));return 24/Math.PI*Math.acos(x);}
+function cityReadings(th){
+  const d=decl(th);
+  return {elev:Math.round(90-Math.abs(dg(CITY)-dg(d))),hrs:Math.round(dayLen(CITY,d)*10)/10};
+}
+const exact=(th,at)=>adiff(th,at)<1e-9;
 const T=(id,x,by,text,o={})=>{const size=o.size||34;return {op:'write',id,x,y:by-0.82*size,text,size,color:o.color,anchor:o.anchor};};
 const LN=(id,x1,y1,x2,y2,o={})=>({op:'line',id,x1,y1,x2,y2,color:o.color,width:o.w||5,arrow:o.arrow||false,dash:o.dash});
 const ALL=['orbit','labels','zoom','readout','note'];
@@ -29,9 +35,9 @@ const TXT={
   overhead:l=>'Sun overhead: '+l,hemi:(n,s)=>`North: ${n}\nSouth: ${s}`,
   cityInfo:(e,h)=>`A city at 40°N\nNoon Sun angle ${e.toFixed(0)}°\nDay length ${h.toFixed(1)} h`,
   at:n=>'(exactly at the '+n+')',spName:{winter:'winter solstice',spring:'spring equinox',summer:'summer solstice',autumn:'autumn equinox'},
-  okN:'Right. Here the north pole tilts toward the Sun, so it is summer in the north (and winter in the south). In the zoom, the 40°N city gets the highest noon Sun and the longest day.',
+  okN:'Right. Here the north pole tilts toward the Sun, so it is summer in the north and winter in the south.',
   okS:'Right. Here the south pole tilts toward the Sun, so it is summer in the south (and winter in the north): the two hemispheres have opposite seasons.',
-  eqn:(l,isEq)=>`Here the Sun is overhead at ${l}${isEq?'':', not far from the equator'}: the axis tilts neither clearly toward nor away from the Sun. This is spring or autumn, not summer. Summer needs the position where a pole tilts most toward the Sun.`,
+  eqn:(l,isEq)=>`Here the Sun is overhead at ${l}${isEq?'':', not far from the equator'}. This is spring or autumn. For summer, move the Earth until that hemisphere tilts more toward the Sun.`,
   oppN:'The opposite: the north pole tilts away from the Sun, so it is winter in the north and summer in the south. Seasons are not set by distance from the Sun (it is almost constant on this orbit) but by the axis tilt.',
   oppS:'That is summer in the north and winter in the south. For summer in the south, put the Earth where the south pole tilts toward the Sun — on the other side of the orbit.'},
 };
@@ -44,26 +50,49 @@ function classify(p){
   if(ok)say=a.fork==='N'?t.okN:t.okS;
   else if(eqn)say=t.eqn(latName(d,t),Math.abs(dg(d))<0.5);
   else say=a.fork==='N'?t.oppN:t.oppS;
+  const {elev,hrs}=cityReadings(th);
+  say+=` At 40°N the noon Sun is ${elev}° above the horizon, with ${hrs.toFixed(1)} h of daylight.`;
+  if(exact(th,Math.PI))say+=' At the northern summer solstice this city has its highest noon Sun and longest day.';
   return {say,ok,patch:{answered:ok},result:{matched:z.k,correct:ok}};
 }
 
 registerWidget('seasons',{
   defaults:{show:ALL,angle:0,interactive:'earth',ask:null,answered:false},
+  validators:{
+    angle:Number.isFinite,position:v=>typeof v==='string'&&Object.hasOwn(POSITIONS,v),
+    interactive:v=>v==='earth'||v==='none',ask:v=>v===null||v==='north-summer'||v==='south-summer'
+  },
   animate:['angle'],
-  publicParams(p){const q={...p},names={0:'winter-solstice',[1.5*Math.PI]:'spring-equinox',[Math.PI]:'summer-solstice',[0.5*Math.PI]:'autumn-equinox'};
-    for(const a in names)if(Math.abs(norm(p.angle)-norm(+a))<0.01){q.position=names[a];delete q.angle;}return q;},
+  publicParams(p){
+    const q={show:p.show,interactive:p.interactive,ask:p.ask,answered:p.answered,angle:p.angle};
+    if(!p.show.includes('orbit'))delete q.angle;
+    else if((!p.ask&&p.show.includes('labels'))||((!p.ask||p.answered)&&p.show.includes('readout'))){
+      for(const [name,a] of Object.entries(POSITIONS))if(exact(p.angle,a)){q.position=name;delete q.angle;break;}
+    }
+    return q;
+  },
   normalize(to,given){
-    if(given.position!==undefined){const a={'winter-solstice':0,'spring-equinox':1.5*Math.PI,'summer-solstice':Math.PI,'autumn-equinox':0.5*Math.PI}[given.position];if(a!==undefined)to.angle=a;}
+    if(given.position!==undefined)to.angle=POSITIONS[given.position];
     delete to.position;
     if(given.ask){to.answered=false;}
     return to;},
   lerp(key,a,b,k){if(key==='angle'){const d=((b-a+Math.PI)%TWO+TWO)%TWO-Math.PI;return a+d*k;}},
   summary(p){
-    const th=p.angle,d=decl(th),r=v=>Math.round(v*10)/10,sN=seasonN(th);
+    const th=p.angle,d=decl(th),r=v=>Math.round(v*10)/10,sN=seasonN(th),{elev,hrs}=cityReadings(th);
     const o={angle_deg:Math.round(dg(norm(th))%360),sun_overhead_latitude_deg:r(dg(d)),season_north:sN,season_south:OPP[sN],
-      noon_sun_angle_40N_deg:Math.round(90-Math.abs(dg(CITY)-dg(d))),day_length_40N_h:r(dayLen(CITY,d))};
+      noon_sun_angle_40N_deg:elev,day_length_40N_h:hrs};
     if(p.ask){o.ask=p.ask;o.answered=!!p.answered;}
     return o;
+  },
+  visible(p){
+    const full=this.summary(p),state={};
+    if(p.show.includes('orbit'))state.angle_deg=full.angle_deg;
+    if(p.ask){state.ask=p.ask;state.answered=p.answered;}
+    if((!p.ask||p.answered)&&p.show.includes('readout')){
+      Object.assign(state,full);
+      if(!p.show.includes('orbit'))delete state.angle_deg;
+    }
+    return {params:this.publicParams(p),state};
   },
   expand(p){
     const t=TXT.en,show=new Set(p.show||ALL),th=p.angle,ask=!!p.ask,answered=!!p.answered,ops=[],handles=[];
@@ -116,7 +145,7 @@ registerWidget('seasons',{
         T('cl',pc.x-90,pc.y-22,t.city,{size:26,color:'red'}));
     }
     if(show.has('readout')&&(!ask||answered)){
-      const sN=seasonN(th),elev=90-Math.abs(dg(CITY)-dg(dcl)),hrs=dayLen(CITY,dcl),near=adiff(th,nearest(th).th)<0.09;
+      const sN=seasonN(th),{elev,hrs}=cityReadings(th),near=exact(th,nearest(th).th);
       ops.push(T('r1',1130,520,t.overhead(latName(dcl,t)),{size:34}),
         T('r2',1130,572,t.hemi(t.season[sN],t.season[OPP[sN]]),{size:34,color:'blue'}),
         T('r3',1130,672,t.cityInfo(elev,hrs),{size:30}));

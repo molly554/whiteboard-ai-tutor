@@ -46,6 +46,11 @@ In the player, open one of the four **Interactive widgets (hand-written)** lesso
 `?s=w2-predict-equilibrium.en` (and `w1-supply-demand.en`, `w3-seasons.en`, `w4-seasons-ask.en`) selects a lesson from
 the URL. The feedback and the numbers are computed by code; no model is called.
 
+[Replay a recorded interruption](https://molly554.github.io/whiteboard-ai-tutor/player/?dir=widgets/&sc=w-i1&run=wsmoke-sonnet-5.5-w-i1-1).
+The starting board shows the student's supply shift of +2 with demand unchanged. Both the original action and the board are restored before the explanation starts. The new equilibrium is price 4, quantity 6. A replay does not send a new question to a model.
+
+Only a completed drag counts. Taps, a second touch and cancelled drags restore the previous position without submitting an answer. **Finished board** shows the scripted result and keeps the current round's actions. Restarting starts a fresh round. PDF preview is disabled for widget lessons.
+
 ## How it works
 
 ```
@@ -66,8 +71,9 @@ drag / answer  ──▶ one parameter changes → expand again; on release a st
 - **Questions.** A step with `ask` pauses the lesson. The student's answer is matched against a small set of expected
   answers (the right one and the typical mistakes), or against a region for continuous answers, and the matching
   explanation is shown. Nothing is sent to a model.
-- **Events.** Each drag or answer is appended to `student_events` and reported by `getState()` together with the
-  widget's current parameters and a state summary (the same "board state" that is sent when a student interrupts):
+- **Events.** A completed drag records one action. **Export board state** includes up to 10 recent actions in
+  `student_events`, the total count and a truncation flag. The exported board omits unfinished text and drawing
+  targets. This is an example of an action after a completed drag.
 
 ```json
 { "widget": "sd", "kind": "supply-demand", "event": "drag", "param": "demandShift", "from": 2, "to": -1.5,

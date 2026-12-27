@@ -38,6 +38,7 @@ function candidates(s,t){
 const outcome=(kind,sg)=>kind==='D'?{dp:sg,dq:sg}:{dp:-sg,dq:sg};
 function classify(p){
   const t=TXT.en,s=p.demandShift||0,u=p.supplyShift||0,m=p.marker;
+  if(!m||!Number.isFinite(m.x)||!Number.isFinite(m.y))return null;
   const cands=candidates(s,u);let best=null,bd=1e9;
   for(const c of cands){const d=Math.hypot(m.x-X(c.q),m.y-Y(c.p));if(d<bd){bd=d;best=c;}}
   const kind=Math.abs(s)>=Math.abs(u)?'D':'S',sg=Math.sign(kind==='D'?s:u),o=outcome(kind,sg);
@@ -57,8 +58,16 @@ function classify(p){
   return {say:t.geo(dist(DL(s))<28,dist(SL(u))<28),ok:false,result:{matched:null,correct:false}};
 }
 
+const shift=v=>Number.isFinite(v)&&Math.abs(v)<=3;
 registerWidget('supply-demand',{
   defaults:{show:ALL,demandShift:0,supplyShift:0,interactive:'curves',ask:null,answered:false,marker:null},
+  validators:{
+    demandShift:shift,supplyShift:shift,
+    interactive:v=>v==='curves'||v==='none',ask:v=>v===null||v==='equilibrium',
+    marker:v=>v===null||(typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===2&&
+      Number.isFinite(v.x)&&Number.isFinite(v.y)&&
+      v.x>=X(LIM[0])&&v.x<=X(LIM[1])&&v.y>=Y(LIM[1])&&v.y<=Y(LIM[0]))
+  },
   animate:['demandShift','supplyShift','marker'],
   normalize(to,given){if(given.ask){to.answered=false;to.marker=null;}return to;},
   summary(p){
@@ -66,6 +75,18 @@ registerWidget('supply-demand',{
     const o={demand_shift:r(s),supply_shift:r(u),equilibrium:{price:r(e.p),quantity:r(e.q)},change:{price:r(e.p-e0.p),quantity:r(e.q-e0.q)}};
     if(p.ask){o.ask=p.ask;o.answered=!!p.answered;if(p.marker)o.marker={price:r(Pf(p.marker.y)),quantity:r(Qf(p.marker.x))};}
     return o;
+  },
+  // Keep the model's complete solution internal until it has been drawn.
+  visible(p){
+    const shown=part=>p.show.includes(part),reveal=!p.ask||p.answered;
+    const params={show:p.show,interactive:p.interactive,ask:p.ask,answered:p.answered},state=this.summary(p);
+    if(shown('demand'))params.demandShift=p.demandShift;else delete state.demand_shift;
+    if(shown('supply'))params.supplyShift=p.supplyShift;else delete state.supply_shift;
+    if(p.ask)params.marker=p.marker?{x:p.marker.x,y:p.marker.y}:null;
+    if(!reveal||!shown('equilibrium'))delete state.equilibrium;
+    const moved=Math.abs(state.change.price)>0.1||Math.abs(state.change.quantity)>0.1;
+    if(!reveal||(!shown('equilibrium')&&!(shown('readout')&&moved)))delete state.change;
+    return {params,state};
   },
   expand(p){
     const t=TXT.en,show=new Set(p.show||ALL),s=p.demandShift||0,u=p.supplyShift||0;

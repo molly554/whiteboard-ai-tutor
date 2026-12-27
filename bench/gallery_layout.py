@@ -18,7 +18,7 @@ def gallery_header(lang):
 <section class="hero" aria-labelledby="hero-title">
 <div class="hero-copy"><p class="eyebrow">{'开源白板 AI 导师 · 模型评测' if zh else 'OPEN-SOURCE AI TUTOR · LLM BENCHMARK'}</p>
 <h1 id="hero-title">{title}</h1><p class="hero-intro">{intro}</p>
-<div class="hero-actions"><a class="button primary" href="{play}">{'▶ 观看完整讲解' if zh else '▶ Watch the explanation'}</a><a class="button secondary" href="{'compare.zh.html' if zh else 'compare.html'}">{'对比两个模型 →' if zh else 'Compare two models →'}</a></div>
+<div class="hero-actions"><a class="button primary" href="player/lab/?s=water{'&amp;lang=zh' if zh else ''}">{'动手连线 · 规则演示' if zh else 'Draw a line · Rule demo'}</a><a class="button secondary" href="{play}">{'▶ 观看完整讲解' if zh else '▶ Watch the explanation'}</a><a class="button secondary" href="{'compare.zh.html' if zh else 'compare.html'}">{'对比两个模型 →' if zh else 'Compare two models →'}</a></div>
 <p class="demo-note">{'录制结果回放 · 无需 API 密钥 · 生成新课程需自行运行' if zh else 'Recorded demos · No API key required · Run locally to generate new lessons'}</p>
 <a class="text-link" href="{SOURCE}#quickstart" target="_blank" rel="noopener">{'自己运行 ↗' if zh else 'Run it yourself ↗'}</a>
 <dl class="stats"><div><dt>6</dt><dd>{'个模型' if zh else 'models'}</dd></div><div><dt>288</dt><dd>{'次生成测试' if zh else 'generation runs'}</dd></div><div><dt>64</dt><dd>{'块盲评白板' if zh else 'blind-reviewed boards'}</dd></div></dl>

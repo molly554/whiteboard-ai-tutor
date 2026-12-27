@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.5.0 — 2026-12-26
+
+### Drawing lab
+
+[Draw your first connection](https://molly554.github.io/whiteboard-ai-tutor/player/lab/?s=water) · [中文水循环示例](https://molly554.github.io/whiteboard-ai-tutor/player/lab/?s=water&lang=zh)
+
+- Try four short lessons on water droplets, supply and demand, plotting a point and connecting meters. Draw a line, move a curve or mark a point, then choose what to check.
+- The public demo uses local geometry rules. A correction keeps the original mark, an unclear connection asks for clarification, and playback resumes when you choose. Try a reply in Chinese on an English board.
+- Undo, redo and hide personal marks. They stay on this browser. A copied link opens the lesson without sending your work.
+- A separate local experiment supports opt-in model checks. The included tests use simulated responses. No live model accuracy, cost or learning outcome is claimed.
+- The 32 scripted input cases test deterministic behavior, separate from the historical model leaderboard. Run `node bench/drawing.mjs` to reproduce them.
+
+### 中文说明
+
+- 在水循环、供需曲线、函数标点和电路接法四节课里，自己动手画，选中笔迹或移动后再检查。
+- 公开演示用本地规则判断。画错时保留原线，另画正确关系。指向不清时先澄清。可以用中文追问，主动继续英文主课。
+- 个人笔迹支持撤销、恢复和显隐。复制链接只分享课程。实验性的模型检查要在本机单独启用，每次发送前都需确认。
+- 32 例是固定轨迹回归，独立于历史模型榜单。模型转接仅验证模拟响应，未测真实模型准确率、成本或学习效果。
+
 ## v0.4.1 — 2026-12-26
 
 ### More reliable widget playback

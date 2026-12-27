@@ -9,7 +9,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-**[▶ 观看演示](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html)** · **[同题对比两个模型](https://molly554.github.io/whiteboard-ai-tutor/compare.zh.html)** · [查看模型评测](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html#benchmark) · [自己运行](#快速开始)
+**[动手连线 · 规则演示](https://molly554.github.io/whiteboard-ai-tutor/player/lab/?s=water&lang=zh)** · **[▶ 观看演示](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html)** · **[同题对比两个模型](https://molly554.github.io/whiteboard-ai-tutor/compare.zh.html)** · [查看模型评测](https://molly554.github.io/whiteboard-ai-tutor/gallery.zh.html#benchmark) · [自己运行](#快速开始)
 
 ![license](https://img.shields.io/badge/license-MIT-2a78d6)
 ![models](https://img.shields.io/badge/models-6-2a78d6)
@@ -22,6 +22,14 @@
 <sub>Gemini 4 Argon 证明勾股定理。模型只输出了 JSON，手写动画是播放器画出来的。3 倍速播放。</sub>
 
 </div>
+
+## 亲手试一笔
+
+把“水蒸气变成小水滴”连到“蒸发”，再点“检查我的图”。原线保留，第二条线会指向“凝结”。指向不明时先澄清，点继续才回到讲解。
+
+[四节课与操作说明](docs/DRAWING.md) · [可选的本机模型转接](protocol/DRAWING-TUTOR.md)
+
+公开页面用几何规则和预写讲解，笔迹留在本机。32 组固定轨迹用于回归测试，独立于模型评测。实验性转接只测试过模拟响应。
 
 想把 PDF、课程录音和视频整理成学习笔记、闪卡与测验？试试 [Lynote AI Notes](https://lynote.ai/ai-notes)。
 

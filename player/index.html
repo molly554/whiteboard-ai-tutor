@@ -474,7 +474,12 @@ $('#finish').onclick=async()=>{
   $('#stitle').textContent=tr('Finished board','最终白板');$('#say').textContent='';
 };
 $('#speed').onchange=e=>{speed=+e.target.value;};
-$('#sel').onchange=e=>loadEntry(e.target.value);
+$('#sel').onchange=e=>{
+  if(e.target.value==='drawing-lab'){
+    e.target.value=S?.entry.id || '';
+    location.assign('./lab/?s=water&lang='+UI_LANG);
+  }else loadEntry(e.target.value);
+};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/SELECT|TEXTAREA|INPUT|BUTTON|SUMMARY|A|VIDEO/.test(e.target.tagName)){e.preventDefault();$('#play').click();}});
 $('#export').onclick=()=>{
   const st=getState(),box=$('#statebox');
@@ -741,6 +746,7 @@ async function lintToFile(phases,outName){const rows=await lintRuns(phases);awai
     const SCENARIO_ZH={'r1-seasons':'为什么会有四季？','r1-pythagoras':'勾股定理为什么成立？','r1-quadratic':'解方程：中途换一种方法','r1-supply-demand':'需求增加时，价格会怎样？','r1-photosynthesis':'光合作用发生在哪里？','r1-i1-seasons-distance':'打断：地球更远，为什么更热？','r1-i2-demand-simpler':'打断：能换个简单的讲法吗？','r1-i3-arrow-meaning':'打断：这条箭头是什么意思？'};
     const o=document.createElement('option');o.value=e.id;o.textContent=ZH?(SCENARIO_ZH[e.id]||e.title):e.title;groups[e.group].appendChild(o);
   });
+  sel.add(new Option(tr('Drawing lab · Rule demo ↗','手绘实验室 · 规则演示 ↗'),'drawing-lab'));
   const want=new URLSearchParams(location.search).get('s');
   const first=(want&&INDEX.find(e=>e.id===want))?want:INDEX[0].id;
   sel.value=first;

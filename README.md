@@ -8,7 +8,7 @@ One frozen prompt. Six models. 288 generation runs. 64 blind-reviewed boards.
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-**[▶ Watch the demos](https://molly554.github.io/whiteboard-ai-tutor/)** · **[Compare two models](https://molly554.github.io/whiteboard-ai-tutor/compare.html)** · [Explore the benchmark](https://molly554.github.io/whiteboard-ai-tutor/#benchmark) · [Run it yourself](#quickstart)
+**[Draw a line · Rule-based demo](https://molly554.github.io/whiteboard-ai-tutor/player/lab/?s=water)** · **[▶ Watch the demos](https://molly554.github.io/whiteboard-ai-tutor/)** · **[Compare two models](https://molly554.github.io/whiteboard-ai-tutor/compare.html)** · [Explore the benchmark](https://molly554.github.io/whiteboard-ai-tutor/#benchmark) · [Run it yourself](#quickstart)
 
 ![license](https://img.shields.io/badge/license-MIT-2a78d6)
 ![models](https://img.shields.io/badge/models-6-2a78d6)
@@ -21,6 +21,14 @@ One frozen prompt. Six models. 288 generation runs. 64 blind-reviewed boards.
 <sub>Gemini 4 Argon proving the Pythagorean theorem. The model only wrote JSON; the player turned it into handwriting. Played at 3× speed.</sub>
 
 </div>
+
+## Try a line of your own
+
+Connect water vapor turning into droplets to **Evaporation**. Select **Ask about my drawing**, then **Check**. The tutor keeps your line and adds a second one to **Condensation**. Try pointing between the two choices, then resume the lesson.
+
+[Four tasks and controls](docs/DRAWING.md) · [Optional local relay](protocol/DRAWING-TUTOR.md)
+
+The public demo uses geometry rules and authored feedback. Marks stay on this device. The 32 scripted inputs are regression checks separate from the model benchmark. Only simulated responses were tested for the experimental relay.
 
 For study notes, flashcards and quizzes from your own PDFs, lectures and videos, explore [Lynote AI Notes](https://lynote.ai/ai-notes).
 

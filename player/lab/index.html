@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Drawing lab · Whiteboard AI Tutor</title>
+  <link rel="stylesheet" href="./lab.css">
+</head>
+<body>
+<header>
+  <a id="back" href="../../">← <span data-zh="所有白板">All boards</span></a>
+  <strong>Whiteboard AI Tutor</strong>
+  <nav><a id="language" lang="zh-CN" href="?lang=zh">中文</a><a href="https://github.com/molly554/whiteboard-ai-tutor" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</header>
+<main>
+  <div class="title-row">
+    <div>
+      <div class="eyebrow"><span data-zh="手绘实验室">Drawing lab</span><span id="mode"></span></div>
+      <h1 id="title"></h1>
+    </div>
+    <select id="lesson" aria-label="Choose a lesson">
+      <option value="water" data-zh="01　水循环">01　Water cycle</option>
+      <option value="market" data-zh="02　供给与需求">02　Supply &amp; demand</option>
+      <option value="plot" data-zh="03　函数图像">03　Plot a point</option>
+      <option value="circuit" data-zh="04　电路接法">04　Electric circuits</option>
+    </select>
+  </div>
+  <div id="storage" hidden role="status" data-zh="仅本次会话可用，浏览器未能保存。">Session only. This browser could not save your work.</div>
+  <div class="workspace">
+    <section class="studio">
+      <div class="tools" role="group" aria-label="Drawing tools">
+        <button data-tool="ask" data-zh="指选">Ask</button>
+        <button data-tool="pen" data-zh="画笔">Pen</button>
+        <input id="color" type="color" value="#b44935" aria-label="Ink color">
+        <button data-tool="point" data-zh="标点">Point</button>
+        <button data-tool="select" data-zh="选择">Select</button>
+        <button data-tool="erase" data-zh="橡皮">Erase</button>
+        <button data-tool="pan" data-zh="平移">Pan</button>
+        <span class="gap"></span>
+        <button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button>
+        <button id="visibility" data-zh="隐藏">Hide</button>
+        <button id="follow" data-zh="跟随讲解">Follow lesson</button>
+      </div>
+      <div class="paper">
+        <svg id="board" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive drawing board">
+          <g id="teaching"></g><g id="tutor"></g><g id="ink"></g>
+        </svg>
+      </div>
+      <div class="transport">
+        <button id="play" aria-pressed="false" data-zh="▶ 播放">▶ Play</button>
+        <button id="previous" aria-label="Previous step">‹</button>
+        <div id="steps"></div>
+        <button id="next" aria-label="Next step">›</button>
+        <button id="restart" data-zh="重播">Restart</button>
+      </div>
+      <div class="narration" aria-live="polite">
+        <strong id="stepTitle"></strong><p id="caption"></p>
+      </div>
+    </section>
+    <aside id="panel">
+      <h2 data-zh="试着画一笔">Your turn</h2>
+      <p id="task"></p>
+      <p id="hint"></p>
+      <div class="actions">
+        <button id="try" class="primary"></button>
+        <button id="ask" data-zh="提问">Ask a question</button>
+      </div>
+      <div id="selection" aria-live="polite"></div>
+      <button id="check" class="primary" data-zh="检查我的图">Ask about my drawing</button>
+      <div id="dialog" hidden>
+        <div class="panel-head"><h3 id="formTitle"></h3><button id="close" aria-label="Close">×</button></div>
+        <div id="preview"></div>
+        <div class="choices" id="choices"><button id="why" data-zh="说明原因">Explain why</button><button id="example" data-zh="换个例子">Another example</button></div>
+        <textarea id="question" rows="2" maxlength="600" aria-label="Question" placeholder="Ask about this step"></textarea>
+        <div class="formrow">
+          <select id="answerLang" aria-label="Answer language"><option value="auto" data-zh="跟随提问">Auto</option><option value="en">English</option><option value="zh">中文</option></select>
+          <button id="submit" class="primary" data-zh="发送">Send</button>
+        </div>
+        <div id="consent" hidden><p></p><button id="approve" data-zh="确认发送本次选区">Confirm this selection</button> <button id="decline" data-zh="暂不发送">Decline</button></div>
+      </div>
+      <div id="feedback" hidden aria-live="polite">
+        <b id="answerType"></b>
+        <p id="answer"></p>
+        <button id="supplement" hidden data-zh="画到白板上">Draw on board</button>
+      </div>
+      <button id="resume" hidden data-zh="继续讲解">Continue Step</button>
+      <button hidden id="useRules" data-zh="改用规则演示">Use rule demo</button>
+      <p id="privacy"></p>
+      <details id="history"><summary data-zh="本次提问记录">Session history</summary><ol></ol></details>
+      <button id="share" data-zh="复制课程链接">Copy lesson link</button><button id="clear" data-zh="清除本课随记">Clear my marks</button>
+    </aside>
+  </div>
+</main>
+<script type="module" src="./lab.js"></script>
+</body>
+</html>

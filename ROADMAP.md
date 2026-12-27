@@ -1,5 +1,11 @@
 # Roadmap
 
+## v0.5.0 — Drawing lab
+
+- Four [interactive tasks](docs/DRAWING.md) with personal marks, explicit checks, local corrections and step-by-step resumption.
+- A separate opt-in model experiment with a local relay. Public geometry checks stay reproducible without credentials.
+- Continue evaluating free-form edits, real handwriting and accessibility with volunteers. The 32 fixed cases measure reproducibility only.
+
 ## v0.4.1 — Reliable widget playback
 
 - Cancel incomplete drags safely and keep seasonal feedback consistent with the displayed position.

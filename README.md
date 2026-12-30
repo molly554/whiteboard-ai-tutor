@@ -389,7 +389,8 @@ All 64 reviewed boards, with verdicts and notes, are in the
 
 ## More from Lynote
 
-Turn PDFs, lectures and videos into notes, flashcards and quizzes with [Lynote AI Notes](https://lynote.ai/ai-notes). For a study agent that asks before acting, see [Lynote AI Study Agent](https://github.com/lynote-ai/ai-study-agent) and its evaluation of 19 models across 3,435 conversations.
+- **[Study Guide Maker](https://github.com/lynote-ai/ai-study-guide-maker)** — Turn lecture notes, PDFs, and slides into an interactive study guide. Review key concepts chapter by chapter, test yourself with hints and practice questions, and check explanations against the original source. [Try a sample question](https://github.com/lynote-ai/ai-study-guide-maker#try-a-question).
+- **[Lynote AI STudy Agent](https://lynote.ai/ai-study-guide-maker)** — Turn PDFs, lectures, and videos into notes, flashcards, and quizzes.
 
 ## Project updates and contributions
 

@@ -364,7 +364,8 @@ flowchart LR
 
 ## Lynote 的学习工具
 
-用 [Lynote AI Notes](https://lynote.ai/ai-notes) 把 PDF、课程录音和视频整理成笔记、闪卡与测验。想研究 AI 助教在什么情况下应先征得学生同意，可以看 [Lynote AI Study Agent](https://github.com/lynote-ai/ai-study-agent) 对 19 个模型、3,435 段对话的评测。
+- **[AI Study Guide Maker](https://github.com/lynote-ai/ai-study-guide-maker/blob/main/README.zh-CN.md)** — 把课堂笔记、PDF 和课件变成可互动的复习指南。按章节复习重点，先看提示再答题，答完还能对照原文看讲解。
+- **[Lynote AI Study Agent](https://lynote.ai/ai-study-guide-maker)** — 一个学习助手，可以把 PDF、课程录音和视频整理成笔记、闪卡和测验。
 
 ## 项目更新与参与
 
